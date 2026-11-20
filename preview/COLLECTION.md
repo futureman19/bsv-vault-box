@@ -8,7 +8,7 @@ Open [the offline gallery](collection-index.html). Keep the preview directory to
 
 All 198 new folders contain design-brief.md, editable .blend, .glb, standalone viewer below 5,000,000 bytes, README and parseable source/parity/browser/delivery acceptance JSONs. Each integrated folder exactly matches its origin branch. 10466 available inventory entries independently hash-checked. Prior asset execution evidence is retained, not a claim that all Blender/browser suites were rerun during integration. Vault command `cd vault && npx mocha --no-config tests/*.test.js`: 156 passing.
 
-Pilots use the latest existing candidates: Iceland v10, Japan v2, Morocco v6. Earlier revisions remain unchanged in Git but are not extra collection assets. Pilot card IDs are not provided by this integration graph and are explicitly unrecorded rather than invented. Morocco v6 is a partial visual candidate, not user-approved equivalence.
+Pilots use the latest existing candidates: Iceland v10, Japan v2, Morocco v7. Earlier revisions remain unchanged in Git but are not extra collection assets. Pilot card IDs are not provided by this integration graph and are explicitly unrecorded rather than invented. Morocco v7 is the fidelity-pass candidate from art/morocco-v7, refreshed into this inventory 2026-11-19 after the v7 pass landed post-packaging; the v6 partial visual candidate it supersedes remains in Git history. Morocco v7 is still not user-approved equivalence.
 
 SHA-256 columns hash exact viewer and GLB bytes respectively. Themes for new assets come from completed card handoffs.
 
@@ -131,7 +131,7 @@ SHA-256 columns hash exact viewer and GLB bytes respectively. Themes for new ass
 | [monaco](monaco-v1/monaco-v1.html) | The Rock & Riviera | 2447623 | 1260984 | b4b1a51b24087244277887eb792d9e8b0d60fbacaa77ce5c3b4d654e6d550c18 | 5bb0fce7078b5063c7f2ba1e44af46cd53895034c2057f905d4016ad31efde60 | art/monaco-v1 | t_08ceec52 |
 | [mongolia](mongolia-v1/mongolia-v1.html) | Felt & Steppe | 2685461 | 1435208 | eab263c560a4aec6e36e8a4a941dd6dbaee866534e1fb98f2a2e3a47a0163c23 | 0467623b9f7961942bc9329af13c817fded549feebd92a99bf7bd27725e8eee7 | art/mongolia-v1 | t_2ca51c0a |
 | [montenegro](montenegro-v1/montenegro-v1.html) | Durmitor & Tara | 2662825 | 1394088 | 889f70911db64c3ca6ed10b860a284a382729c934c20126a242acd92957c13c6 | 2fc87fe1580c3a06f99cf93a85c51d29f548d1dbe6c5af1d614b710954fe959d | art/montenegro-v1 | t_a9b5270c |
-| [morocco](morocco-finish-v6/morocco-finish-v6.html) | Atlas sandstone, cedar & ceramic | 3927231 | 2354896 | eaa3f55aeca2c50fb9eeda270e45943d4354ad1015eae3577ef33079b2cb0dd5 | ef0f949862bd0c6047b07c769102ee77c3f97ad140f59aae15e089fa3e48e4e4 | feature/four-item-custody-proof | Pre-existing pilot; card not recorded here |
+| [morocco](morocco-finish-v7/morocco-finish-v7.html) | Atlas sandstone, cedar & ceramic | 4017780 | 2419636 | 7ebfbaa62729f3561c1233751d18fcf47eb258b15c107de0d41a31d0d584d0fd | e3811eb6af8337dc2446efbf6f6843376041c83e26c2a6411e18b9945773851f | art/morocco-v7 | Pre-existing pilot; card not recorded here |
 | [mozambique](mozambique-v1/mozambique-v1.html) | Bazaruto / Tidal Dunes | 2726679 | 1517484 | 9d56c13851aca260ab8e9dd09c78dad79c49d2336ad4aec0370956a44f68bf36 | 7c5091d06aa392a790808027d48031edec6760906022d4ae460f156ed6894997 | art/mozambique-v1 | t_67acc5ed |
 | [myanmar](myanmar-v1/myanmar-v1.html) | Bagan Lacquer | 3040969 | 1672672 | 35b7b40ff569c9cc50cc8fb2a429caa56356a5cea7e999a0381743a814a9ccc5 | 5479059754e1bb767e4840c25bc8cb2b94bbb804abee4361b1e38067930ca20d | art/myanmar-v1 | t_5dcdebe0 |
 | [namibia](namibia-v1/namibia-v1.html) | Namib Dune Sea | 2922315 | 1649960 | 3b46f80b8b4d8172af41b1d26d435475ae8d99c0e2d1449174a670d7ce88b20a | ebb34ccf155ada972d2d888e5d0ce757af7a682c7d9b8c07d9e357d5f6b3233a | art/namibia-v1 | t_b8d65bef |
@@ -1039,7 +1039,7 @@ Source: [montenegro-v1/README.md](montenegro-v1/README.md). Verbatim disclosure 
 
 ### morocco
 
-Source: [morocco-finish-v6/README.md](morocco-finish-v6/README.md). Verbatim disclosure excerpts:
+Source: [morocco-finish-v7/README.md](morocco-finish-v7/README.md). Verbatim disclosure excerpts:
 
 
 
