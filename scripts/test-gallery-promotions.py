@@ -8,6 +8,11 @@ import subprocess
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+from gallery_remakes import wave
+if sys.argv[1:] == ['--remake-wave-1']:
+    wave(write=False)
+    raise SystemExit(0)
 parser = argparse.ArgumentParser()
 parser.add_argument('--batches', type=Path, required=True)
 parser.add_argument('--redesigns', type=Path)
