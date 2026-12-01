@@ -71,10 +71,11 @@ export function mount(container) {
     prongs.forEach(p=>{p.scale.x=1-s.close*.4;});
     prizes.forEach((p,i)=>{
       const spot=window.ClawMotion.spots[i]; p.visible=!(s.phase==='reveal'&&s.selected===i);
+      if(p.userData.shadow) p.userData.shadow.visible=p.visible&&!(s.selected===i&&s.prize);
       if(s.selected===i && s.prize) { p.position.set(s.prize.x,s.prize.y,s.prize.z); p.scale.y=s.prize.squash; p.rotation.set(0,0,0); }
       else { p.position.set(spot.x,p.userData.baseY+(motion.matches||active?0:Math.sin(t*1.4+i)*.009),spot.z); p.scale.y=1; p.rotation.copy(p.userData.rotation); }
     });
-    marquee.emissiveIntensity=.55+(motion.matches?0:Math.sin(t*1.5)*.07);
+    marquee.emissiveIntensity=.85+(motion.matches?0:Math.sin(t*1.5)*.1);if(marquee.userData.halo) marquee.userData.halo.material.opacity=.5+(motion.matches?0:Math.sin(t*1.5)*.08);
     chuteLight.emissiveIntensity=s.flash?5:1.5;
     // Brief restrained camera settle on contact, returning during lift.
     const settle=motion.matches?0:s.phase==='grab'?.035*s.close:s.phase==='lift'?.035*(3.08-s.y)/.475:0;
@@ -101,11 +102,11 @@ export function mount(container) {
     // Plinth, enamel base, raised sill and tall structural posts.
     shell(2.65,.14,1.8,.035,edge,cabinet,0,.16,0);
     shell(2.48,.75,1.62,.065,enamel,cabinet,0,.59,0);
-    box(2.58,.12,1.74,brass,cabinet,0,.99,0);
+    shell(2.58,.12,1.74,.02,brass,cabinet,0,.99,0);
     box(2.34,.08,1.5,dark,cabinet,0,1.08,0);
-    box(2.46,2.34,.09,enamel,cabinet,0,2.23,-.8);
+    shell(2.46,2.34,.09,.02,enamel,cabinet,0,2.23,-.8);
     for(const x of [-1.18,1.18]) for(const z of [-.76,.76]) {
-      box(.13,2.6,.13,edge,cabinet,x,2.31,z);
+      shell(.13,2.6,.13,.02,edge,cabinet,x,2.31,z);
       box(.025,2.35,.025,brass,cabinet,x+(x<0?.07:-.07),2.24,z+.07);
       for(const y of [1.14,3.4]) mesh(new THREE.SphereGeometry(.026,8,6),chrome,cabinet,x,y,z+.075);
     }
@@ -115,6 +116,12 @@ export function mount(container) {
     const originalCabinet = [...cabinet.children];
     marquee=label('BOXSV CLAW',2.26,.28,'#ffdb75','#080d16',cabinet,0,3.66,.945,96);
     label('BOXSV  /  PLAY DEMO',1.5,.24,'#8195ac','#151d29',cabinet,0,2.6,-.742,49);
+    const haloCanvas=document.createElement('canvas');haloCanvas.width=512;haloCanvas.height=128;
+    const haloCtx=haloCanvas.getContext('2d'),haloGradient=haloCtx.createRadialGradient(256,64,10,256,64,250);
+    haloGradient.addColorStop(0,'rgba(255,214,120,.55)');haloGradient.addColorStop(.5,'rgba(255,190,90,.18)');haloGradient.addColorStop(1,'rgba(255,180,80,0)');
+    haloCtx.fillStyle=haloGradient;haloCtx.fillRect(0,0,512,128);
+    const halo=mesh(new THREE.PlaneGeometry(2.9,.72),own(new THREE.MeshBasicMaterial({map:own(new THREE.CanvasTexture(haloCanvas)),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55})),cabinet,0,3.66,.952);
+    halo.castShadow=false;halo.receiveShadow=false;marquee.userData.halo=halo;
     // Interior warm strip lights, rear rails and trolley.
     for(const x of [-1.08,1.08]) box(.027,2.15,.025,light,cabinet,x,2.25,-.71);
     box(2.22,.025,.06,light,cabinet,0,3.38,.6);
@@ -169,13 +176,28 @@ export function mount(container) {
     const contactCtx=contactCanvas.getContext('2d'), gradient=contactCtx.createRadialGradient(64,64,12,64,64,64);
     gradient.addColorStop(0,'rgba(0,0,0,.65)');gradient.addColorStop(1,'rgba(0,0,0,0)');contactCtx.fillStyle=gradient;contactCtx.fillRect(0,0,128,128);
     const contactTexture=own(new THREE.CanvasTexture(contactCanvas));
-    const contact=mesh(new THREE.PlaneGeometry(4.1,3.3),own(new THREE.MeshBasicMaterial({map:contactTexture,transparent:true,depthWrite:false})),scene,0,.02,0);
+    const contact=mesh(new THREE.PlaneGeometry(3.7,2.9),own(new THREE.MeshBasicMaterial({map:contactTexture,transparent:true,depthWrite:false})),scene,0,.02,0);
     contact.rotation.x=-Math.PI/2;contact.castShadow=false;contact.receiveShadow=false;
+    // Lit floor: a soft pool under the cabinet grounds it in the page instead of a void.
+    const floorCanvas=document.createElement('canvas');floorCanvas.width=floorCanvas.height=256;
+    const floorCtx=floorCanvas.getContext('2d'),floorGradient=floorCtx.createRadialGradient(128,128,20,128,128,128);
+    floorGradient.addColorStop(0,'rgba(96,112,140,.72)');floorGradient.addColorStop(.45,'rgba(52,64,88,.4)');floorGradient.addColorStop(1,'rgba(11,14,20,0)');
+    floorCtx.fillStyle=floorGradient;floorCtx.fillRect(0,0,256,256);
+    const floorTexture=own(new THREE.CanvasTexture(floorCanvas));
+    const glow=mesh(new THREE.PlaneGeometry(6.8,5.4),own(new THREE.MeshBasicMaterial({map:floorTexture,transparent:true,depthWrite:false})),scene,0,.004,0);
+    glow.rotation.x=-Math.PI/2;glow.castShadow=false;glow.receiveShadow=false;glow.renderOrder=-1;
+    // Contact shadows anchor each prize to the shelf; the interior spot supplies the pool.
+    const prizeShadow=own(new THREE.MeshBasicMaterial({map:contactTexture,transparent:true,opacity:.9,depthWrite:false}));
+    prizes.forEach(p=>{const sh=new THREE.Mesh(own(new THREE.PlaneGeometry(.8,.8)),prizeShadow);sh.rotation.x=-Math.PI/2;sh.position.set(p.position.x,1.136,p.position.z);sh.castShadow=false;sh.receiveShadow=false;sh.renderOrder=1;cabinet.add(sh);p.userData.shadow=sh;});
     const key=new THREE.DirectionalLight(0xffe5b1,2.4);key.position.set(-3,7,5);key.castShadow=true;
     key.shadow.mapSize.setScalar(mobile?1024:2048);key.shadow.bias=-.0004;key.shadow.normalBias=.55;
     Object.assign(key.shadow.camera,{left:-3,right:3,top:5,bottom:-2,near:.5,far:16});key.shadow.radius=3;scene.add(key);own(key.shadow);
     const fill=new THREE.DirectionalLight(0x98bdff,2);fill.position.set(4,4,1);scene.add(fill);
-    const interior=new THREE.PointLight(0xffd88c,3.5,5,2);interior.position.set(0,3.15,.3);scene.add(interior);
+    const interior=new THREE.PointLight(0xffd88c,5,5,2);interior.position.set(0,3.15,.3);scene.add(interior);
+    const spot=new THREE.SpotLight(0xffd9a0,30,4.6,1.0,.6,1.7);spot.position.set(0,3.32,.25);spot.target.position.set(0,1.12,-.05);
+    spot.castShadow=!mobile;spot.shadow.mapSize.setScalar(mobile?512:1024);spot.shadow.bias=-.0004;spot.shadow.normalBias=.02;spot.shadow.camera.near=.3;spot.shadow.camera.far=3.5;
+    scene.add(spot);scene.add(spot.target);own(spot);own(spot.shadow);
+    const sign=new THREE.PointLight(0xffcf7a,1.2,3,2);sign.position.set(0,3.8,1.8);scene.add(sign);own(sign);
     scene.add(new THREE.HemisphereLight(0xc5d9ff,0x222637,1));
     function resize() {
       const width=container.clientWidth, height=container.clientHeight;
