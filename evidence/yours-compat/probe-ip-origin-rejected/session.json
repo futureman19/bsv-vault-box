@@ -1,0 +1,43 @@
+{
+  "startedAt": "2026-12-01T14:32:02.011Z",
+  "origin": "http://127.0.0.1:8792",
+  "providerCalls": [
+    {
+      "at": 1796135530506,
+      "kind": "page",
+      "line": "harness loaded; window.CWI: object adapter exports: WalletTransport,requestHash,verifyResponse,keyArgs"
+    },
+    {
+      "at": 1796135530526,
+      "kind": "page",
+      "line": "extension id (unpacked copy) mlbnicldlpdimbjdcncnklfempedeipj window.yours: undefined window.CWI: object"
+    },
+    {
+      "at": 1796135530529,
+      "kind": "page",
+      "line": "✓ provider surface {\"windowYours\":\"undefined\",\"methodsPresent\":[\"waitForAuthentication\",\"isAuthenticated\",\"getNetwork\",\"getPublicKey\",\"createSignature\"],\"unusedMethodsPresent\":{\"getVersion\":\"function\",\"getHeight\":\"function\",\"createAction\":\"function\",\"signAction\":\"function\",\"verifySignature\":\"function\",\"listOutputs\":\"function\",\"getHeaderForHeight\":\"function\"}}"
+    },
+    {
+      "at": "2026-12-01T14:32:10.534Z",
+      "kind": "provider",
+      "method": "waitForAuthentication",
+      "args": {},
+      "ok": false,
+      "ms": 3,
+      "error": "IP address originators are not permitted."
+    },
+    {
+      "at": 1796135530536,
+      "kind": "page",
+      "line": "✗ waitForAuthentication — IP address originators are not permitted."
+    },
+    {
+      "at": 1796135530539,
+      "kind": "page",
+      "line": "FAILED — IP address originators are not permitted."
+    }
+  ],
+  "enroll": null,
+  "results": [],
+  "status": "waiting-for-enroll"
+}
