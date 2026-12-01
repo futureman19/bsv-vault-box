@@ -1,0 +1,6 @@
+import bpy,json
+from pathlib import Path
+from mathutils import Vector
+R=Path(__file__).resolve().parent;bpy.ops.wm.open_mainfile(filepath=str(R/'russia.blend'),use_scripts=False);bpy.context.view_layer.update();ob=bpy.data.objects
+bear=ob['Bear / walking brown bear'];snow=ob['Snow / wind pillow'];domes=[o for o in ob if o.name.startswith('Onion dome')];trees=[o for o in ob if o.name.startswith('Birch grove')];assert len(domes)==3 and len(trees)==6 and all(o.parent==ob['Lid_Hinge'] for o in [bear,snow,*domes,*trees]);verts=lambda o:[o.matrix_world@v.co for v in o.data.vertices];tops=[max(v.z for v in verts(o)) for o in domes];assert max(tops)-min(tops)>.5;assert max(v.y for v in verts(bear))<min(min(v.y for v in verts(o)) for o in domes);assert len([o for o in ob if o.name.startswith('Chased scroll panel')])==4 and len([o for o in ob if o.name.startswith('Birch plinth')])==4
+r={'domes':len(domes),'dome_top_z':tops,'bare_birches':len(trees),'bear_in_front_of_all_towers':True,'snow_bear_domes_trees_share_moving_lid':True,'filigree_panels':4,'birch_base_panels':4};(R/'theme-check.json').write_text(json.dumps(r,indent=2));print(r)

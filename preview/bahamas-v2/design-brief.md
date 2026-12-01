@@ -1,0 +1,4 @@
+# Bahamas / Palm Cay
+Owner: “palm trees and beaches.” Replace the blue-hole motif, not just its finish. Design a crescent sandbar wrapping left around an open turquoise pool; two curved coconut palms frame the left and back shore, with a turquoise clapboard cottage and contrasting white pitched roof to the right. Low rippled wave crests follow the beach. Use pale coral limestone, a distinct rose-sand base band, small cast brass conch corner caps, brass feet and original moving hardware. No lettering, flags or geographic reconstruction. Interior and rear extrapolated.
+
+Reference: Bahamas Ministry of Tourism, [Eleuthera & Harbour Island](https://www.bahamas.com/islands/eleuthera-harbour-island/pink-sands-beach) describes sandbars, rosy shores and colourful clapboard houses; this is an invented composition, not a depicted real building. No third-party image pixels used.
