@@ -153,11 +153,11 @@
   .btn:hover { border-color:#4a5d80; }
 
   /* ---------- rules ---------- */
-  .rules { margin-top:2.2rem; border-top:1px solid var(--line); padding-top:1.2rem; }
+  .rules { margin-top:26px; border-top:1px solid var(--line); padding-top:1.5rem; }
   .rules h2 { font-size:1.35rem; line-height:1.25; letter-spacing:.08em; color:var(--ink); }
   .rules ol { margin:.6rem 0 0; padding-left:1.3rem; font-size:.8rem; color:#9fb0c3; line-height:1.8; }
   .rules b { color:var(--ink); }
-  .fine { margin-top:1.6rem; font-size:.72rem; color:#7d8a9c; line-height:1.8; border-top:1px solid var(--line); padding:1rem 0 2rem; max-width:760px; }
+  .fine { margin-top:1rem; font-size:.72rem; color:#7d8a9c; line-height:1.8; border-top:1px solid var(--line); padding:.9rem 0 1.5rem; max-width:760px; }
 
   /* ---------- hero CTAs & story sections ---------- */
   .cta-row { display:flex; gap:10px; flex-wrap:wrap; }
@@ -165,8 +165,8 @@
     letter-spacing:.12em; text-decoration:none; border:1px solid var(--gold); color:#0b0e14; background:var(--gold); }
   .cta.line { background:none; color:var(--gold); }
   .cta:hover { filter:brightness(1.12); }
-  .section { border-top:1px solid #344157; margin-top:36px; padding-top:28px; scroll-margin-top:20px; }
-  .section h2 { font-size:28px; line-height:1.2; margin:.3rem 0 .7rem; letter-spacing:0; }
+  .section { border-top:1px solid #344157; margin-top:18px; padding-top:30px; scroll-margin-top:20px; }
+  .section h2 { font-size:28px; line-height:1.2; margin:.25rem 0 .6rem; letter-spacing:0; }
   .body-copy { color:#b4c0cf; font-size:15px; line-height:1.6; font-family:system-ui,sans-serif; max-width:660px; margin:.4rem 0; }
   .tick-list { list-style:none; padding:0; margin:14px 0; font:15px/1.8 system-ui,sans-serif; color:#b4c0cf; max-width:660px; }
   .tick-list li { margin-bottom:.6rem; }
@@ -179,13 +179,13 @@
   .intro-copy, .body-copy, .tick-list li, .small-note, .fine { text-wrap: pretty; }
 
   /* Section nav: one quiet row, scrolls sideways on phones instead of stacking three rows. */
-  .nav-pills { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; margin:12px 0 22px; font-size:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .nav-pills { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; margin:10px 0 14px; font-size:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .nav-pills::-webkit-scrollbar { display:none; }
   .nav-pills a { flex:0 0 auto; padding:9px 13px; border:1px solid #3a4a63; border-radius:8px; color:#c7d2df; text-decoration:none; white-space:nowrap; }
   .nav-pills a.here { border-color:var(--gold); color:var(--gold); }
 
   /* What a package contains: a small diagram beside the use-case list. */
-  .usecases { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:32px; align-items:start; }
+  .usecases { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:28px; align-items:start; }
   .usecases .tick-list { margin-top:0; }
   .anatomy { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:18px 18px 10px; }
   .anatomy h3 { margin:0 0 12px; font-size:.68rem; letter-spacing:.18em; color:var(--gold); font-weight:700; }
@@ -203,7 +203,7 @@
   @media(max-width:720px){ .demo-note .note-more{display:block;} .demo-note .note-more .sep{display:none;} }
 
   /* Selected promotional art; isolated from the interactive demos. */
-  .showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 20px;padding:0;list-style:none}
+  .showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 14px;padding:0;list-style:none}
   .showcase a{display:block;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0b111c;color:var(--ink);text-decoration:none}
   .showcase a:hover{border-color:var(--gold)}
   .showcase a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
