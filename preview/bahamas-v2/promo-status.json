@@ -1,0 +1,23 @@
+{
+  "status": "blocked",
+  "provider": "xai-oauth",
+  "model": "grok-imagine-image",
+  "source": "poster.png",
+  "source_sha256": "72b2f5675955add14f57e891bd165879c0abfb359c734be36668145062c0f0e3",
+  "attempts": [
+    {
+      "status": 429,
+      "code": "resource-exhausted",
+      "quota": "Requests per Minute (actual/limit): 0/0",
+      "image": null
+    },
+    {
+      "status": 429,
+      "code": "resource-exhausted",
+      "quota": "Requests per Minute (actual/limit): 0/0",
+      "image": null
+    }
+  ],
+  "native_promo": null,
+  "source_vs_promo_board": null
+}
