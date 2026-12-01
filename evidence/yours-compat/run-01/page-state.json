@@ -1,0 +1,288 @@
+{
+  "status": "done",
+  "startedAt": 1796135625852,
+  "finishedAt": 1796135656710,
+  "steps": [
+    {
+      "name": "provider surface",
+      "at": 1796135625854,
+      "ok": true,
+      "result": {
+        "windowYours": "undefined",
+        "methodsPresent": [
+          "waitForAuthentication",
+          "isAuthenticated",
+          "getNetwork",
+          "getPublicKey",
+          "createSignature"
+        ],
+        "unusedMethodsPresent": {
+          "getVersion": "function",
+          "getHeight": "function",
+          "createAction": "function",
+          "signAction": "function",
+          "verifySignature": "function",
+          "listOutputs": "function",
+          "getHeaderForHeight": "function"
+        }
+      }
+    },
+    {
+      "name": "waitForAuthentication",
+      "at": 1796135625857,
+      "ok": true,
+      "result": {
+        "authenticated": true
+      }
+    },
+    {
+      "name": "isAuthenticated",
+      "at": 1796135625870,
+      "ok": true,
+      "result": {
+        "authenticated": true
+      }
+    },
+    {
+      "name": "getNetwork",
+      "at": 1796135625875,
+      "ok": true,
+      "result": "mainnet"
+    },
+    {
+      "name": "getVersion",
+      "at": 1796135625880,
+      "ok": true,
+      "result": {
+        "version": "yours-wallet-5.1.1"
+      }
+    },
+    {
+      "name": "getPublicKey identity",
+      "at": 1796135625883,
+      "ok": true,
+      "result": "029ec0012f79f279ba2e75e6b3d69dee93c8b18c5ee4a84252a81d532aa45612e8"
+    },
+    {
+      "name": "getPublicKey derived {\"protocolID\":[1,\"boxsv custody\"],\"keyID\":\"mainnet:owner:v1\",\"counterparty\":\"self\"} forSelf",
+      "at": 1796135627192,
+      "ok": true,
+      "result": "02a72c4a08c019c40be64aa3ffdac0fc393072d4ccfd5ec3bed22a133635544a54"
+    },
+    {
+      "name": "server enroll \u2192 prepared Reserve/Open/Withdraw bound to reported keys",
+      "at": 1796135628457,
+      "ok": true,
+      "result": {
+        "independentDerivation": {
+          "method": "Mnemonic.toSeed \u2192 HD.fromSeed \u2192 m/0'/236'/0'/0/0 \u2192 ProtoWallet BRC-42 {\"protocolID\":[1,\"boxsv custody\"],\"keyID\":\"mainnet:owner:v1\",\"counterparty\":\"self\"}",
+          "expectedIdentityKey": "029ec0012f79f279ba2e75e6b3d69dee93c8b18c5ee4a84252a81d532aa45612e8",
+          "expectedSigningKey": "02a72c4a08c019c40be64aa3ffdac0fc393072d4ccfd5ec3bed22a133635544a54",
+          "identityMatches": true,
+          "signingKeyMatches": true
+        },
+        "requests": [
+          {
+            "action": "Reserve",
+            "id": "live-reserve-c98aa742a09ff98d",
+            "expectedRequestHash": "eec9011936204c59556b413f248b2d77937871e06d5f76ea472dcc481cc5c2c4",
+            "hasTransaction": false
+          },
+          {
+            "action": "Open",
+            "id": "live-open-9308a9d9b8664d07",
+            "expectedRequestHash": "71e0c529a2d9886eb2c41396395f13cf41a054ee32dc48a5fc90ab326ef71b09",
+            "hasTransaction": true
+          },
+          {
+            "action": "Withdraw",
+            "id": "live-withdraw-3cb85250c648e42a",
+            "expectedRequestHash": "7cbf886928e05c438bef1eeac366b23438e5a1e3f8656490286a01b2964d07b2",
+            "hasTransaction": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "adapter.request Reserve",
+      "at": 1796135628477,
+      "ok": true,
+      "result": {
+        "version": 1,
+        "kind": "VERIFIED_SIGNATURES_NOT_SENT",
+        "requestHash": "eec9011936204c59556b413f248b2d77937871e06d5f76ea472dcc481cc5c2c4",
+        "network": "mainnet",
+        "identityKey": "029ec0012f79f279ba2e75e6b3d69dee93c8b18c5ee4a84252a81d532aa45612e8",
+        "signingKey": "02a72c4a08c019c40be64aa3ffdac0fc393072d4ccfd5ec3bed22a133635544a54",
+        "transactionSignature": null,
+        "signature": "3045022100ee6eb5ffa8446a98068faebf9df02c138a1fa0acee6b6798a1b9a133559a647702206691ed4426e5fa5b8a8c5dcf3467782fa818e731de7ae306677d580100e75541"
+      }
+    },
+    {
+      "name": "verifyResponse Reserve (page)",
+      "at": 1796135634697,
+      "ok": true,
+      "result": true
+    },
+    {
+      "name": "server verify Reserve (adapter + independent SDK)",
+      "at": 1796135634708,
+      "ok": true,
+      "result": {
+        "action": "Reserve",
+        "at": "2026-12-01T14:33:54.727Z",
+        "requestHash": "eec9011936204c59556b413f248b2d77937871e06d5f76ea472dcc481cc5c2c4",
+        "adapterVerified": true,
+        "adapterError": null,
+        "sdk": {
+          "verifier": "@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)",
+          "keyArgs": {
+            "protocolID": [
+              1,
+              "boxsv custody"
+            ],
+            "keyID": "mainnet:owner:v1",
+            "counterparty": "self"
+          },
+          "envelopeSha256": "695a26a4a3f3f3459fab610e0ebe40591f9f05830a14c868c3fd15750959ac3a",
+          "envelopeSignatureValid": true
+        },
+        "sdkError": null,
+        "allVerified": true,
+        "transactionSignature": null,
+        "envelopeSignature": "3045022100ee6eb5ffa8446a98068faebf9df02c138a1fa0acee6b6798a1b9a133559a647702206691ed4426e5fa5b8a8c5dcf3467782fa818e731de7ae306677d580100e75541",
+        "sendAttempted": false,
+        "broadcast": false,
+        "evidence": "session.json"
+      }
+    },
+    {
+      "name": "adapter.send throws Reserve",
+      "at": 1796135634733,
+      "ok": true,
+      "result": "SEND_DISABLED"
+    },
+    {
+      "name": "adapter.request Open",
+      "at": 1796135634737,
+      "ok": true,
+      "result": {
+        "version": 1,
+        "kind": "VERIFIED_SIGNATURES_NOT_SENT",
+        "requestHash": "71e0c529a2d9886eb2c41396395f13cf41a054ee32dc48a5fc90ab326ef71b09",
+        "network": "mainnet",
+        "identityKey": "029ec0012f79f279ba2e75e6b3d69dee93c8b18c5ee4a84252a81d532aa45612e8",
+        "signingKey": "02a72c4a08c019c40be64aa3ffdac0fc393072d4ccfd5ec3bed22a133635544a54",
+        "transactionSignature": "3045022100a1d3844923d339075cd2db432f03a3f87cc7dd9bcd333170ca7ec24f5639d3db022056f19e093fb8c56c29cbd0e34ecd7760a9429a37f8d07e4990437f0e2855ae7041",
+        "signature": "30440220331601e9cc50b6a2821c536135ea111e7098b90e04b29006aeb1f06b5b6808e90220131944ed154674f1ab63c71b028d313b26f80746615f848d727ff38dfac37516"
+      }
+    },
+    {
+      "name": "verifyResponse Open (page)",
+      "at": 1796135645613,
+      "ok": true,
+      "result": true
+    },
+    {
+      "name": "server verify Open (adapter + independent SDK)",
+      "at": 1796135645625,
+      "ok": true,
+      "result": {
+        "action": "Open",
+        "at": "2026-12-01T14:34:05.651Z",
+        "requestHash": "71e0c529a2d9886eb2c41396395f13cf41a054ee32dc48a5fc90ab326ef71b09",
+        "adapterVerified": true,
+        "adapterError": null,
+        "sdk": {
+          "verifier": "@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)",
+          "keyArgs": {
+            "protocolID": [
+              1,
+              "boxsv custody"
+            ],
+            "keyID": "mainnet:owner:v1",
+            "counterparty": "self"
+          },
+          "transactionSignatureValid": true,
+          "envelopeSha256": "5be3900b4f12608db449b22e3b6e44e526360381f8d8e37f9b17ca7748cb524e",
+          "envelopeSignatureValid": true
+        },
+        "sdkError": null,
+        "allVerified": true,
+        "transactionSignature": "3045022100a1d3844923d339075cd2db432f03a3f87cc7dd9bcd333170ca7ec24f5639d3db022056f19e093fb8c56c29cbd0e34ecd7760a9429a37f8d07e4990437f0e2855ae7041",
+        "envelopeSignature": "30440220331601e9cc50b6a2821c536135ea111e7098b90e04b29006aeb1f06b5b6808e90220131944ed154674f1ab63c71b028d313b26f80746615f848d727ff38dfac37516",
+        "sendAttempted": false,
+        "broadcast": false,
+        "evidence": "session.json"
+      }
+    },
+    {
+      "name": "adapter.send throws Open",
+      "at": 1796135645656,
+      "ok": true,
+      "result": "SEND_DISABLED"
+    },
+    {
+      "name": "adapter.request Withdraw",
+      "at": 1796135645659,
+      "ok": true,
+      "result": {
+        "version": 1,
+        "kind": "VERIFIED_SIGNATURES_NOT_SENT",
+        "requestHash": "7cbf886928e05c438bef1eeac366b23438e5a1e3f8656490286a01b2964d07b2",
+        "network": "mainnet",
+        "identityKey": "029ec0012f79f279ba2e75e6b3d69dee93c8b18c5ee4a84252a81d532aa45612e8",
+        "signingKey": "02a72c4a08c019c40be64aa3ffdac0fc393072d4ccfd5ec3bed22a133635544a54",
+        "transactionSignature": "304402205a5c5f495b6710568b0d9ef66dd1ef6e2dfb8306cb85ddd9a4dd444bbc9de8cb022020cd3a7ec6cdc60db57d7f8741f9e0a66e1df6abcae9282154b2d70e46bc4a0b41",
+        "signature": "304402204ec179c50d69dc13da13f76f85b9ce3a977494b9ab63293fc8d5147582149a30022055efcecb8fbcb894632300c87dd2f9a1dacf9c647cc724492c09fee7364edfa3"
+      }
+    },
+    {
+      "name": "verifyResponse Withdraw (page)",
+      "at": 1796135656656,
+      "ok": true,
+      "result": true
+    },
+    {
+      "name": "server verify Withdraw (adapter + independent SDK)",
+      "at": 1796135656675,
+      "ok": true,
+      "result": {
+        "action": "Withdraw",
+        "at": "2026-12-01T14:34:16.703Z",
+        "requestHash": "7cbf886928e05c438bef1eeac366b23438e5a1e3f8656490286a01b2964d07b2",
+        "adapterVerified": true,
+        "adapterError": null,
+        "sdk": {
+          "verifier": "@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)",
+          "keyArgs": {
+            "protocolID": [
+              1,
+              "boxsv custody"
+            ],
+            "keyID": "mainnet:owner:v1",
+            "counterparty": "self"
+          },
+          "transactionSignatureValid": true,
+          "envelopeSha256": "1aafa4c0ad11380bca5e36d99dcbfd10c86acb47e8f0dca48ceca52a3b8ddc11",
+          "envelopeSignatureValid": true
+        },
+        "sdkError": null,
+        "allVerified": true,
+        "transactionSignature": "304402205a5c5f495b6710568b0d9ef66dd1ef6e2dfb8306cb85ddd9a4dd444bbc9de8cb022020cd3a7ec6cdc60db57d7f8741f9e0a66e1df6abcae9282154b2d70e46bc4a0b41",
+        "envelopeSignature": "304402204ec179c50d69dc13da13f76f85b9ce3a977494b9ab63293fc8d5147582149a30022055efcecb8fbcb894632300c87dd2f9a1dacf9c647cc724492c09fee7364edfa3",
+        "sendAttempted": false,
+        "broadcast": false,
+        "evidence": "session.json"
+      }
+    },
+    {
+      "name": "adapter.send throws Withdraw",
+      "at": 1796135656708,
+      "ok": true,
+      "result": "SEND_DISABLED"
+    }
+  ],
+  "error": null,
+  "extensionId": "mlbnicldlpdimbjdcncnklfempedeipj"
+}
