@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoxSV · live Yours compatibility (no-send)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #0b0e14; color: #d7e0ea; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  h1 { font-size: 15px; margin: 0 0 4px; color: #fbbf24; }
+  .sub { color: #8b98a9; margin-bottom: 12px; }
+  #status { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #1c2534; border: 1px solid #22304a; }
+  pre { white-space: pre-wrap; word-break: break-all; background: #121722; border: 1px solid #22304a; padding: 10px; border-radius: 6px; max-height: 70vh; overflow: auto; }
+  .ok { color: #4ade80; } .bad { color: #f87171; }
+</style>
+</head>
+<body>
+<h1>BoxSV · live Yours Wallet compatibility session <span id="status">idle</span></h1>
+<div class="sub">Real installed Yours extension · disposable wallet · zero sats · no-send adapter (send() always throws) · served from 127.0.0.1 only</div>
+<pre id="log"></pre>
+<script src="/adapter.js"></script>
+<script>
+(() => {
+  'use strict';
+  const A = window.BoxSVWalletTransport;
+  const S = window.__boxsvCompat = { status: 'idle', startedAt: null, finishedAt: null, steps: [], error: null, extensionId: new URLSearchParams(location.search).get('ext') };
+  const setStatus = s => { S.status = s; document.getElementById('status').textContent = s; };
+  const log = async (...a) => {
+    const line = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ');
+    document.getElementById('log').textContent += line + '\n';
+    try { await fetch('/api/log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ at: Date.now(), kind: 'page', line }) }); } catch {}
+  };
+  const step = async (name, fn) => {
+    const s = { name, at: Date.now() };
+    try { const v = await fn(); s.ok = true; s.result = v; await log('✓ ' + name, v === undefined ? '' : v); }
+    catch (e) { s.ok = false; s.error = String(e && e.message || e); await log('✗ ' + name + ' — ' + s.error); S.steps.push(s); throw e; }
+    S.steps.push(s);
+    return s.result;
+  };
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Error(url + ' ' + r.status + ' ' + JSON.stringify(j));
+    return j;
+  };
+  // Provider wrapper: records every real extension call and the extension's own error text,
+  // which the adapter otherwise collapses to PROVIDER_ERROR.
+  const loggedProvider = target => new Proxy(target, {
+    get(t, m) {
+      const v = t[m];
+      if (typeof v !== 'function') return v;
+      return async args => {
+        const a = args ?? {};
+        const summary = { method: m, args: a.identityKey === true ? { identityKey: true } : { protocolID: a.protocolID, keyID: a.keyID, counterparty: a.counterparty, forSelf: a.forSelf, hashToDirectlySignBytes: Array.isArray(a.hashToDirectlySign) ? a.hashToDirectlySign.length : undefined, dataBytes: Array.isArray(a.data) ? a.data.length : undefined } };
+        const t0 = Date.now();
+        try { const r = await v.call(t, args); await fetch('/api/log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'provider', ...summary, ok: true, ms: Date.now() - t0, resultKeys: r && typeof r === 'object' ? Object.keys(r) : typeof r }) }); return r; }
+        catch (e) { await fetch('/api/log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'provider', ...summary, ok: false, ms: Date.now() - t0, error: String(e && e.message || e) }) }); throw e; }
+      };
+    },
+  });
+
+  window.runBoxsvCompat = () => {
+    setStatus('running'); S.startedAt = Date.now();
+    (async () => {
+      try {
+        await log('extension id (unpacked copy)', S.extensionId, 'window.yours:', typeof window.yours, 'window.CWI:', typeof window.CWI);
+        // The real injected provider (Yours inject.js → window.CWI), wrapped for call logging.
+        const provider = loggedProvider(window.CWI);
+        await step('provider surface', async () => {
+          if (typeof window.CWI !== 'object' || !window.CWI) throw Error('NO_CWI_OBJECT');
+          const need = ['waitForAuthentication', 'isAuthenticated', 'getNetwork', 'getPublicKey', 'createSignature'];
+          const missing = need.filter(m => typeof window.CWI[m] !== 'function');
+          if (missing.length) throw Error('MISSING_METHODS ' + missing.join(','));
+          const unused = {};
+          for (const m of ['getVersion', 'getHeight', 'createAction', 'signAction', 'verifySignature', 'listOutputs', 'getHeaderForHeight']) unused[m] = typeof window.CWI[m];
+          return { windowYours: typeof window.yours, methodsPresent: need, unusedMethodsPresent: unused };
+        });
+        await step('waitForAuthentication', async () => provider.waitForAuthentication({}));
+        await step('isAuthenticated', async () => provider.isAuthenticated({}));
+        const network = await step('getNetwork', async () => (await provider.getNetwork({})).network);
+        await step('getVersion', async () => { try { return await window.CWI.getVersion({}); } catch (e) { return { error: String(e && e.message || e) }; } });
+        const identityKey = await step('getPublicKey identity', async () => (await provider.getPublicKey({ identityKey: true })).publicKey);
+        const signingKey = await step('getPublicKey derived ' + JSON.stringify(A.keyArgs(network)) + ' forSelf', async () => (await provider.getPublicKey({ ...A.keyArgs(network), forSelf: true })).publicKey);
+        const plan = await post('/api/enroll', { network, identityKey, signingKey, reportedAt: Date.now(), extensionId: S.extensionId });
+        await step('server enroll → prepared Reserve/Open/Withdraw bound to reported keys', async () => ({
+          independentDerivation: plan.independentDerivation,
+          requests: plan.requests.map(r => ({ action: r.action, id: r.request.id, expectedRequestHash: r.expectedRequestHash, hasTransaction: !!r.request.transaction })),
+        }));
+        for (const { action, request, expectedRequestHash } of plan.requests) {
+          const adapter = new A.WalletTransport(provider, { ...plan.policy, allowSigning: true, timeoutMs: 120000 });
+          const response = await step('adapter.request ' + action, async () => adapter.request(request, { expectedRequestHash }));
+          await step('verifyResponse ' + action + ' (page)', async () => A.verifyResponse(request, response, plan.policy));
+          await step('server verify ' + action + ' (adapter + independent SDK)', async () => post('/api/result', { action, request, response }));
+          await step('adapter.send throws ' + action, async () => { try { adapter.send('00'); } catch (e) { if (e.message !== 'SEND_DISABLED') throw e; return 'SEND_DISABLED'; } throw Error('SEND_ALLOWED'); });
+          adapter.disconnect();
+        }
+        S.finishedAt = Date.now(); setStatus('done'); await log('DONE — all signatures verified; nothing sent, nothing broadcast.');
+      } catch (e) {
+        S.finishedAt = Date.now(); S.error = String(e && e.message || e); setStatus('failed'); await log('FAILED — ' + S.error);
+      }
+    })();
+    return true;
+  };
+  log('harness loaded; window.CWI:', typeof window.CWI, 'adapter exports:', Object.keys(A).join(','));
+})();
+</script>
+</body>
+</html>

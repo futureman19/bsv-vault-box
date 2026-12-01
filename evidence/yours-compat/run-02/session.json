@@ -1,0 +1,874 @@
+{
+  "startedAt": "2026-12-01T14:36:53.927Z",
+  "origin": "http://127.0.0.1:8792",
+  "providerCalls": [
+    {
+      "at": 1796135821825,
+      "kind": "page",
+      "line": "harness loaded; window.CWI: object adapter exports: WalletTransport,requestHash,verifyResponse,keyArgs"
+    },
+    {
+      "at": 1796135821847,
+      "kind": "page",
+      "line": "extension id (unpacked copy) mlbnicldlpdimbjdcncnklfempedeipj window.yours: undefined window.CWI: object"
+    },
+    {
+      "at": 1796135821850,
+      "kind": "page",
+      "line": "✓ provider surface {\"windowYours\":\"undefined\",\"methodsPresent\":[\"waitForAuthentication\",\"isAuthenticated\",\"getNetwork\",\"getPublicKey\",\"createSignature\"],\"unusedMethodsPresent\":{\"getVersion\":\"function\",\"getHeight\":\"function\",\"createAction\":\"function\",\"signAction\":\"function\",\"verifySignature\":\"function\",\"listOutputs\":\"function\",\"getHeaderForHeight\":\"function\"}}"
+    },
+    {
+      "at": "2026-12-01T14:37:01.861Z",
+      "kind": "provider",
+      "method": "waitForAuthentication",
+      "args": {},
+      "ok": true,
+      "ms": 9,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": 1796135821863,
+      "kind": "page",
+      "line": "✓ waitForAuthentication {\"authenticated\":true}"
+    },
+    {
+      "at": "2026-12-01T14:37:01.866Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": 1796135821868,
+      "kind": "page",
+      "line": "✓ isAuthenticated {\"authenticated\":true}"
+    },
+    {
+      "at": "2026-12-01T14:37:01.872Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": 1796135821873,
+      "kind": "page",
+      "line": "✓ getNetwork mainnet"
+    },
+    {
+      "at": 1796135821876,
+      "kind": "page",
+      "line": "✓ getVersion {\"version\":\"yours-wallet-5.1.1\"}"
+    },
+    {
+      "at": "2026-12-01T14:37:03.212Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1332,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": 1796135823215,
+      "kind": "page",
+      "line": "✓ getPublicKey identity 0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab"
+    },
+    {
+      "at": "2026-12-01T14:37:04.590Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1372,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": 1796135824591,
+      "kind": "page",
+      "line": "✓ getPublicKey derived {\"protocolID\":[1,\"boxsv custody\"],\"keyID\":\"mainnet:owner:v1\",\"counterparty\":\"self\"} forSelf 03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371"
+    },
+    {
+      "at": 1796135824650,
+      "kind": "page",
+      "line": "✓ server enroll → prepared Reserve/Open/Withdraw bound to reported keys {\"independentDerivation\":{\"method\":\"Mnemonic.toSeed → HD.fromSeed → m/0'/236'/0'/0/0 → ProtoWallet BRC-42 {\\\"protocolID\\\":[1,\\\"boxsv custody\\\"],\\\"keyID\\\":\\\"mainnet:owner:v1\\\",\\\"counterparty\\\":\\\"self\\\"}\",\"expectedIdentityKey\":\"0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab\",\"expectedSigningKey\":\"03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371\",\"identityMatches\":true,\"signingKeyMatches\":true},\"requests\":[{\"action\":\"Reserve\",\"id\":\"live-reserve-da9c9274b02c53cc\",\"expectedRequestHash\":\"635d088c8d63f4e31af9a0c8e82c46239eb73f749bc2f5bef7efb449edd998e7\",\"hasTransaction\":false},{\"action\":\"Open\",\"id\":\"live-open-68ce31950e3b9e6f\",\"expectedRequestHash\":\"d0850810bc334562dca246a3a67288d95dd4579d002e7adfaf21cdd44b4b3a1b\",\"hasTransaction\":true},{\"action\":\"Withdraw\",\"id\":\"live-withdraw-09cbdb8c441eb082\",\"expectedRequestHash\":\"9ff0774caa40ea9eedfd6c823ecd56001b42b312aa610ee3b30f54c308a9e043\",\"hasTransaction\":true}]}"
+    },
+    {
+      "at": "2026-12-01T14:37:04.677Z",
+      "kind": "provider",
+      "method": "waitForAuthentication",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:04.681Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:04.684Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:05.994Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1308,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:07.306Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1309,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:08.758Z",
+      "kind": "provider",
+      "method": "createSignature",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "dataBytes": 345
+      },
+      "ok": true,
+      "ms": 1448,
+      "resultKeys": [
+        "signature"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:08.774Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:08.777Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:10.726Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1947,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:12.665Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1936,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": 1796135832675,
+      "kind": "page",
+      "line": "✓ adapter.request Reserve {\"version\":1,\"kind\":\"VERIFIED_SIGNATURES_NOT_SENT\",\"requestHash\":\"635d088c8d63f4e31af9a0c8e82c46239eb73f749bc2f5bef7efb449edd998e7\",\"network\":\"mainnet\",\"identityKey\":\"0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab\",\"signingKey\":\"03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371\",\"transactionSignature\":null,\"signature\":\"304402202b4eb65a63d68062f62b7c33579fa2e53dd52eb38c9c9b36f9b626ddb7ac7a6c022049d88ac05bf1f75a5ffef78d635745ca2c34fae91d0ce0f9a526aa466ee70787\"}"
+    },
+    {
+      "at": 1796135832685,
+      "kind": "page",
+      "line": "✓ verifyResponse Reserve (page) true"
+    },
+    {
+      "at": 1796135832719,
+      "kind": "page",
+      "line": "✓ server verify Reserve (adapter + independent SDK) {\"action\":\"Reserve\",\"at\":\"2026-12-01T14:37:12.717Z\",\"requestHash\":\"635d088c8d63f4e31af9a0c8e82c46239eb73f749bc2f5bef7efb449edd998e7\",\"adapterVerified\":true,\"adapterError\":null,\"sdk\":{\"verifier\":\"@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)\",\"keyArgs\":{\"protocolID\":[1,\"boxsv custody\"],\"keyID\":\"mainnet:owner:v1\",\"counterparty\":\"self\"},\"envelopeSha256\":\"1155e7734faf63e15363638bdc0f911035665e084ef124f2740370d453b5a821\",\"envelopeSignatureValid\":true},\"sdkError\":null,\"allVerified\":true,\"transactionSignature\":null,\"envelopeSignature\":\"304402202b4eb65a63d68062f62b7c33579fa2e53dd52eb38c9c9b36f9b626ddb7ac7a6c022049d88ac05bf1f75a5ffef78d635745ca2c34fae91d0ce0f9a526aa466ee70787\",\"sendAttempted\":false,\"broadcast\":false,\"evidence\":\"session.json\"}"
+    },
+    {
+      "at": 1796135832721,
+      "kind": "page",
+      "line": "✓ adapter.send throws Reserve SEND_DISABLED"
+    },
+    {
+      "at": "2026-12-01T14:37:12.732Z",
+      "kind": "provider",
+      "method": "waitForAuthentication",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:12.736Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:12.740Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 3,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:14.041Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1298,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:15.377Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1333,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:16.739Z",
+      "kind": "provider",
+      "method": "createSignature",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "hashToDirectlySignBytes": 32
+      },
+      "ok": true,
+      "ms": 1359,
+      "resultKeys": [
+        "signature"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:16.750Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 5,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:16.755Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:18.104Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1346,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:19.371Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1265,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:20.789Z",
+      "kind": "provider",
+      "method": "createSignature",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "dataBytes": 485
+      },
+      "ok": true,
+      "ms": 1415,
+      "resultKeys": [
+        "signature"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:20.798Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:20.801Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:22.137Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1333,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:23.468Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1328,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": 1796135843481,
+      "kind": "page",
+      "line": "✓ adapter.request Open {\"version\":1,\"kind\":\"VERIFIED_SIGNATURES_NOT_SENT\",\"requestHash\":\"d0850810bc334562dca246a3a67288d95dd4579d002e7adfaf21cdd44b4b3a1b\",\"network\":\"mainnet\",\"identityKey\":\"0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab\",\"signingKey\":\"03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371\",\"transactionSignature\":\"304402206b6842875f02659c3c7eebdbf10bd0fc3c9d6b0f13cd86cd71808f2ee296c09b022024f27edd1a47b282f7c0ba1aaf8844f5b27008e85ecba8f4a5ccc600c051bc0b41\",\"signature\":\"304402206ce7d39e36fd11f6eab92c77dd35d926ac275d74309aeedd52b6da9b2388bfab02204d6ceab1b3692fe14f63b7315f40797ba463b9f852f7e4bc0728f7caabb8e568\"}"
+    },
+    {
+      "at": 1796135843497,
+      "kind": "page",
+      "line": "✓ verifyResponse Open (page) true"
+    },
+    {
+      "at": 1796135843537,
+      "kind": "page",
+      "line": "✓ server verify Open (adapter + independent SDK) {\"action\":\"Open\",\"at\":\"2026-12-01T14:37:23.534Z\",\"requestHash\":\"d0850810bc334562dca246a3a67288d95dd4579d002e7adfaf21cdd44b4b3a1b\",\"adapterVerified\":true,\"adapterError\":null,\"sdk\":{\"verifier\":\"@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)\",\"keyArgs\":{\"protocolID\":[1,\"boxsv custody\"],\"keyID\":\"mainnet:owner:v1\",\"counterparty\":\"self\"},\"transactionSignatureValid\":true,\"envelopeSha256\":\"becd93c90a62940050a39465d17520208f8c8ddb977ee0fca07667ee2443c09e\",\"envelopeSignatureValid\":true},\"sdkError\":null,\"allVerified\":true,\"transactionSignature\":\"304402206b6842875f02659c3c7eebdbf10bd0fc3c9d6b0f13cd86cd71808f2ee296c09b022024f27edd1a47b282f7c0ba1aaf8844f5b27008e85ecba8f4a5ccc600c051bc0b41\",\"envelopeSignature\":\"304402206ce7d39e36fd11f6eab92c77dd35d926ac275d74309aeedd52b6da9b2388bfab02204d6ceab1b3692fe14f63b7315f40797ba463b9f852f7e4bc0728f7caabb8e568\",\"sendAttempted\":false,\"broadcast\":false,\"evidence\":\"session.json\"}"
+    },
+    {
+      "at": 1796135843540,
+      "kind": "page",
+      "line": "✓ adapter.send throws Open SEND_DISABLED"
+    },
+    {
+      "at": "2026-12-01T14:37:23.548Z",
+      "kind": "provider",
+      "method": "waitForAuthentication",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:23.553Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:23.556Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:24.854Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1294,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:26.121Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1264,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:27.462Z",
+      "kind": "provider",
+      "method": "createSignature",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "hashToDirectlySignBytes": 32
+      },
+      "ok": true,
+      "ms": 1338,
+      "resultKeys": [
+        "signature"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:27.470Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:27.475Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 2,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:28.758Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1280,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:30.096Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1335,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:31.366Z",
+      "kind": "provider",
+      "method": "createSignature",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "dataBytes": 487
+      },
+      "ok": true,
+      "ms": 1267,
+      "resultKeys": [
+        "signature"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:31.373Z",
+      "kind": "provider",
+      "method": "isAuthenticated",
+      "args": {},
+      "ok": true,
+      "ms": 1,
+      "resultKeys": [
+        "authenticated"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:31.377Z",
+      "kind": "provider",
+      "method": "getNetwork",
+      "args": {},
+      "ok": true,
+      "ms": 0,
+      "resultKeys": [
+        "network"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:32.631Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "identityKey": true
+      },
+      "ok": true,
+      "ms": 1252,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": "2026-12-01T14:37:33.869Z",
+      "kind": "provider",
+      "method": "getPublicKey",
+      "args": {
+        "protocolID": [
+          1,
+          "boxsv custody"
+        ],
+        "keyID": "mainnet:owner:v1",
+        "counterparty": "self",
+        "forSelf": true
+      },
+      "ok": true,
+      "ms": 1235,
+      "resultKeys": [
+        "publicKey"
+      ]
+    },
+    {
+      "at": 1796135853882,
+      "kind": "page",
+      "line": "✓ adapter.request Withdraw {\"version\":1,\"kind\":\"VERIFIED_SIGNATURES_NOT_SENT\",\"requestHash\":\"9ff0774caa40ea9eedfd6c823ecd56001b42b312aa610ee3b30f54c308a9e043\",\"network\":\"mainnet\",\"identityKey\":\"0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab\",\"signingKey\":\"03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371\",\"transactionSignature\":\"30450221009e175f1fa08f60d3721dbaaa0204ad3d7353f2b6a7592252eb5c23a04e48415c02207baedd793c69ff09601b692db3bf1c1f3032665fd2979755e63bbe82fbe698c441\",\"signature\":\"3045022100f542a1a764db5610f6324840bacf21b800c9b87ee668fd0478b9555c9fa59c6402206bdd89faf580baa01ae0df5737c948fba50fea4e879226e7333e522f32fb2b2b\"}"
+    },
+    {
+      "at": 1796135853893,
+      "kind": "page",
+      "line": "✓ verifyResponse Withdraw (page) true"
+    },
+    {
+      "at": 1796135853915,
+      "kind": "page",
+      "line": "✓ server verify Withdraw (adapter + independent SDK) {\"action\":\"Withdraw\",\"at\":\"2026-12-01T14:37:33.913Z\",\"requestHash\":\"9ff0774caa40ea9eedfd6c823ecd56001b42b312aa610ee3b30f54c308a9e043\",\"adapterVerified\":true,\"adapterError\":null,\"sdk\":{\"verifier\":\"@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)\",\"keyArgs\":{\"protocolID\":[1,\"boxsv custody\"],\"keyID\":\"mainnet:owner:v1\",\"counterparty\":\"self\"},\"transactionSignatureValid\":true,\"envelopeSha256\":\"d2d51d023f6204d21c5ab0695bbe8fce2ba632d96bd95495484fbfdbf9c5db4c\",\"envelopeSignatureValid\":true},\"sdkError\":null,\"allVerified\":true,\"transactionSignature\":\"30450221009e175f1fa08f60d3721dbaaa0204ad3d7353f2b6a7592252eb5c23a04e48415c02207baedd793c69ff09601b692db3bf1c1f3032665fd2979755e63bbe82fbe698c441\",\"envelopeSignature\":\"3045022100f542a1a764db5610f6324840bacf21b800c9b87ee668fd0478b9555c9fa59c6402206bdd89faf580baa01ae0df5737c948fba50fea4e879226e7333e522f32fb2b2b\",\"sendAttempted\":false,\"broadcast\":false,\"evidence\":\"session.json\"}"
+    },
+    {
+      "at": 1796135853918,
+      "kind": "page",
+      "line": "✓ adapter.send throws Withdraw SEND_DISABLED"
+    },
+    {
+      "at": 1796135853921,
+      "kind": "page",
+      "line": "DONE — all signatures verified; nothing sent, nothing broadcast."
+    }
+  ],
+  "enroll": {
+    "at": "2026-12-01T14:37:04.647Z",
+    "reported": {
+      "network": "mainnet",
+      "identityKey": "0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab",
+      "signingKey": "03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371",
+      "reportedAt": 1796135824594,
+      "extensionId": "mlbnicldlpdimbjdcncnklfempedeipj"
+    },
+    "policy": {
+      "network": "mainnet",
+      "identityKey": "0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab",
+      "signingKey": "03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371"
+    },
+    "independentDerivation": {
+      "method": "Mnemonic.toSeed → HD.fromSeed → m/0'/236'/0'/0/0 → ProtoWallet BRC-42 {\"protocolID\":[1,\"boxsv custody\"],\"keyID\":\"mainnet:owner:v1\",\"counterparty\":\"self\"}",
+      "expectedIdentityKey": "0357dd30130827e293b281644b29f6d18493bf3de012145e246c0a7d1a3c3247ab",
+      "expectedSigningKey": "03384ee3ed81639d1df91cf53e65fa4d28f6e7bef4426a384acd4dccdf98bc7371",
+      "identityMatches": true,
+      "signingKeyMatches": true
+    },
+    "requests": [
+      {
+        "action": "Reserve",
+        "id": "live-reserve-da9c9274b02c53cc",
+        "requestHash": "635d088c8d63f4e31af9a0c8e82c46239eb73f749bc2f5bef7efb449edd998e7",
+        "digestHex": null,
+        "transactionSignatureRequested": false
+      },
+      {
+        "action": "Open",
+        "id": "live-open-68ce31950e3b9e6f",
+        "requestHash": "d0850810bc334562dca246a3a67288d95dd4579d002e7adfaf21cdd44b4b3a1b",
+        "digestHex": "c054c965b898d3182761f3f2f31e78ad78d45b4b387bbaf19c278313d19c101f",
+        "transactionSignatureRequested": true
+      },
+      {
+        "action": "Withdraw",
+        "id": "live-withdraw-09cbdb8c441eb082",
+        "requestHash": "9ff0774caa40ea9eedfd6c823ecd56001b42b312aa610ee3b30f54c308a9e043",
+        "digestHex": "6e560717f27f486d0e58834f5041fdc7d5fe4fe9a5479e6cc6d4381ac726926a",
+        "transactionSignatureRequested": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "action": "Reserve",
+      "at": "2026-12-01T14:37:12.717Z",
+      "requestHash": "635d088c8d63f4e31af9a0c8e82c46239eb73f749bc2f5bef7efb449edd998e7",
+      "adapterVerified": true,
+      "adapterError": null,
+      "sdk": {
+        "verifier": "@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)",
+        "keyArgs": {
+          "protocolID": [
+            1,
+            "boxsv custody"
+          ],
+          "keyID": "mainnet:owner:v1",
+          "counterparty": "self"
+        },
+        "envelopeSha256": "1155e7734faf63e15363638bdc0f911035665e084ef124f2740370d453b5a821",
+        "envelopeSignatureValid": true
+      },
+      "sdkError": null,
+      "allVerified": true,
+      "transactionSignature": null,
+      "envelopeSignature": "304402202b4eb65a63d68062f62b7c33579fa2e53dd52eb38c9c9b36f9b626ddb7ac7a6c022049d88ac05bf1f75a5ffef78d635745ca2c34fae91d0ce0f9a526aa466ee70787",
+      "sendAttempted": false,
+      "broadcast": false
+    },
+    {
+      "action": "Open",
+      "at": "2026-12-01T14:37:23.534Z",
+      "requestHash": "d0850810bc334562dca246a3a67288d95dd4579d002e7adfaf21cdd44b4b3a1b",
+      "adapterVerified": true,
+      "adapterError": null,
+      "sdk": {
+        "verifier": "@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)",
+        "keyArgs": {
+          "protocolID": [
+            1,
+            "boxsv custody"
+          ],
+          "keyID": "mainnet:owner:v1",
+          "counterparty": "self"
+        },
+        "transactionSignatureValid": true,
+        "envelopeSha256": "becd93c90a62940050a39465d17520208f8c8ddb977ee0fca07667ee2443c09e",
+        "envelopeSignatureValid": true
+      },
+      "sdkError": null,
+      "allVerified": true,
+      "transactionSignature": "304402206b6842875f02659c3c7eebdbf10bd0fc3c9d6b0f13cd86cd71808f2ee296c09b022024f27edd1a47b282f7c0ba1aaf8844f5b27008e85ecba8f4a5ccc600c051bc0b41",
+      "envelopeSignature": "304402206ce7d39e36fd11f6eab92c77dd35d926ac275d74309aeedd52b6da9b2388bfab02204d6ceab1b3692fe14f63b7315f40797ba463b9f852f7e4bc0728f7caabb8e568",
+      "sendAttempted": false,
+      "broadcast": false
+    },
+    {
+      "action": "Withdraw",
+      "at": "2026-12-01T14:37:33.913Z",
+      "requestHash": "9ff0774caa40ea9eedfd6c823ecd56001b42b312aa610ee3b30f54c308a9e043",
+      "adapterVerified": true,
+      "adapterError": null,
+      "sdk": {
+        "verifier": "@bsv/sdk 4.1.1 ECDSA.verify(SHA-256 digest, DER, reported derived public key)",
+        "keyArgs": {
+          "protocolID": [
+            1,
+            "boxsv custody"
+          ],
+          "keyID": "mainnet:owner:v1",
+          "counterparty": "self"
+        },
+        "transactionSignatureValid": true,
+        "envelopeSha256": "d2d51d023f6204d21c5ab0695bbe8fce2ba632d96bd95495484fbfdbf9c5db4c",
+        "envelopeSignatureValid": true
+      },
+      "sdkError": null,
+      "allVerified": true,
+      "transactionSignature": "30450221009e175f1fa08f60d3721dbaaa0204ad3d7353f2b6a7592252eb5c23a04e48415c02207baedd793c69ff09601b692db3bf1c1f3032665fd2979755e63bbe82fbe698c441",
+      "envelopeSignature": "3045022100f542a1a764db5610f6324840bacf21b800c9b87ee668fd0478b9555c9fa59c6402206bdd89faf580baa01ae0df5737c948fba50fea4e879226e7333e522f32fb2b2b",
+      "sendAttempted": false,
+      "broadcast": false
+    }
+  ],
+  "status": "all-results-received"
+}

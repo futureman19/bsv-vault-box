@@ -1,0 +1,39 @@
+{
+  "status": "failed",
+  "startedAt": 1796135530526,
+  "finishedAt": 1796135530539,
+  "steps": [
+    {
+      "name": "provider surface",
+      "at": 1796135530529,
+      "ok": true,
+      "result": {
+        "windowYours": "undefined",
+        "methodsPresent": [
+          "waitForAuthentication",
+          "isAuthenticated",
+          "getNetwork",
+          "getPublicKey",
+          "createSignature"
+        ],
+        "unusedMethodsPresent": {
+          "getVersion": "function",
+          "getHeight": "function",
+          "createAction": "function",
+          "signAction": "function",
+          "verifySignature": "function",
+          "listOutputs": "function",
+          "getHeaderForHeight": "function"
+        }
+      }
+    },
+    {
+      "name": "waitForAuthentication",
+      "at": 1796135530531,
+      "ok": false,
+      "error": "IP address originators are not permitted."
+    }
+  ],
+  "error": "IP address originators are not permitted.",
+  "extensionId": "mlbnicldlpdimbjdcncnklfempedeipj"
+}

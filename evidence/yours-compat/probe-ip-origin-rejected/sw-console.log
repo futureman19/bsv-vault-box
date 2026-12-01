@@ -1,0 +1,298 @@
+[sw] chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj/background.js
+[sw:log] Yours Wallet Background Script Running!
+[sw:log] [background] Received message: switchAccount originator: undefined from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] switchAccount: starting
+[sw:log] [background] switchAccount: storage loaded, initializing wallet
+[sw:log] [background] initializeWallet: starting, current accountContext: false
+[sw:log] [background] initializeWallet: calling initWallet...
+[sw:log] [initWallet] +0ms createWebWallet start (activeRemote=https://wallet.1sat.app, backups=0)
+[sw:log] [initWallet] +1408ms createWebWallet done; active=wallet stores=[{"name":"wallet","active":true,"enabled":true},{"name":"wallet","active":false,"enabled":false}]
+[sw:log] [initWallet] +1409ms permissions + sync context ready
+[sw:log] [initWallet] +1446ms beforeSync start
+[sw:log] [background] initializeWallet: hasPendingRestore for 035524c4...: false
+[sw:log] [initWallet] +1448ms beforeSync done
+[sw:log] [initWallet] Starting address sync...
+[sw:log] [background] initializeWallet: initWallet returned, accountContext: true
+[sw:log] [background] initializeWallet: bound permission callbacks
+[sw:log] [background] switchAccount: wallet initialized successfully
+[sw:log] [ChaintracksClient] findChainTipHeader: 977941 00000000000000000f369a1cbff0e41b3e82a7d57066d21915c5b22f483a3eb0
+[sw:log] [initWallet] Address sync complete: {processed: 0, failed: 0, lastScore: 0, addresses: Array(10)}
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[1,"sigma"],"keyID":"identity-0","counterparty":"self"} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] Received message: listOutputs originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: listOutputs
+[sw:log] [background] Received message: getReceiveAddress originator: undefined from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] Received message: getBalance originator: undefined from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getBalance originator: undefined from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] Received message: listOutputs originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: listOutputs
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"identityKey":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 5","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 6","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 7","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 8","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 9","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 10","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 11","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 12","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 13","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: listOutputs originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: listOutputs
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 14","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 15","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 16","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 17","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 18","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 19","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 20","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 21","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 22","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 23","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 24","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getBalance originator: undefined from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"identityKey":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 5","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 6","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 7","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 8","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 9","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 10","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 11","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 12","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 13","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 14","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 15","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 16","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 17","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 18","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 19","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 20","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 21","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 22","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 23","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 24","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 0","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 1","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 2","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 3","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"onesat"],"keyID":"1sat 4","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 0","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 1","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 2","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 3","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: getPublicKey originator: mlbnicldlpdimbjdcncnklfempedeipj from: chrome-extension://mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] ensureWallet resolved for action: getPublicKey
+[sw:log] [background] processCWIGetPublicKey: entering, params: {"protocolID":[0,"p 1sat"],"keyID":"1sat 4","counterparty":"self","forSelf":true} originator: mlbnicldlpdimbjdcncnklfempedeipj
+[sw:log] [background] processCWIGetPublicKey: ensureWallet resolved, calling w.getPublicKey...
+[sw:log] [background] processCWIGetPublicKey: getPublicKey returned successfully
+[sw:log] [background] Received message: waitForAuthentication originator: 127.0.0.1:8792 from: http://127.0.0.1:8792
+[sw:log] [background] ensureWallet resolved for action: waitForAuthentication
+[sw:log] Window closed:  457505222
+[sw] closed
