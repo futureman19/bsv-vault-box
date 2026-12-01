@@ -123,7 +123,8 @@ with sync_playwright() as p:
         page.goto(url + '/index.html')
         assert page.locator('nav a[href="gallery.html"]').count() == 1
         assert page.locator('#collection a[href="gallery.html"]').count() == 1
-        assert 'Six worlds to start' in page.locator('#collection').inner_text()
+        assert '201 one-of-one designs' in page.locator('#collection').inner_text()
+        assert 'Promotional illustrations' in page.locator('#collection').inner_text()
         assert page.locator('.showcase a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['gallery.html#' + slug for slug, _ in featured]
         assert page.locator('.showcase img').evaluate_all('(images) => images.map(image => image.getAttribute("src"))') == [next(e for e in manifest['entries'] if e['id'] == slug)['thumbnail']['src'] for slug, _ in featured]
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

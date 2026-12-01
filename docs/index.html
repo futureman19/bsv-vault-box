@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BoxSV — Pack. Seal. Pass it on.</title>
-<meta name="description" content="Explore BoxSV digital packaging, a simulated Box lifecycle and 201 collectible designs. No mint or sale is active.">
+<title>BoxSV — Sealed boxes for digital collectibles on Bitcoin SV</title>
+<meta name="description" content="Pack a digital collectible, seal it, pass it on. Play the Box demo, check real seal records on Bitcoin SV and browse 201 Box designs. Pre-launch.">
 <link rel="canonical" href="https://boxsv.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://boxsv.com/">
-<meta property="og:title" content="BoxSV — Pack. Seal. Pass it on.">
-<meta property="og:description" content="Explore BoxSV digital packaging, a simulated Box lifecycle and 201 collectible designs. No mint or sale is active.">
+<meta property="og:title" content="BoxSV — Sealed boxes for digital collectibles on Bitcoin SV">
+<meta property="og:description" content="Pack a digital collectible, seal it, pass it on. Play the Box demo, check real seal records on Bitcoin SV and browse 201 Box designs. Pre-launch.">
 <meta property="og:image" content="https://boxsv.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BoxSV — Pack. Seal. Pass it on.">
-<meta name="twitter:description" content="Explore BoxSV digital packaging, a simulated Box lifecycle and 201 collectible designs. No mint or sale is active.">
+<meta name="twitter:title" content="BoxSV — Sealed boxes for digital collectibles on Bitcoin SV">
+<meta name="twitter:description" content="Pack a digital collectible, seal it, pass it on. Play the Box demo, check real seal records on Bitcoin SV and browse 201 Box designs. Pre-launch.">
 <meta name="twitter:image" content="https://boxsv.com/assets/og.png">
 <style>
   :root {
@@ -154,10 +154,10 @@
 
   /* ---------- rules ---------- */
   .rules { margin-top:2.2rem; border-top:1px solid var(--line); padding-top:1.2rem; }
-  .rules h2 { font-size:.95rem; letter-spacing:.14em; color:var(--ink); }
+  .rules h2 { font-size:1.35rem; line-height:1.25; letter-spacing:.08em; color:var(--ink); }
   .rules ol { margin:.6rem 0 0; padding-left:1.3rem; font-size:.8rem; color:#9fb0c3; line-height:1.8; }
   .rules b { color:var(--ink); }
-  .fine { margin-top:1.6rem; font-size:.7rem; color:#5f6b7d; line-height:1.7; border-top:1px solid var(--line); padding-top:1rem; }
+  .fine { margin-top:1.6rem; font-size:.72rem; color:#7d8a9c; line-height:1.8; border-top:1px solid var(--line); padding:1rem 0 2rem; max-width:760px; }
 
   /* ---------- hero CTAs & story sections ---------- */
   .thesis { font:1.05rem/1.5 system-ui,sans-serif; color:var(--ink); margin:0 0 18px; }
@@ -169,12 +169,39 @@
   .cta:hover { filter:brightness(1.12); }
   .section { border-top:1px solid #344157; margin-top:36px; padding-top:28px; scroll-margin-top:20px; }
   .section h2 { font-size:28px; line-height:1.2; margin:.3rem 0 .7rem; letter-spacing:0; }
-  .body-copy { color:#a6b2c2; font-size:14px; line-height:1.6; font-family:system-ui,sans-serif; max-width:660px; margin:.4rem 0; }
-  .tick-list { list-style:none; padding:0; margin:14px 0; font:14px/1.9 system-ui,sans-serif; color:#a6b2c2; max-width:660px; }
-  .tick-list li { margin-bottom:.5rem; }
+  .body-copy { color:#b4c0cf; font-size:15px; line-height:1.6; font-family:system-ui,sans-serif; max-width:660px; margin:.4rem 0; }
+  .tick-list { list-style:none; padding:0; margin:14px 0; font:15px/1.8 system-ui,sans-serif; color:#b4c0cf; max-width:660px; }
+  .tick-list li { margin-bottom:.6rem; }
   .tick-list b { color:var(--ink); }
   .tick { color:var(--green); font-weight:700; }
   .next { color:var(--gold); font-weight:700; }
+  .small-note { font-size:13px; color:#9fb0c3; line-height:1.6; max-width:660px; }
+  /* Avoid single-word last lines in headings and short paragraphs (progressive enhancement). */
+  h1, .thesis, .section h2, .rules h2, .demo-note, .showcase-caption { text-wrap: balance; }
+  .intro-copy, .body-copy, .tick-list li, .small-note, .fine { text-wrap: pretty; }
+
+  /* Section nav: one quiet row, scrolls sideways on phones instead of stacking three rows. */
+  .nav-pills { display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; margin:12px 0 22px; font-size:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .nav-pills::-webkit-scrollbar { display:none; }
+  .nav-pills a { flex:0 0 auto; padding:9px 13px; border:1px solid #3a4a63; border-radius:8px; color:#c7d2df; text-decoration:none; white-space:nowrap; }
+  .nav-pills a.here { border-color:var(--gold); color:var(--gold); }
+
+  /* What a package contains: a small diagram beside the use-case list. */
+  .usecases { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:32px; align-items:start; }
+  .usecases .tick-list { margin-top:0; }
+  .anatomy { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:18px 18px 10px; }
+  .anatomy h3 { margin:0 0 12px; font-size:.68rem; letter-spacing:.18em; color:var(--gold); font-weight:700; }
+  .anatomy ul { list-style:none; margin:0; padding:0; font:14px/1.5 system-ui,sans-serif; color:#b4c0cf; }
+  .anatomy li { display:grid; grid-template-columns:12px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
+  .anatomy li:first-child { border-top:0; }
+  .anatomy li.s i { background:#e0665a; }
+  .anatomy i { display:block; width:12px; height:12px; border-radius:3px; margin-top:5px; background:var(--gold); }
+  .anatomy li.c i { background:var(--green); } .anatomy li.r i { background:#7fa7d9; }
+  .anatomy b { display:block; color:var(--ink); }
+  .anatomy p { margin:2px 0 0; font-size:13px; }
+  @media(max-width:820px){ .usecases { grid-template-columns:1fr; gap:18px; } }
+  .btn-quiet { background:none; border:0; color:var(--dim); text-decoration:underline; text-underline-offset:4px; padding:.65rem .5rem; font-family:inherit; font-size:.78rem; cursor:pointer; }
+  .btn-quiet:hover { color:var(--ink); }
 
   /* Selected promotional art; isolated from the interactive demos. */
   .showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 20px;padding:0;list-style:none}
@@ -219,24 +246,19 @@
     <span class="demo-ribbon">PLAYABLE CONCEPT · FREE TO PLAY</span>
   </header>
 
-  <nav aria-label="BoxSV sections" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px;font-size:13px">
-    <a href="#claw-demo" style="padding:12px 16px;border:1px solid #56657a;border-radius:8px;color:#d7e0ea;text-decoration:none">Play</a>
-    <a href="#box-demo" style="padding:12px 16px;border:1px solid #fbbf24;border-radius:8px;color:#fbbf24;text-decoration:none">The Box ↓</a>
-    <a href="#proof" style="padding:12px 16px;border:1px solid #56657a;border-radius:8px;color:#d7e0ea;text-decoration:none">Proof</a>
-    <a href="gallery.html" style="padding:12px 16px;border:1px solid #56657a;border-radius:8px;color:#d7e0ea;text-decoration:none">Collection · 201 designs</a>
-    <a href="#whats-next" style="padding:12px 16px;border:1px solid #56657a;border-radius:8px;color:#d7e0ea;text-decoration:none">Roadmap</a>
-    <a href="https://github.com/futureman19/bsv-vault-box" style="padding:12px 16px;border:1px solid #56657a;border-radius:8px;color:#d7e0ea;text-decoration:none">Spec ↗</a>
+  <nav class="nav-pills" aria-label="BoxSV sections">
+    <a href="#claw-demo">Play</a>
+    <a href="#box-demo" class="here" aria-current="true">The Box ↓</a>
+    <a href="#proof">Proof</a>
+    <a href="gallery.html">Collection</a>
+    <a href="#whats-next">Roadmap</a>
   </nav>
   <section class="arcade" id="claw-demo" aria-labelledby="arcadeTitle">
     <div class="intro">
       <p class="eyebrow">SEALED DIGITAL PACKAGING · BITCOIN SV</p>
       <h1 id="arcadeTitle">Pack. Seal.<br><span>Pass it on.</span></h1>
-      <p class="intro-copy">BoxSV is building verifiable digital packaging on Bitcoin SV. Explore a bounded package for collectibles — separate from your wallet — and try its simulated lifecycle below.</p>
+      <p class="intro-copy">BoxSV is a sealed box for digital collectibles on Bitcoin SV. Pack something inside, seal it, pass it on. Nobody can change a sealed Box without breaking the seal, and every seal number keeps its own history.</p>
       <p class="thesis">The claw is the introduction. <em>The Box is the product.</em></p>
-      <div class="cta-row">
-        <a class="cta" href="#box-demo">TRY THE BOX ↓</a>
-        <a class="cta line" href="check.html">VERIFY A REAL SEAL ↗</a>
-      </div>
     </div>
   <div class="machine-wrap claw-loading" aria-busy="true">
     <div class="claw-loader" role="status">Loading the claw machine…</div>
@@ -263,95 +285,106 @@
     </div>
     <p class="aim-hint" id="aimHint" hidden>Drag to aim · arrows to move · Space to drop</p>
     <button id="playBtn" disabled>LOADING…</button>
-        <p class="demo-note">Free to play · No wallet required · No real prizes</p>
+        <p class="demo-note">Free to play · No wallet needed · Nothing for sale yet</p>
     <div class="wallet-chip" id="walletChip"></div>
   </div>
 
   </section>
 
   <section class="section" id="box-demo" aria-labelledby="boxDemoTitle">
-    <p class="eyebrow">TRY THE BOX / HANDS-ON DEMO</p>
+    <p class="eyebrow">TRY THE BOX · HANDS-ON</p>
     <h2 id="boxDemoTitle" tabindex="-1">Inspect the seal. Choose what comes next.</h2>
-    <p class="body-copy">Tap the gold seal below. Open the Box to discover its contents, or send it on with the seal intact. This fictional example is separate from the claw prize; neither demo moves real assets.</p>
+    <p class="body-copy">Tap or click the gold seal. Open the Box to see what's inside, or send it on with the seal intact.</p>
     <box-inspector></box-inspector>
     <p><a href="#claw-demo">↑ Back to the claw</a> · <a href="box-demo.html">Open the standalone Box demo</a></p>
   </section>
 
   <section class="section" id="proof" aria-labelledby="proofTitle">
     <p class="eyebrow">PROOF, NOT PROMISES</p>
-    <h2 id="proofTitle">Inspect the evidence. Know its scope.</h2>
-    <p class="body-copy">The historical VAULT-0001 experiment records seal states on Bitcoin SV. It is not proof that the collectible launch package, arbitrary NFTs or reusable seals are supported on mainnet. The interactive demo and the newer custody experiments are separate from those historical records.</p>
+    <h2 id="proofTitle">Seal states, written to Bitcoin SV.</h2>
+    <p class="body-copy">BoxSV's first experiment recorded a sealed Box and an opened Box on the Bitcoin SV chain. You don't have to take this page's word for it: the seal checker looks those transactions up on chain.</p>
     <p class="cta-row" style="margin:16px 0 12px"><a class="cta" href="check.html">OPEN THE SEAL CHECKER ↗</a></p>
-    <p class="body-copy" style="font-size:13px">Historical mainnet transactions (not a live unspent-status assertion): <a href="https://whatsonchain.com/tx/f3590347ca2a6bd8ea4fcfaca5eafb6f209e25de537f177df07ebf6e7d82dd39">sealed-state record</a> · <a href="https://whatsonchain.com/tx/2aaa4efa643ea03ffaa2af4542c17d841ad9eaa558f382edab5a61f02107e67f">opened-state record</a>.</p>
+    <p class="small-note">Historical records from the VAULT-0001 experiment, read through WhatsOnChain (they describe past states, not current unspent status). The launch custody design is newer than these records and is still being validated. <a href="https://whatsonchain.com/tx/f3590347ca2a6bd8ea4fcfaca5eafb6f209e25de537f177df07ebf6e7d82dd39">Sealed-state record</a> · <a href="https://whatsonchain.com/tx/2aaa4efa643ea03ffaa2af4542c17d841ad9eaa558f382edab5a61f02107e67f">opened-state record</a>.</p>
   </section>
 
   <section class="rules">
     <h2>ONE BOX.<br>DISTINCT SEALS.</h2>
     <ol>
-      <li><b>Pack an admitted item.</b> A Box holds a specific collectible — a package, not a replacement for your wallet. Supported asset formats require separate validation.</li>
-      <li><b>Seal the contents.</b> The custody rule is fixed contents while sealed: no removal or substitution. This page demonstrates the rule, not a chain verification.</li>
-      <li><b>Pass it on intact.</b> Transfer ownership without unpacking. The sender can no longer open or change it — like a shipped package with a tamper seal.</li>
-      <li><b>Open, then withdraw.</b> Opening breaks that seal permanently. Taking the item out is a separate action.</li>
-      <li><b>Reuse the Box, not the seal.</b> Repack with a new item and issue a new numbered seal. The Box keeps its identity; earlier seals stay broken in its history.</li>
+      <li><b>Pack an item.</b> A Box holds one specific collectible. It's a package, not a replacement for your wallet.</li>
+      <li><b>Seal the contents.</b> While sealed, the contents are fixed: nothing comes out and nothing gets swapped in.</li>
+      <li><b>Pass it on intact.</b> Transfer ownership without unpacking. The sender can no longer open or change it, like a shipped package with a tamper seal.</li>
+      <li><b>Open, then withdraw.</b> Opening breaks that seal for good. Taking the item out is a separate step.</li>
+      <li><b>Reuse the Box, not the seal.</b> Repack with a new item and a new numbered seal. The Box keeps its identity; earlier seals stay broken in its history.</li>
     </ol>
-    <p class="scope-note">This lifecycle is simulated. Reusable numbered seals are a UI prototype, not proven launch custody. Sealed does not mean secret; each seal has its own history.</p>
+    <p class="scope-note">Sealed means fixed, not secret. A seal doesn't hide what's inside; it records what was sealed, and every seal number has its own history.</p>
   </section>
 
   <section class="section" id="use-cases" aria-labelledby="useTitle">
     <p class="eyebrow">WHAT GOES IN A BOX</p>
     <h2 id="useTitle">Built for things you pass on.</h2>
-    <ul class="tick-list">
-      <li><b>A collectible inside a container.</b> The planned launch pairs one independent collectible Box NFT with an outer custody BoxSV container.</li>
-      <li><b>Signed authenticity.</b> Production provenance is planned as a detached signed record, not an extra NFT or proof of current custody. Collection records are unsigned candidates; a separate Iceland fixture tests signing.</li>
-      <li><b>Transferable packages.</b> Sealed transfer is distinct from payment-versus-delivery. A seal alone does not make a sale atomic.</li>
-      <li><b>Gifts &amp; drops.</b> A possible use for a package that travels intact. Sale and allocation rules are not set, and no checkout is active here.</li>
-    </ul>
+    <div class="usecases">
+      <ul class="tick-list">
+        <li><b>A collectible inside a container.</b> The launch design pairs a collectible with an outer BoxSV Box that holds it.</li>
+        <li><b>Signed authenticity.</b> The design gives each Box a signed record of what was packed and sealed, kept separate from the Box so it can be checked later.</li>
+        <li><b>Transferable packages.</b> Sending a sealed Box and getting paid are two separate steps. A seal by itself doesn't make a sale atomic.</li>
+        <li><b>Gifts &amp; drops.</b> A package that travels intact suits gifts and giveaways. Sale and allocation rules aren't set yet.</li>
+      </ul>
+      <aside class="anatomy" aria-labelledby="anatomyTitle">
+        <h3 id="anatomyTitle">WHAT A PACKAGE CONTAINS</h3>
+        <ul>
+          <li class="c"><i aria-hidden="true"></i><div><b>Collectible</b><p>The item inside. One per Box.</p></div></li>
+          <li><i aria-hidden="true"></i><div><b>Box</b><p>The container. Keeps its identity when reused.</p></div></li>
+          <li class="s"><i aria-hidden="true"></i><div><b>Seal</b><p>Numbered. Breaks for good when the Box is opened.</p></div></li>
+          <li class="r"><i aria-hidden="true"></i><div><b>Signed record</b><p>What was packed and sealed, stored apart from the Box.</p></div></li>
+        </ul>
+      </aside>
+    </div>
   </section>
 
   <section class="section" id="collection" aria-labelledby="collectionTitle">
     <p class="eyebrow">THE COLLECTION</p>
     <h2 id="collectionTitle">Boxed worlds.<br>Explore all 201.</h2>
-    <p class="body-copy">Six worlds to start your collection journey. Discover 195 country-inspired Boxes, five oceans and the Moon.</p>
+    <p class="body-copy">195 country-inspired Boxes, five oceans and the Moon: 201 one-of-one designs in the public gallery.</p>
     <ul class="showcase" aria-label="Featured promotional artwork">
-      <li><a href="gallery.html#china"><img src="assets/gallery/china-thumb.webp" alt="" width="600" height="600" loading="lazy"><span class="showcase-caption">China <span aria-hidden="true">↗</span><small>Promotional art</small></span></a></li>
-      <li><a href="gallery.html#canada"><img src="assets/gallery/canada-thumb.webp" alt="" width="600" height="600" loading="lazy"><span class="showcase-caption">Canada <span aria-hidden="true">↗</span><small>Promotional art</small></span></a></li>
-      <li><a href="gallery.html#united-states"><img src="assets/gallery/united-states-thumb.webp" alt="" width="600" height="546" loading="lazy"><span class="showcase-caption">United States <span aria-hidden="true">↗</span><small>Promotional art</small></span></a></li>
-      <li><a href="gallery.html#egypt"><img src="assets/gallery/egypt-thumb.webp" alt="" width="600" height="600" loading="lazy"><span class="showcase-caption">Egypt <span aria-hidden="true">↗</span><small>Promotional art</small></span></a></li>
-      <li><a href="gallery.html#the-moon"><img src="assets/gallery/the-moon-thumb.webp" alt="" width="600" height="600" loading="lazy"><span class="showcase-caption">Moon <span aria-hidden="true">↗</span><small>Promotional art</small></span></a></li>
-      <li><a href="gallery.html#iceland"><img src="assets/gallery/iceland-thumb.webp" alt="" width="600" height="600" loading="lazy"><span class="showcase-caption">Iceland <span aria-hidden="true">↗</span><small>Promotional art</small></span></a></li>
+      <li><a href="gallery.html#china"><img src="assets/gallery/china-thumb.webp" alt="China Box, promotional illustration" width="600" height="600" loading="lazy"><span class="showcase-caption">China <span aria-hidden="true">↗</span></span></a></li>
+      <li><a href="gallery.html#canada"><img src="assets/gallery/canada-thumb.webp" alt="Canada Box, promotional illustration" width="600" height="600" loading="lazy"><span class="showcase-caption">Canada <span aria-hidden="true">↗</span></span></a></li>
+      <li><a href="gallery.html#united-states"><img src="assets/gallery/united-states-thumb.webp" alt="United States Box, promotional illustration" width="600" height="546" loading="lazy"><span class="showcase-caption">United States <span aria-hidden="true">↗</span></span></a></li>
+      <li><a href="gallery.html#egypt"><img src="assets/gallery/egypt-thumb.webp" alt="Egypt Box, promotional illustration" width="600" height="600" loading="lazy"><span class="showcase-caption">Egypt <span aria-hidden="true">↗</span></span></a></li>
+      <li><a href="gallery.html#the-moon"><img src="assets/gallery/the-moon-thumb.webp" alt="Moon Box, promotional illustration" width="600" height="600" loading="lazy"><span class="showcase-caption">Moon <span aria-hidden="true">↗</span></span></a></li>
+      <li><a href="gallery.html#iceland"><img src="assets/gallery/iceland-thumb.webp" alt="Iceland Box, promotional illustration" width="600" height="600" loading="lazy"><span class="showcase-caption">Iceland <span aria-hidden="true">↗</span></span></a></li>
     </ul>
-    <p class="body-copy showcase-note">Promotional illustrations, not model screenshots. Details may differ. The USA flag-and-fireworks artwork is a new visual concept; its canyon-inspired model is unchanged. This gallery is not a mint or sale.</p>
+    <p class="body-copy showcase-note">Promotional illustrations. The finished 3D models may differ in detail.</p>
     <p class="cta-row" style="margin-top:20px"><a class="cta line" href="gallery.html">EXPLORE ALL 201 DESIGNS →</a></p>
   </section>
 
   <section class="section" id="whats-next" aria-labelledby="nextTitle">
     <p class="eyebrow">WHERE THIS IS GOING</p>
-    <h2 id="nextTitle">Explore today. Launch only after validation.</h2>
+    <h2 id="nextTitle">What's live now, and what comes next.</h2>
     <ul class="tick-list">
-      <li><span class="tick">✓</span> <b>Historical seal experiment.</b> Inspect VAULT-0001 with the <a href="check.html">seal checker</a>; its scope does not establish launch readiness.</li>
-      <li><span class="tick">✓</span> <b>Interactive demos.</b> The claw and the full Box lifecycle, playable above.</li>
-      <li><span class="next">→</span> <b>Launch validation.</b> Custody integration, independent review, storage and release approval remain required. No mint is active.</li>
-      <li><span class="next">→</span> <b>More package types.</b> BSV balances, other tokens, encrypted-file access.</li>
+      <li><span class="tick">✓</span> <b>Seal records on chain.</b> The first experiment wrote sealed and opened states to Bitcoin SV. <a href="check.html">Check them yourself</a>.</li>
+      <li><span class="tick">✓</span> <b>Interactive demos.</b> The claw game and the full Box lifecycle, playable on this page.</li>
+      <li><span class="next">→</span> <b>Launch validation.</b> Custody integration, independent security review and release sign-off are in progress. Nothing goes on sale until they're done.</li>
+      <li><span class="next">→</span> <b>More package types.</b> BSV balances, other tokens and encrypted files.</li>
     </ul>
-    <p class="cta-row" style="margin-top:14px"><a class="cta line" href="https://github.com/futureman19/bsv-vault-box">STAR OR WATCH THE REPO ↗</a></p>
+    <p class="cta-row" style="margin-top:14px"><a class="cta line" href="https://github.com/futureman19/bsv-vault-box">WATCH THE REPO FOR LAUNCH NEWS ↗</a></p>
   </section>
 
   <div class="fine">
-    BoxSV — a package you can pass on, open, and use again.<br>
-    The claw and Box demos on this page are simulations: no payment, custody, or minting happens here. The seal checker reads real Boxes from the BSV chain.<br>
-    <a href="check.html">Seal checker</a> · <a href="https://github.com/futureman19/bsv-vault-box">Spec &amp; code</a>
+    BoxSV is a package you can pass on, open and use again.<br>
+    Everything on this page is a free demo: no payment, custody or minting happens here, and nothing is for sale yet. The seal checker reads real records from the BSV chain.<br>
+    <a href="check.html">Seal checker</a> · <a href="gallery.html">Collection</a> · <a href="https://github.com/futureman19/bsv-vault-box">Spec &amp; code</a>
   </div>
 </main>
 
 <div class="overlay" id="walletModal">
   <div class="card">
     <h2>CHOOSE HOW TO PLAY</h2>
-    <div class="hint">A wallet is optional for this demo. Connecting reads your public identity; it does not mint a Box or move funds.</div>
+    <div class="hint">A wallet is optional. Connecting only reads your public identity; nothing is minted and no funds move.</div>
     <button class="wopt" id="optYours"><span>Yours Wallet<br><small id="yoursState">checking…</small></span><span class="go">CONNECT →</span></button>
     <button class="wopt" disabled><span>HandCash<br><small>not supported in this demo</small></span><span class="go">SOON</span></button>
     <button class="wopt" disabled><span>RockWallet<br><small>not supported in this demo</small></span><span class="go">SOON</span></button>
     <div class="werr" id="werr"></div>
-    <button class="ghost" id="optDemo">Play demo without a wallet (no payment)</button>
+    <button class="ghost" id="optDemo">Play without a wallet</button>
     <button class="ghost" id="optCancel">Cancel</button>
   </div>
 </div>
@@ -368,11 +401,11 @@
     <div class="prize-card" id="prizeCard">
       <div class="seal">DEMO PACKAGE</div>
       <h3 id="prizeTitle">YOUR DEMO BOX</h3>
-      <p id="prizeText">Caught it. This package is a demo souvenir — nothing was minted. Explore a separate fictional Box below. Inspect, open, and transfer it in the simulation; repacking is a proposed lifecycle, not proven on-chain reuse.</p>
+      <p id="prizeText">Caught it. This Box is a demo souvenir; nothing was minted. See how a Box works below: inspect the seal, open it or pass it on.</p>
       <p id="prizeKey"></p>
       <div class="row">
         <a class="btn" id="tryBoxBtn" href="#box-demo">TRY THE BOX ↓</a>
-        <button class="btn" id="againBtn">PLAY AGAIN</button>
+        <button class="btn-quiet" id="againBtn">Play the claw again</button>
       </div>
     </div>
   </div>
