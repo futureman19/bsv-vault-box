@@ -1,0 +1,49 @@
+{
+  "url": "http://127.0.0.1:50585/gallery.html",
+  "browser": "Google Chrome 158.0.8127.36",
+  "mode": "owned local server + fixtures",
+  "cases": {
+    "desktop": {
+      "errors": [],
+      "design": "united-states",
+      "sources": 3,
+      "open_pixel_delta": 19.365,
+      "model_requests": [
+        "united-states.glb",
+        "united-states.glb",
+        "pacific-ocean.glb",
+        "the-moon.glb"
+      ],
+      "pass": true
+    },
+    "touch390": {
+      "errors": [],
+      "design": "iceland",
+      "sources": 1,
+      "open_pixel_delta": 10.159,
+      "model_requests": [
+        "iceland.glb",
+        "iceland.glb",
+        "pacific-ocean.glb",
+        "the-moon.glb"
+      ],
+      "pass": true
+    },
+    "escaping": {
+      "errors": [],
+      "pass": true
+    },
+    "version": {
+      "errors": [],
+      "pass": true
+    },
+    "hash": {
+      "errors": [],
+      "pass": true
+    },
+    "bad-bytes": {
+      "errors": [],
+      "pass": true
+    }
+  }
+}

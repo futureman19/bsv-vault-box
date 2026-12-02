@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://boxsv.com/gallery.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="gallery.css">
+<script src="gallery-model.js" defer></script>
 <script src="gallery.js" defer></script>
 </head>
 <body>
@@ -33,8 +34,14 @@
 </section>
 <footer><p>Country roster: 193 UN members plus Palestine and Vatican City (Holy See). Names are design labels, not geopolitical adjudication.</p><a href="assets/gallery/manifest.json">Image sources &amp; provenance</a> · <a href="index.html">BoxSV home</a></footer>
 </main>
-<dialog closedby="any" id="viewer" aria-labelledby="image-title" aria-describedby="image-note">
-<div class="dialog-head"><h2 id="image-title"></h2><form method="dialog"><button id="close" type="submit" autofocus aria-label="Close image">Close ×</button></form></div>
+<dialog closedby="any" id="viewer" aria-labelledby="image-title">
+<div class="dialog-head"><h2 id="image-title"></h2><form method="dialog"><button id="close" type="submit" autofocus aria-label="Close design">Close ×</button></form></div>
+<div id="model-host"></div>
+<section class="design-story" aria-labelledby="story-title">
+<p class="eyebrow">DESIGN STORY</p><h3 id="story-title"></h3><p id="story-copy"></p>
+<details id="story-sources"><summary>Design notes &amp; sources</summary><ul></ul></details>
+</section>
+<h3>Collection artwork</h3>
 <img id="full-image" alt="">
 <p id="image-load" role="status" aria-live="polite"></p>
 <p id="image-note"></p>
