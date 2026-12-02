@@ -4,7 +4,7 @@ from mathutils import Vector
 R=Path(__file__).parent;bpy.ops.wm.open_mainfile(filepath=str(R/'qatar.blend'),use_scripts=False);bpy.context.view_layer.update();O=bpy.data.objects;lid=O['Lid_Hinge']
 def group(s):return [o for o in O if o.name.startswith(s)]
 def verts(o):return [o.matrix_world@v.co for v in o.data.vertices]
-groups={'Body /':4,'Stripe /':4,'Inlay /':8,'Foot / brass':4,'Ground /':2,'Water /':1,'Dhow /':5,'Oryx /':20,'Tower /':30,'Promenade /':1,'Souq /':10};counts={s:len(group(s)) for s in groups};assert counts==groups,counts
+groups={'Body /':4,'Stripe /':4,'Inlay /':24,'Foot / brass':4,'Ground /':2,'Water /':1,'Dhow /':5,'Oryx /':20,'Tower /':30,'Promenade /':1,'Souq /':10};counts={s:len(group(s)) for s in groups};assert counts==groups,counts
 assert all(o.parent==lid for o in O if o.name.startswith(('Tower','Dhow','Oryx','Ground','Water','Promenade','Souq')))
 # Skyline has real height spread (distinct silhouettes).
 tops=sorted(max(v.z for v in verts(o)) for o in group('Tower /'));assert tops[-1]-tops[0]>.3,(tops[0],tops[-1])

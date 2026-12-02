@@ -49,14 +49,22 @@ def band(nm,cx,cy,r0,r1,a0,a1,z0,z1,material,segs=44,P=lid):
 # --- Body: sandstone shell, pearl inlay bands, deep maroon stripe -------------
 for sy in [-1,1]:
  cube('Body / long shell',(0,sy*1.145,.83),(3.72,.19,1.46),sandstone,bevel=.018)
- cube('Stripe / maroon',(0,sy*1.26,.95),(3.71,.02,.36),maroon,bevel=.003)
- cube('Inlay / pearl upper',(0,sy*1.265,1.32),(3.71,.02,.09),pearl,bevel=.003)
- cube('Inlay / pearl lower',(0,sy*1.265,.55),(3.71,.02,.09),pearl,bevel=.003)
+ cube('Stripe / maroon',(0,sy*1.251,.95),(3.71,.022,.36),maroon,bevel=.003)
+ cube('Inlay / pearl upper',(0,sy*1.250,1.32),(3.71,.020,.105),pearl,bevel=.003)
+ cube('Inlay / seam upper low',(0,sy*1.246,1.262),(3.71,.012,.011),dark)
+ cube('Inlay / seam upper high',(0,sy*1.246,1.378),(3.71,.012,.011),dark)
+ cube('Inlay / pearl lower',(0,sy*1.250,.55),(3.71,.020,.105),pearl,bevel=.003)
+ cube('Inlay / seam lower low',(0,sy*1.246,.492),(3.71,.012,.011),dark)
+ cube('Inlay / seam lower high',(0,sy*1.246,.608),(3.71,.012,.011),dark)
 for sx in [-1,1]:
  cube('Body / end shell',(sx*1.745,0,.83),(.23,2.10,1.46),sandstone,bevel=.012,axis='Y')
  cube('Stripe / maroon end',(sx*1.87,0,.95),(.02,2.48,.36),maroon,bevel=.003)
- cube('Inlay / pearl upper end',(sx*1.87,0,1.32),(.02,2.48,.09),pearl,bevel=.003)
- cube('Inlay / pearl lower end',(sx*1.87,0,.55),(.02,2.48,.09),pearl,bevel=.003)
+ cube('Inlay / pearl upper end',(sx*1.87,0,1.32),(.02,2.48,.105),pearl,bevel=.003)
+ cube('Inlay / seam upper end low',(sx*1.866,0,1.262),(.012,2.48,.011),dark)
+ cube('Inlay / seam upper end high',(sx*1.866,0,1.378),(.012,2.48,.011),dark)
+ cube('Inlay / pearl lower end',(sx*1.87,0,.55),(.02,2.48,.105),pearl,bevel=.003)
+ cube('Inlay / seam lower end low',(sx*1.866,0,.492),(.012,2.48,.011),dark)
+ cube('Inlay / seam lower end high',(sx*1.866,0,.608),(.012,2.48,.011),dark)
 for sx in [-1,1]:
  for sy in [-1,1]:
   bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=1.,location=(sx*1.47,sy*.91,-.077))
@@ -109,12 +117,13 @@ def dhow_hull(nm,cx,cy,z0,L,W,D,m):
    a=i*5+j;b=i*5+(j+1)%5;faces.append((a,b,b+5,a+5))
  faces.extend([tuple(reversed(range(5))),tuple((st-1)*5+j for j in range(5))])
  return mk(nm,verts,faces,m,True,lid)
-dhow_hull('Dhow / teak hull',DX,DY,DZ,.46,.080,.060,hull)
-bpy.ops.mesh.primitive_cube_add(size=1,location=(DX+.150,DY,DZ+.050));c=bpy.context.object
-c.name='Dhow / stern cabin';c.dimensions=(.085,.055,.044);select(c);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);c.data.materials.append(hull);parent(c,lid)
-tube('Dhow / raked mast',[(DX+.02,DY,DZ+.040),(DX-.05,DY,DZ+.420)],[.008,.005],hull,sides=7,p=lid)
-tube('Dhow / lateen yard',[(DX+.24,DY,DZ+.405),(DX-.17,DY,DZ+.190)],[.006,.004],hull,sides=6,p=lid)
-SA=[(DX+.225,DY,DZ+.395),(DX-.155,DY,DZ+.195),(DX-.02,DY,DZ+.045)]
+dhow_hull('Dhow / teak hull',DX,DY,DZ,.60,.104,.078,hull)
+bpy.ops.mesh.primitive_cube_add(size=1,location=(DX+.195,DY,DZ+.065));c=bpy.context.object
+c.name='Dhow / stern cabin';c.dimensions=(.110,.072,.057);select(c);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);c.data.materials.append(hull);parent(c,lid)
+tube('Dhow / raked mast',[(DX+.026,DY,DZ+.052),(DX-.065,DY,DZ+.546)],[.0105,.0065],hull,sides=7,p=lid)
+tube('Dhow / lateen yard',[(DX+.312,DY,DZ+.527),(DX-.221,DY,DZ+.247)],[.008,.0052],hull,sides=6,p=lid)
+SA=[(DX+.2925,DY,DZ+.5135),(DX-.2015,DY,DZ+.2535),(DX-.026,DY,DZ+.0585)]
+egg('Shadow / contact dhow',(DX,DY,Z0+.016),(.34,.112,.008),dark)
 verts=[];faces=[]
 for k,yy in ((0,-.004),(1,.004)):
  for v in SA:verts.append((v[0],v[1]+yy,v[2]))
@@ -129,6 +138,7 @@ def egg(nm,loc,d,m,P=lid,rot=0.):
  if P:parent(o,P)
  return o
 egg('Oryx / body',(OX,OY,OZ+.118),(.150,.058,.066),oryx_fur)
+egg('Shadow / contact oryx',(OX+.02,OY-.004,OZ+.004),(.175,.088,.005),dark)
 for lx,ly in ((.062,-.042),(.062,.042),(-.068,-.040),(-.068,.040)):
  tube('Oryx / leg',[(OX+lx,OY+ly,OZ+.090),(OX+lx*1.06,OY+ly*1.08,OZ+.008)],[.018,.013],oryx_fur,sides=8,p=lid)
 for lx,ly in ((.062,-.042),(.062,.042)):

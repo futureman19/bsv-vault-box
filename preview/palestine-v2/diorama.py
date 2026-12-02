@@ -156,7 +156,7 @@ def olive(name,x,y,lv,h,spread,lean,seed):
    a=r.uniform(0,6.283);rr=spread*cs*.34*r.random()**.5
    rad=spread*cs*r.uniform(.30,.44)
    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1.,location=(cxx+rr*math.cos(a),cyy+rr*math.sin(a)*.9,czz+r.uniform(-.34,.34)*spread*cs))
-   q=bpy.context.object;q.scale=(rad,rad*r.uniform(.94,1.08),rad*.66);q.rotation_euler=(r.uniform(-.22,.22),r.uniform(-.22,.22),r.uniform(0,3.1))
+   q=bpy.context.object;q.scale=(rad*r.uniform(.86,1.46),rad*r.uniform(.80,1.18),rad*.60);q.rotation_euler=(r.uniform(-.26,.26),r.uniform(-.26,.26),r.uniform(0,3.1))
    select(q);bpy.ops.object.transform_apply(location=False,rotation=True,scale=True)
    for f in q.data.polygons:f.use_smooth=True
    q.data.materials.append(leafm[gc[(ci*5+k)%3]]);lob.append(q)

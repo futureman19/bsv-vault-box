@@ -25,7 +25,7 @@ limestone.save(R/'limestone.png')
 
 # Warm ochre terrace soil, fine plate grain and a little organic mottle.
 ve = (cloud-128)*0.075 + g.normal(0,2.2,(256,512)) + 1.6*np.sin(y*0.9) + 1.1*np.sin(y*0.22+x*0.31)
-earth = Image.fromarray(np.clip(np.array([158,112,66])+ve[:,:,None],0,255).astype('uint8'))
+earth = Image.fromarray(np.clip(np.array([131,88,50])+ve[:,:,None]*1.35,0,255).astype('uint8'))
 earth.save(R/'earth.png')
 
 # Woven keffiyeh cloth: fine warp/weft with a soft fibre irregularity.
