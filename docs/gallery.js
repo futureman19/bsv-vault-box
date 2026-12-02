@@ -83,7 +83,13 @@
         fullImage.hidden = false;
         document.querySelector('#image-load').textContent = 'Loading image…';
         fullImage.alt = `${entry.name} Box design — ${entry.imageType.toLowerCase()}`;
+        // 4K variant: same artwork, AI-upscaled from the pinned original (manifest `image4k`).
+        const fourK = entry.image4k;
+        fullImage.srcset = fourK ? `${fourK.src} ${fourK.width}w, ${entry.image.src} ${entry.image.width}w` : '';
+        fullImage.sizes = '(max-width: 1000px) calc(100vw - 52px), 960px';
         fullImage.src = entry.image.src;
+        document.querySelector('#full-4k').href = fourK ? fourK.src : '';
+        document.querySelector('#image-4k').hidden = !fourK;
         viewer.showModal(); viewer.scrollTop = 0; close.focus();
       });
       grid.append(button);
