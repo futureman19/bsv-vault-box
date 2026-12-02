@@ -14,12 +14,19 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument('--review', type=Path, required=True)
+from gallery_remakes import wave_args, wave
+wave_args(parser)
+parser.add_argument('--review', type=Path)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
+if args.number:
+    source = wave(number=args.number)
+if args.review:
+    source = json.loads((args.review / 'manifest.json').read_text(encoding='utf-8'))
+elif not args.number:
+    parser.error('provide --review or select a remake wave')
 args.output.mkdir(parents=True, exist_ok=True)
 manifest = json.loads((ROOT / 'docs/assets/gallery/manifest.json').read_text(encoding='utf-8'))
-source = json.loads((args.review / 'manifest.json').read_text(encoding='utf-8'))
 assert {(e['id'], e['name'], e['category']) for e in manifest['entries']} == {(e['id'], e['name'], e['category']) for e in source['entries']}
 assert len(manifest['entries']) == len({e['id'] for e in manifest['entries']}) == 201
 assert Counter(e['imageType'] for e in manifest['entries']) == {'Promotional art': 201}

@@ -17,13 +17,10 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 def main():
-    import sys
-    from gallery_remakes import wave
-    if sys.argv[1:] == ['--remake-wave-1']:
-        wave(write=True)
-        raise SystemExit(0)
+    from gallery_remakes import dispatch
+    dispatch(write=True)
     if (ROOT / 'evidence/remake-wave-1/native.json').exists():
-        raise SystemExit('This checkout includes wave 1. Use --remake-wave-1 or a historical checkout for archive replay.')
+        raise SystemExit('Select --remake-wave-1 or --remake-wave-2; use a historical checkout for archive replay.')
     parser = argparse.ArgumentParser()
     parser.add_argument('--review', type=Path, required=True)
     parser.add_argument('--marketing', type=Path, required=True)

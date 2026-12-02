@@ -1,0 +1,1593 @@
+{
+  "scope": "preview/<slug>-v2 model source packages; promo.png, provider-original.jpg and comparison.jpg excluded from required inventory. Local snapshot, no publishing or acceptance of art.",
+  "snapshot_utc": "2026-12-01T23:56:26.924558+00:00",
+  "result": "Model bytes, archive membership, saved verification evidence and normal rendered copy pass. Stale diagnostic and source metadata remain.",
+  "summary": {
+    "requested": 10,
+    "archive_integrity_pass": 10,
+    "archive_members_read": 514,
+    "inventory_hashes_checked": 504,
+    "verification_consistency_pass": 10,
+    "fresh_offline_ui_pass": 10,
+    "html_bytes_range": [
+      2399629,
+      3432132
+    ],
+    "html_limit_exclusive": 5000000,
+    "stale_runtime_diagnostic": [
+      "costa-rica",
+      "cuba",
+      "israel",
+      "mexico",
+      "morocco"
+    ],
+    "stale_npm_metadata": [
+      "costa-rica",
+      "cuba",
+      "israel",
+      "japan"
+    ]
+  },
+  "fresh_evidence": "Edge 158.0.4370.45, file://, offline, desktop reduced motion: actual GLTFLoader ready, expanded About text and accessibility labels, native Open and Reset, then separate in-memory missing-hinge negative control on every viewer. Node TAP motion suite rerun for each model. Archive CRC + complete entry readback/SHA-256 against local inventory and actual files; strict base64 decode, GLB chunk/header and external URI checks.",
+  "evidence_limits": "Blender authoring, parity, collision, hinge, theme and original mobile suites were not rerun; saved reports and outputs checked for integrity/consistency, not independently attested. Costa Rica and Cuba theme logs print a PASS marker rather than repeating their full JSON. No source-rebuild, issuer-authentication, visual-fidelity or physical-phone claim.",
+  "findings": [
+    {
+      "severity": "non-visible runtime diagnostic",
+      "slugs": [
+        "costa-rica",
+        "cuba",
+        "israel",
+        "mexico",
+        "morocco"
+      ],
+      "locations": [
+        "motion.mjs:6",
+        "viewer.bundle.js",
+        "embedded bundle in <slug>-v2.html"
+      ],
+      "observed": "Removing Lid_Hinge in memory reproduces Error: Invalid Japan geometry in window.pilot.errors. Visible fallback status is generic and correct.",
+      "action": "Use a country-neutral diagnostic; update source and compiled/embedded bundle, then refresh inventory and archive."
+    },
+    {
+      "severity": "source metadata",
+      "slugs": [
+        "costa-rica",
+        "cuba",
+        "israel",
+        "japan"
+      ],
+      "locations": [
+        "package.json:name",
+        "package-lock.json:name",
+        "package-lock.json:packages[\"\"].name"
+      ],
+      "observed": "These identify the project as boxsv-canada-v2. No visible UI impact.",
+      "action": "Synchronize to per-slug names before reissuing the source packages."
+    },
+    {
+      "severity": "repackaging caveat",
+      "slugs": [
+        "costa-rica",
+        "cuba",
+        "czechia",
+        "germany",
+        "greece",
+        "india",
+        "israel",
+        "japan",
+        "mexico",
+        "morocco"
+      ],
+      "location": "package_source.py",
+      "observed": "Current delivered ZIPs exclude the three non-model artwork files. The recursive packagers do not exclude these names, so rerunning in the current populated directories would include them. No repack performed."
+    },
+    {
+      "severity": "not stale copy",
+      "observed": "Documented Canada pilot provenance, negative test keyword lists and Greece/India shared conditional authoring/verification logic are not wrong-country rendered labels."
+    }
+  ],
+  "models": [
+    {
+      "slug": "costa-rica",
+      "archive": "costa-rica-v2-source.zip",
+      "archive_bytes": 6277308,
+      "archive_sha256": "257c4e54abf036c167aa1189f79f94f798b413a50727a661525ad8bf0ccd9e5d",
+      "archive_members": 52,
+      "inventory_entries": 51,
+      "inventory_sha256": "76c59f2a773590d0727c6ef5cedf831fb0f0ea0b4788a542b7186448ae235e1b",
+      "glb_bytes": 1111232,
+      "glb_sha256": "50c68cd97c164770f3c660816a43d6bba41ded7328addf2c1a8f94d8b6a1d9fc",
+      "html_bytes": 2406210,
+      "html_sha256": "c7fce55d4ba8f85a060aebb50fd7c71e56162dfe32d8bed698a45b76820de93b",
+      "poster_bytes": 240560,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "marker only",
+      "rendered_ui": {
+        "title": "Costa Rica / The Canopy Keeper — BoxSV asset pilot",
+        "heading": "Costa Rica / The Canopy Keeper",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nCosta Rica / The Canopy Keeper\n\nA sloth curls beneath a rainforest bough. Painted flowers circle a vermilion chest.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by an invented scene in Costa Rica. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nCOSTA RICA · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Costa Rica The Canopy Keeper model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 16531,
+          "meshes": 139,
+          "materials": 15,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8600000143051147,
+              3.628000020980835,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1111232
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Japan geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-canada-v2",
+      "lock_names": [
+        "boxsv-canada-v2",
+        "boxsv-canada-v2"
+      ],
+      "stale_geometry_diagnostic": true,
+      "packed_image_paths": [
+        "maps/field.png",
+        "maps/rough.png",
+        "maps/timber.png"
+      ],
+      "packaged_reduced_motion_evidence": "endpoint waits only",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "cuba",
+      "archive": "cuba-v2-source.zip",
+      "archive_bytes": 6413386,
+      "archive_sha256": "c86812d7cc2485efaaf836b8f37cb4cae0096babd2093cdb2be9f41c6f70ceca",
+      "archive_members": 52,
+      "inventory_entries": 51,
+      "inventory_sha256": "48512b044255e201327b148c168da379ad534c24648ef25f4c2081146c9edded",
+      "glb_bytes": 1586136,
+      "glb_sha256": "e38fb19ee6e4244c068adc7a12aeffaaf67a6e6c4cc00f6dac44550b60e57e7b",
+      "html_bytes": 3003513,
+      "html_sha256": "03a7d5cf1c94249e98e62137494b0c5040a2db8a53d11312536fe614232a6d3e",
+      "poster_bytes": 213662,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "marker only",
+      "rendered_ui": {
+        "title": "Cuba / Arcade at Dusk — BoxSV asset pilot",
+        "heading": "Cuba / Arcade at Dusk",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nCuba / Arcade at Dusk\n\nA rose-pink hardtop pauses before a turquoise arcade on a cedar-grained keepsake box.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by an invented scene in Cuba. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nCUBA · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Cuba Arcade at Dusk model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 21724,
+          "meshes": 134,
+          "materials": 12,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8600000143051147,
+              3.1885000858455896,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1586136
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Japan geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-canada-v2",
+      "lock_names": [
+        "boxsv-canada-v2",
+        "boxsv-canada-v2"
+      ],
+      "stale_geometry_diagnostic": true,
+      "packed_image_paths": [
+        "maps/field.png",
+        "maps/rough.png",
+        "maps/timber.png"
+      ],
+      "packaged_reduced_motion_evidence": "endpoint waits only",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "czechia",
+      "archive": "czechia-v2-source.zip",
+      "archive_bytes": 5522510,
+      "archive_sha256": "3cd47c31b91ad62a0dda15347dea335779348f95a081cbcc6058956d17423228",
+      "archive_members": 52,
+      "inventory_entries": 51,
+      "inventory_sha256": "da260d0bb4cbfeadfc85fc109d515a9dc272d331fd1efe538769a5a1f7a85f27",
+      "glb_bytes": 1512540,
+      "glb_sha256": "b41a8b6afc8fc95410105d8eb58ba07cd8c831bd02ed41337554a5ffae40c858",
+      "html_bytes": 2848413,
+      "html_sha256": "f0cc3509580d60380097a2c199eb8c84f805737862f68f6350d7bf21bc203a2b",
+      "poster_bytes": 170941,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "snap-check.json",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "full result",
+      "rendered_ui": {
+        "title": "Czechia / Vltava Nocturne — BoxSV asset pilot",
+        "heading": "Czechia / Vltava Nocturne",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nCzechia / Vltava Nocturne\n\nGarnet and midnight facets frame a brass skyline above the Vltava.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by Vltava Nocturne. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nCZECHIA · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Czechia Vltava Nocturne model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 20464,
+          "meshes": 146,
+          "materials": 7,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8690000353381038,
+              3.299999952316284,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1512540
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Czechia geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-czechia-v2",
+      "lock_names": [
+        "boxsv-czechia-v2",
+        "boxsv-czechia-v2"
+      ],
+      "stale_geometry_diagnostic": false,
+      "packed_image_paths": [
+        "maps/grain.png",
+        "maps/rough.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame samples saved",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_snap.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "germany",
+      "archive": "germany-v2-source.zip",
+      "archive_bytes": 5826161,
+      "archive_sha256": "d36c198b89e7216616c06f314804018c0d4e33b62cc1819a944f6ffe257be32b",
+      "archive_members": 52,
+      "inventory_entries": 51,
+      "inventory_sha256": "56cf4bfe83fb8c73c3b40a3a4552bb5ee676395fde92728c4881303aca627f59",
+      "glb_bytes": 1935788,
+      "glb_sha256": "a954e0d5e73de8a3bb5c8f90231f37d86827acc58a6a278aa3d875654fb7a0af",
+      "html_bytes": 3432132,
+      "html_sha256": "88f06decd6bd73696ccc4d67e1e102366cafb7450b55bc46e65e292a86505829",
+      "poster_bytes": 185480,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "snap-check.json",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "full result",
+      "rendered_ui": {
+        "title": "Germany / Unter den Linden — BoxSV asset pilot",
+        "heading": "Germany / Unter den Linden",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nGermany / Unter den Linden\n\nFour brass horses crown an open colonnade over carved oak sprays.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by Unter den Linden. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nGERMANY · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Germany Unter den Linden model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 30296,
+          "meshes": 173,
+          "materials": 7,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8690000353381038,
+              3.752000093460083,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1935788
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Germany geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-germany-v2",
+      "lock_names": [
+        "boxsv-germany-v2",
+        "boxsv-germany-v2"
+      ],
+      "stale_geometry_diagnostic": false,
+      "packed_image_paths": [
+        "maps/grain.png",
+        "maps/rough.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame samples saved",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_snap.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "greece",
+      "archive": "greece-v2-source.zip",
+      "archive_bytes": 5008299,
+      "archive_sha256": "1f299c7f565094a6e4c65d8f869d16020ceb9058cc97dff03f2cd09a84b3153b",
+      "archive_members": 50,
+      "inventory_entries": 49,
+      "inventory_sha256": "683733e6402641ca1497cb2aa0f3f54d58cac655e4a4b9f6b5ad6702b020bfc9",
+      "glb_bytes": 1663944,
+      "glb_sha256": "90b98e15735360958a8dcef7073bbfefbd3452fc30af4785ebefec24ce4256ca",
+      "html_bytes": 3007503,
+      "html_sha256": "2f6d98ca95652879e4ed6a55f4f4b0e58a73fac20daaf6b6bde3c564392e11fa",
+      "poster_bytes": 138830,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "evaluated rays",
+      "rendered_ui": {
+        "title": "Greece / The Olive Terrace — BoxSV asset pilot",
+        "heading": "Greece / The Olive Terrace",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nGreece / The Olive Terrace\n\nA Doric colonnade above a limestone terrace, framed by an olive tree and an Aegean-blue key.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by The Olive Terrace. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nGREECE · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Greece The Olive Terrace model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 29706,
+          "meshes": 121,
+          "materials": 9,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8600000143051147,
+              3.013000011444092,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1663944
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid collectible geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-greece-v2",
+      "lock_names": [
+        "boxsv-greece-v2",
+        "boxsv-greece-v2"
+      ],
+      "stale_geometry_diagnostic": false,
+      "packed_image_paths": [
+        "maps/rough.png",
+        "maps/shell.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame assertions in browser verifier",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "india",
+      "archive": "india-v2-source.zip",
+      "archive_bytes": 5366980,
+      "archive_sha256": "cf0ccd95ad24384fbfd044a0f862c84a62e0890b7eb29371baca519902228e5d",
+      "archive_members": 50,
+      "inventory_entries": 49,
+      "inventory_sha256": "25376cc3d472db1e4eb30075e44267b9b3b778875fddd71c155a3f7682e18457",
+      "glb_bytes": 1205000,
+      "glb_sha256": "b970f277fe71df814a81ce565f86839aa66d330081f370e7faa33628ce9a1291",
+      "html_bytes": 2399629,
+      "html_sha256": "ba02af47a4f96ab7e48a057a998917ba125d70cf2b95fb1e844a0d068c861a99",
+      "poster_bytes": 141869,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "evaluated rays",
+      "rendered_ui": {
+        "title": "India / The Inlaid Garden — BoxSV asset pilot",
+        "heading": "India / The Inlaid Garden",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nIndia / The Inlaid Garden\n\nAn ivory dome above a lotus garden, with peacock-teal stonework and gold paisleys on deep red.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by The Inlaid Garden. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nINDIA · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive India The Inlaid Garden model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 23388,
+          "meshes": 153,
+          "materials": 8,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8600000143051147,
+              3.1458001136779785,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1205000
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid collectible geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-india-v2",
+      "lock_names": [
+        "boxsv-india-v2",
+        "boxsv-india-v2"
+      ],
+      "stale_geometry_diagnostic": false,
+      "packed_image_paths": [
+        "maps/rough.png",
+        "maps/shell.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame assertions in browser verifier",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "israel",
+      "archive": "israel-v2-source.zip",
+      "archive_bytes": 4879478,
+      "archive_sha256": "7c449c1fd7fe7436f9a1b2392735d3ba52cd28496241ed391f1ec9cfa2baefca",
+      "archive_members": 52,
+      "inventory_entries": 51,
+      "inventory_sha256": "97f81419b31d8557c4236b329c2118187a75a47988a116fb6dd2e05cf73f013e",
+      "glb_bytes": 1248072,
+      "glb_sha256": "54d989f98018a12bc27322fc42e0c2cbaf9370dc62526cbae0678931c499fdee",
+      "html_bytes": 2438466,
+      "html_sha256": "d93def47535014e634acb87171a3d5ef158ea8f9a1caa3538cd1d39adb165511",
+      "poster_bytes": 127940,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "snap-check.json",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "full result",
+      "rendered_ui": {
+        "title": "Israel / Stone and Olive — BoxSV asset pilot",
+        "heading": "Israel / Stone and Olive",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nIsrael / Stone and Olive\n\nWarm limestone, an olive spray and a brass star against blue enamel.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by an original miniature assemblage. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nISRAEL · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Israel Stone and Olive model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 18120,
+          "meshes": 103,
+          "materials": 11,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8690000353381038,
+              2.614499971270561,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1248072
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Japan geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-canada-v2",
+      "lock_names": [
+        "boxsv-canada-v2",
+        "boxsv-canada-v2"
+      ],
+      "stale_geometry_diagnostic": true,
+      "packed_image_paths": [
+        "maps/rough.png",
+        "maps/surface.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame samples saved",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_snap.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "japan",
+      "archive": "japan-v2-source.zip",
+      "archive_bytes": 4740320,
+      "archive_sha256": "5aca85ff180dfe0b4d4897eb7efb3bf5afd7dd600d49497395fee38cf7858fbd",
+      "archive_members": 52,
+      "inventory_entries": 51,
+      "inventory_sha256": "76592940e49225330ac67a2758db2f19bc11508ce2010379e8fd70a3997c0fd1",
+      "glb_bytes": 1279572,
+      "glb_sha256": "a8faf89f0a1c1eb7274b02907f50c75dc5ed9e36767718dcd51e433eecff23e2",
+      "html_bytes": 2488262,
+      "html_sha256": "98d3546f62119cc3bce45be16eac774c156fda611ce3da4152b42da92e981e67",
+      "poster_bytes": 133797,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "snap-check.json",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "full result",
+      "rendered_ui": {
+        "title": "Japan / Cranes at Dusk — BoxSV asset pilot",
+        "heading": "Japan / Cranes at Dusk",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nJapan / Cranes at Dusk\n\nA lacquer helmet under cherry blossoms, beside a tiered pagoda.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by an original miniature assemblage. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nJAPAN · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Japan Cranes at Dusk model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 20660,
+          "meshes": 176,
+          "materials": 8,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8600000143051147,
+              3.319999933242798,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1279572
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Japan geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-canada-v2",
+      "lock_names": [
+        "boxsv-canada-v2",
+        "boxsv-canada-v2"
+      ],
+      "stale_geometry_diagnostic": false,
+      "packed_image_paths": [
+        "maps/rough.png",
+        "maps/surface.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame samples saved",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_snap.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "mexico",
+      "archive": "mexico-v2-source.zip",
+      "archive_bytes": 5886195,
+      "archive_sha256": "d6749c4a26413b30f5e326e8cbcd4d3f5bccf8d41034a276658ed9c3e5cbf9db",
+      "archive_members": 51,
+      "inventory_entries": 50,
+      "inventory_sha256": "c91252f35ba0596a24fd9528b3cdb213756ba63b3f098a6ae4846f6fe8fdd64e",
+      "glb_bytes": 1595760,
+      "glb_sha256": "8ce1c9ba6cfa4adb583b2b75064764f1f16fdbeb04d828086a226b8065ac2228",
+      "html_bytes": 2980757,
+      "html_sha256": "a1f8b11fb130cf148470c64343f5a4bcd2f3432186d0419715302ff9ecf79033",
+      "poster_bytes": 186979,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "full result",
+      "rendered_ui": {
+        "title": "Mexico / Marigold Vigil — BoxSV asset pilot",
+        "heading": "Mexico / Marigold Vigil",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nMexico / Marigold Vigil\n\nCempasúchil blossoms surround a painted calavera beneath cut-paper banners.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by Marigold Vigil. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nMEXICO · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Mexico Marigold Vigil model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 28806,
+          "meshes": 141,
+          "materials": 10,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8600000143051147,
+              3.1527369022369385,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1595760
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Japan geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-mexico-v2",
+      "lock_names": [
+        "boxsv-mexico-v2",
+        "boxsv-mexico-v2"
+      ],
+      "stale_geometry_diagnostic": true,
+      "packed_image_paths": [
+        "maps/ground.png",
+        "maps/rough.png",
+        "maps/tiles.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame assertions in browser verifier",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    },
+    {
+      "slug": "morocco",
+      "archive": "morocco-v2-source.zip",
+      "archive_bytes": 5513140,
+      "archive_sha256": "b265530364ac0857a6fd8328ecbb33c9b9bc03ae07105b8bf31173ee823299ea",
+      "archive_members": 51,
+      "inventory_entries": 50,
+      "inventory_sha256": "8b79fa347a7ffb56a4c8dc845e46af6cbb551c5047c5a023e0d6fcc9494cdd49",
+      "glb_bytes": 1307976,
+      "glb_sha256": "7ec3e05471ae95ed07c6c5286a38770beb77c13421fef84351dfd95eea9064e5",
+      "html_bytes": 2568083,
+      "html_sha256": "b9872fbf4bba4aae10eb2f79b5dd4be818068b3c4e0ddf5323b8ee3f43db4c9f",
+      "poster_bytes": 165261,
+      "package_checks": {
+        "crc": true,
+        "unique_safe": true,
+        "inventory_closure": true,
+        "required_roles_present": true,
+        "archived_equals_disk": true,
+        "inventory_hashes_match": true,
+        "delivery_measurements_match": true,
+        "embedded_glb": true,
+        "embedded_poster": true,
+        "embedded_bundle": true,
+        "under_html_budget": true,
+        "glb_container": true
+      },
+      "required_missing": [],
+      "inventory_mismatch": [],
+      "hash_mismatches": [],
+      "byte_mismatches": [],
+      "verification": {
+        "log_text_clean": true,
+        "author_completion": true,
+        "browser_log_matches": true,
+        "source_log_matches": true,
+        "parity_log_matches": true,
+        "theme_log_consistent": true,
+        "extended_log_matches": true,
+        "browser_evidence": true,
+        "source_81_poses": true,
+        "parity": true,
+        "theme_geometry": true,
+        "hinge_pairs": true,
+        "extended": true,
+        "motion_log_and_rerun": true,
+        "snap_if_separate": true,
+        "model_images_decode": true,
+        "normal_ui_correct_country": true,
+        "inventory_envelope_present": true
+      },
+      "verification_files": [
+        "author-output.txt",
+        "browser-check.json",
+        "browser-output.txt",
+        "delivery-check.json",
+        "extended-check.json",
+        "extended-output.txt",
+        "hinge-attachment-check.json",
+        "motion-output.txt",
+        "parity-check.json",
+        "parity-output.txt",
+        "source-check.json",
+        "source-output.txt",
+        "theme-check.json",
+        "theme-output.txt"
+      ],
+      "theme_output_detail": "full result",
+      "rendered_ui": {
+        "title": "Morocco / The Tiled Court — BoxSV asset pilot",
+        "heading": "Morocco / The Tiled Court",
+        "visibleExpanded": "BOXSV / STUDIES\n3D asset pilot / not minted\nBOXES FROM IMPOSSIBLE PLACES\nMorocco / The Tiled Court\n\nA square minaret looks across a cobalt and emerald fountain court.\n\nDrag to rotate · scroll or pinch to zoom\n\nOpen lid\nReset view\n\nCosmetic lid movement only. This is one inner collectible, not the outer custody container. No transaction or custody state changes.\n\nAbout this study\n\nEditable, procedurally authored Blender geometry inspired by The Tiled Court. Not an exact reconstruction or hand-sculpted work.\n\nModel and poster are embedded locally. Nothing is minted, on-chain, signed or hosted. Proposed launch: 201 one-of-one Boxes, each with the same edition scarcity. Accessories are a later separate collection; certificates would be signed records, not independent NFTs.\n\nMOROCCO · 3D / 002",
+        "labels": [
+          [
+            "CANVAS",
+            "Interactive Morocco The Tiled Court model. Drag to rotate."
+          ],
+          [
+            "IMG",
+            "Poster rendered from this authored 3D model"
+          ]
+        ],
+        "asset": {
+          "triangles": 18204,
+          "meshes": 105,
+          "materials": 11,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.881000000052154,
+              3.734999895095825,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1307976
+        },
+        "openLabel": "Close lid",
+        "resetLabel": "Open lid",
+        "errors": [],
+        "network": []
+      },
+      "missing_hinge_control": {
+        "diagnostics": [
+          "Error: Invalid Japan geometry"
+        ],
+        "status": "3D unavailable — showing the rendered poster.",
+        "disabled": true,
+        "poster": true
+      },
+      "foreign_visible_terms": [],
+      "package_name": "boxsv-morocco-v2",
+      "lock_names": [
+        "boxsv-morocco-v2",
+        "boxsv-morocco-v2"
+      ],
+      "stale_geometry_diagnostic": true,
+      "packed_image_paths": [
+        "maps/ground.png",
+        "maps/rough.png",
+        "maps/tiles.png"
+      ],
+      "packaged_reduced_motion_evidence": "frame assertions in browser verifier",
+      "scripts_scanned": [
+        "author.py",
+        "build.py",
+        "diorama.py",
+        "maps.py",
+        "motion.mjs",
+        "package-lock.json",
+        "package.json",
+        "package_source.py",
+        "template.html",
+        "tests.mjs",
+        "verify_browser.py",
+        "verify_extended.py",
+        "verify_parity.py",
+        "verify_source.py",
+        "verify_theme.py",
+        "viewer.bundle.js",
+        "viewer.js"
+      ]
+    }
+  ]
+}
