@@ -139,7 +139,7 @@ def oegg(nm,loc,d,m,P=lid,rot=0.):
  return o
 oegg('Oryx / body',(OX,OY,OZ+.335),(.280,.074,.076),oryx_fur)
 oegg('Oryx / shoulder',(OX-.080,OY,OZ+.392),(.092,.072,.044),oryx_fur)
-oegg('Shadow / contact oryx',(OX+.010,OY-.002,OZ+.004),(.340,.120,.006),dark)
+oegg('Shadow / contact oryx',(OX+.010,OY-.002,OZ+.003),(.310,.105,.005),shadow)
 for lx,ly in ((-.170,-.052),(-.170,.052),(.178,-.049),(.178,.049)):
  tube('Oryx / leg',[(OX+lx,OY+ly,OZ+.320),(OX+lx*1.02,OY+ly*1.16,OZ+.004)],[.028,.018],oryx_fur,sides=8,p=lid)
  tube('Oryx / leg marking',[(OX+lx*1.01,OY+ly*1.03,OZ+.190),(OX+lx*1.02,OY+ly*1.16,OZ+.003)],[.034,.023],mark,sides=8,p=lid)

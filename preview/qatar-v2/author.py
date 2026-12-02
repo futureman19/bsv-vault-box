@@ -26,6 +26,7 @@ pearl=mat('Mother-of-pearl / inlay',(.80,.785,.745),.06,.62);maptex(pearl,'pearl
 teal=mat('Sea / corniche',(.0084,.101,.108),.08,.05)
 gold=mat('Brass / warm satin',(.48,.30,.10),.28,.8)
 dark=mat('Shadow / recess',(.045,.04,.03),.5)
+shadow=mat('Shadow / soft ground',(.155,.120,.085),.88)
 oryx_fur=mat('Oryx / white coat',(.815,.800,.760),.62)
 mark=mat('Oryx / black marking',(.012,.012,.011),.55)
 horn=mat('Oryx / horn',(.06,.05,.04),.35)
