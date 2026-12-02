@@ -46,7 +46,7 @@ for slug in slugs:
         thumb = ImageOps.contain(Image.open(p).convert('RGB'), (598, 570))
         board.paste(thumb, (i * 600 + (600 - thumb.width) // 2, 32))
         draw.text((i * 600 + 16, 10), f'{slug} | ' + ['MODEL POSTER', 'PROMOTIONAL ILLUSTRATION'][i], fill='white')
-    board.save(folder / 'comparison.jpg', quality=94)
+    board.save(folder / ('promo-comparison.jpg' if a.wave >= 4 else 'comparison.jpg'), quality=94)
     ledger[slug] = {
         'id': slug, 'provider': 'xai', 'model': side['model'], 'providerUrl': side.get('providerUrl'),
         'original': original.name, 'dimensions': list(image.size), 'sha256': sha(raw),
