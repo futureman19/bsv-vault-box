@@ -97,7 +97,7 @@ def quay(x,d,s=.09):return back(x)+s+d*.5
 xs=[-1.42+2.84*i/48 for i in range(49)]
 # A low sand beach pushed out into the bay's right tip, so the oryx stands on
 # sand with water on three sides instead of vanishing into the shore.
-egg('Ground / beach spit',(1.24,-.625,2.030),(.410,.275,.060),dune)
+egg('Ground / beach spit',(1.24,-.625,2.030),(.410,.275,.060),wet)
 bayslab('Water / corniche bay',[(x,back(x)) for x in xs],[(x,front(x)) for x in xs],Z0-.005,Z0+.013,teal)
 bayslab('Promenade / quay kerb',[(x,back(x)+.055) for x in xs],[(x,back(x)) for x in xs],Z0+.002,Z0+.031,pale)
 
