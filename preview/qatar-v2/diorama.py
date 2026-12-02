@@ -1,7 +1,8 @@
-# Qatar lid: Doha corniche. Sand shore, a crescent water inlay with a pale
-# promenade, seven distinct towers, a lateen-sailed dhow on the water and a
-# standing oryx on the sand. Everything is lid-owned; nothing overhangs.
-# Helpers from author.py: mat, cube, tube, parent, lid, bpy, math, random, Vector
+# Qatar lid: Doha corniche. A crescent bay whose shoreline runs as a thin quay
+# kerb along the foot of the skyline, seven recognisable towers standing on that
+# quay, a lateen dhow afloat and a standing oryx on the sand.
+# Everything is lid-owned; nothing overhangs the lid.
+# Helpers from author.py: mat, cube, tube, parent, uv, select, lid, bpy, math, random, Vector
 
 TAU=math.tau
 def mk(nm,verts,faces,material,smooth=True,P=lid):
@@ -13,6 +14,9 @@ def mk(nm,verts,faces,material,smooth=True,P=lid):
 
 def ring(n,cx,cy,rx,ry,phase=0.0):
  return [(cx+rx*math.cos(phase+i*TAU/n),cy+ry*math.sin(phase+i*TAU/n)) for i in range(n)]
+
+def rect(cx,cy,hx,hy):
+ return [(cx-hx,cy-hy),(cx+hx,cy-hy),(cx+hx,cy+hy),(cx-hx,cy+hy)]
 
 def egg(nm,loc,d,material,P=lid):
  bpy.ops.mesh.primitive_uv_sphere_add(segments=22,ring_count=14,location=loc);o=bpy.context.object;o.name=nm;o.scale=d;o.data.materials.append(material)
@@ -27,24 +31,16 @@ def loft(nm,sections,material,smooth=True,P=lid):
  for i in range(len(sections)-1):
   for j in range(s):
    a=i*s+j;b=i*s+(j+1)%s;faces.append((a,b,b+s,a+s))
- faces.append(tuple(reversed(range(s))));faces.append(tuple((len(sections)-1)*s+j for j in range(s)))
+ faces.append(tuple(reversed(range(s))));faces.append(tuple(((len(sections)-1)*s+j) for j in range(s)))
  return mk(nm,verts,faces,material,smooth,P)
 
-def band(nm,cx,cy,r0,r1,a0,a1,z0,z1,material,segs=44,P=lid):
- verts=[];faces=[]
- for i in range(segs+1):
-  a=a0+(a1-a0)*i/segs
-  for r in (r0,r1):verts.append((cx+r*math.cos(a),cy+r*math.sin(a),z0))
- for i in range(segs+1):
-  a=a0+(a1-a0)*i/segs
-  for r in (r0,r1):verts.append((cx+r*math.cos(a),cy+r*math.sin(a),z1))
- T=2*(segs+1)
- for i in range(segs):
-  b,t=2*i,2*i+T
-  faces.append((b,b+2,t+2,t));faces.append((b+1,t+1,t+3,b+3))
-  faces.append((b,b+1,t+1,t));faces.append((b+2,t+2,t+3,b+3))
- faces.append((0,1,1+T,0+T));faces.append((2*segs+1,2*segs+T+1,2*segs+T,2*segs))
- return mk(nm,verts,faces,material,False,P)
+def rotcube(nm,loc,dim,material,rz=0.,bevel=.004,P=lid):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=loc,rotation=(0,0,rz));o=bpy.context.object;o.name=nm;o.dimensions=dim;select(o)
+ bpy.ops.object.transform_apply(location=False,rotation=True,scale=True);o.data.materials.append(material);uv(o)
+ if bevel:
+  m=o.modifiers.new('Soft machined edges','BEVEL');m.width=min(bevel,min(dim)*.3);m.segments=2;bpy.ops.object.modifier_apply(modifier=m.name)
+ if P:parent(o,P)
+ return o
 
 # --- Body: sandstone shell, pearl inlay bands, deep maroon stripe -------------
 for sy in [-1,1]:
@@ -87,24 +83,26 @@ def bayslab(nm,ptsA,ptsB,z0,z1,material,P=lid):
  faces.append((A,B,B2,A2));faces.append((A+n-1,A2+n-1,B2+n-1,B+n-1))
  return mk(nm,verts,faces,material,False,P)
 
-# --- Shore: sand platform, crescent bay, pale quay blocks --------------------
+# --- Shore: sand platform, crescent bay, pale quay kerb -----------------------
+# The back shore sits 0.09 behind the towers' front faces, so the only land
+# between the water and the skyline is the raised kerb: the bay hugs the quay
+# across the whole frontage and the crescent tips sweep forward into the sand.
 Z0=2.047
 cube('Ground / corniche sand',(0,0,2.012),(3.34,2.06,.070),dune,p=lid,bevel=.055)
-egg('Ground / dune ridge',(0,.90,Z0-.02),(1.05,.30,.075),dune)
-BCY=-1.55;RIN=1.00;YFRONT=-1.130;NS=40
-arc=[]
-for i in range(NS+1):
- a=math.radians(25+130*i/NS);x=RIN*math.cos(a);y=BCY+RIN*math.sin(a)
- arc.append((x,y,a))
-bayslab('Water / corniche bay',[(x,y) for x,y,a in arc],[(x,YFRONT) for x,y,a in arc],Z0,Z0+.014,teal)
-kerb=[]
-for x,y,a in arc:
- d=math.hypot(x,y-BCY) or 1.
- kerb.append((x+(x/d)*.065,y+((y-BCY)/d)*.065))
-bayslab('Promenade / quay kerb',kerb,[(x,y) for x,y,a in arc],Z0+.002,Z0+.030,pale)
+egg('Ground / dune ridge',(0,.84,Z0-.02),(1.06,.29,.078),dune)
+CX,RX=0.,1.42
+def back(x):return -.02-.50*min(abs((x-CX)/RX),1.)**3
+def front(x):return -1.005+.085*min(abs((x-CX)/RX),1.)**2
+def quay(x,d,s=.09):return back(x)+s+d*.5
+xs=[-1.42+2.84*i/48 for i in range(49)]
+# A low sand beach pushed out into the bay's right tip, so the oryx stands on
+# sand with water on three sides instead of vanishing into the shore.
+egg('Ground / beach spit',(1.24,-.625,2.030),(.410,.275,.060),dune)
+bayslab('Water / corniche bay',[(x,back(x)) for x in xs],[(x,front(x)) for x in xs],Z0-.005,Z0+.013,teal)
+bayslab('Promenade / quay kerb',[(x,back(x)+.055) for x in xs],[(x,back(x)) for x in xs],Z0+.002,Z0+.031,pale)
 
-# --- Dhow: curved teak hull on the water, raked mast, lateen sail ------------
-DX,DY,DZ=.10,-.860,Z0+.014
+# --- Dhow: curved teak hull afloat, raked mast, lateen sail, stern cabin ------
+DX,DY,DZ=.05,-.760,Z0+.013
 def dhow_hull(nm,cx,cy,z0,L,W,D,m):
  st=11;verts=[];faces=[]
  for i in range(st):
@@ -117,85 +115,127 @@ def dhow_hull(nm,cx,cy,z0,L,W,D,m):
    a=i*5+j;b=i*5+(j+1)%5;faces.append((a,b,b+5,a+5))
  faces.extend([tuple(reversed(range(5))),tuple((st-1)*5+j for j in range(5))])
  return mk(nm,verts,faces,m,True,lid)
-dhow_hull('Dhow / teak hull',DX,DY,DZ,.60,.104,.078,hull)
-bpy.ops.mesh.primitive_cube_add(size=1,location=(DX+.195,DY,DZ+.065));c=bpy.context.object
-c.name='Dhow / stern cabin';c.dimensions=(.110,.072,.057);select(c);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);c.data.materials.append(hull);parent(c,lid)
-tube('Dhow / raked mast',[(DX+.026,DY,DZ+.052),(DX-.065,DY,DZ+.546)],[.0105,.0065],hull,sides=7,p=lid)
-tube('Dhow / lateen yard',[(DX+.312,DY,DZ+.527),(DX-.221,DY,DZ+.247)],[.008,.0052],hull,sides=6,p=lid)
-SA=[(DX+.2925,DY,DZ+.5135),(DX-.2015,DY,DZ+.2535),(DX-.026,DY,DZ+.0585)]
-egg('Shadow / contact dhow',(DX,DY,Z0+.016),(.34,.112,.008),dark)
+dhow_hull('Dhow / teak hull',DX,DY,DZ,.66,.112,.082,hull)
+bpy.ops.mesh.primitive_cube_add(size=1,location=(DX+.215,DY,DZ+.068));c=bpy.context.object
+c.name='Dhow / stern cabin';c.dimensions=(.118,.076,.060);select(c);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);c.data.materials.append(hull);parent(c,lid)
+tube('Dhow / raked mast',[(DX+.026,DY,DZ+.052),(DX-.065,DY,DZ+.586)],[.011,.0068],hull,sides=7,p=lid)
+tube('Dhow / lateen yard',[(DX+.345,DY,DZ+.562),(DX-.245,DY,DZ+.262)],[.0085,.0055],hull,sides=6,p=lid)
+SA=[(DX+.322,DY,DZ+.546),(DX-.222,DY,DZ+.268),(DX-.026,DY,DZ+.0585)]
+egg('Shadow / contact dhow',(DX,DY,Z0+.016),(.36,.118,.008),dark)
 verts=[];faces=[]
 for k,yy in ((0,-.004),(1,.004)):
  for v in SA:verts.append((v[0],v[1]+yy,v[2]))
 faces=[(0,1,2),(4,3,5),(0,3,4,1),(1,4,5,2),(2,5,3,0)]
 mk('Dhow / sail',verts,faces,sail,False,lid)
 
-# --- Oryx: white coat, black mask and leg markings, long ringed horns --------
-OX,OY,OZ=1.34,-.36,Z0-.004
-def egg(nm,loc,d,m,P=lid,rot=0.):
+# --- Oryx: white coat, black face and legs, long straight ringed horns --------
+# Scaled to the dhow so it survives to 400 px, standing on the open sand at
+# the right-hand shore, in profile so the horns and black leg markings read.
+OX,OY,OZ=1.26,-.640,2.070
+def oegg(nm,loc,d,m,P=lid,rot=0.):
  bpy.ops.mesh.primitive_uv_sphere_add(segments=22,ring_count=14,location=loc);o=bpy.context.object;o.name=nm;o.scale=d;o.rotation_euler.y=rot;o.data.materials.append(m)
  for f in o.data.polygons:f.use_smooth=True
  if P:parent(o,P)
  return o
-egg('Oryx / body',(OX,OY,OZ+.118),(.150,.058,.066),oryx_fur)
-egg('Shadow / contact oryx',(OX+.02,OY-.004,OZ+.004),(.175,.088,.005),dark)
-for lx,ly in ((.062,-.042),(.062,.042),(-.068,-.040),(-.068,.040)):
- tube('Oryx / leg',[(OX+lx,OY+ly,OZ+.090),(OX+lx*1.06,OY+ly*1.08,OZ+.008)],[.018,.013],oryx_fur,sides=8,p=lid)
-for lx,ly in ((.062,-.042),(.062,.042)):
- cube('Oryx / leg marking',(OX+lx*1.04,OY+ly*1.05,OZ+.036),(.030,.026,.026),mark,lid,bevel=.003)
-cube('Oryx / side stripe',(OX-.015,OY,OZ+.098),(.112,.120,.014),mark,lid,bevel=.003)
-tube('Oryx / neck',[(OX+.082,OY,OZ+.130),(OX+.124,OY,OZ+.186)],[.028,.020],oryx_fur,sides=9,p=lid)
-egg('Oryx / head',(OX+.152,OY,OZ+.198),(.048,.027,.030),oryx_fur)
-egg('Oryx / face mask',(OX+.180,OY,OZ+.194),(.024,.021,.019),mark)
-tube('Oryx / tail',[(OX-.072,OY,OZ+.112),(OX-.100,OY,OZ+.070)],[.008,.004],mark,sides=6,p=lid)
+oegg('Oryx / body',(OX,OY,OZ+.335),(.280,.074,.076),oryx_fur)
+oegg('Oryx / shoulder',(OX-.080,OY,OZ+.392),(.092,.072,.044),oryx_fur)
+oegg('Shadow / contact oryx',(OX+.010,OY-.002,OZ+.004),(.340,.120,.006),dark)
+for lx,ly in ((-.170,-.052),(-.170,.052),(.178,-.049),(.178,.049)):
+ tube('Oryx / leg',[(OX+lx,OY+ly,OZ+.320),(OX+lx*1.02,OY+ly*1.16,OZ+.004)],[.028,.018],oryx_fur,sides=8,p=lid)
+ tube('Oryx / leg marking',[(OX+lx*1.01,OY+ly*1.03,OZ+.190),(OX+lx*1.02,OY+ly*1.16,OZ+.003)],[.034,.023],mark,sides=8,p=lid)
 for s in (-1,1):
- tube('Oryx / horn',[(OX+.150,OY+s*.016,OZ+.216),(OX+.062,OY+s*.028,OZ+.362)],[.0115,.0042],horn,sides=7,p=lid)
- for t in (.28,.50,.72):
-  p0=(OX+.150-.088*t,OY+s*(.016+.012*t),OZ+.216+.146*t)
-  bpy.ops.mesh.primitive_torus_add(major_segments=10,minor_segments=5,location=p0,major_radius=.0115,minor_radius=.0034,rotation=(math.pi/2-.60,0,0))
-  bpy.context.object.name='Oryx / horn ring';bpy.context.object.data.materials.append(horn);parent(bpy.context.object,lid)
+ cube('Oryx / flank stripe',(OX+.010,OY+s*.070,OZ+.330),(.250,.008,.038),mark,lid,bevel=.004)
+tube('Oryx / neck',[(OX-.210,OY,OZ+.390),(OX-.336,OY,OZ+.500)],[.050,.032],oryx_fur,sides=9,p=lid)
+oegg('Oryx / head',(OX-.380,OY,OZ+.520),(.068,.032,.036),oryx_fur)
+oegg('Oryx / face mask',(OX-.418,OY,OZ+.512),(.044,.030,.032),mark)
+oegg('Oryx / muzzle',(OX-.460,OY,OZ+.496),(.024,.019,.017),mark)
+for s in (-1,1):
+ tube('Oryx / ear',[(OX-.342,OY+s*.026,OZ+.546),(OX-.322,OY+s*.046,OZ+.594)],[.014,.004],mark,sides=6,p=lid)
+tube('Oryx / tail',[(OX+.276,OY,OZ+.356),(OX+.338,OY,OZ+.246)],[.013,.006],mark,sides=6,p=lid)
+oegg('Oryx / tail tuft',(OX+.344,OY,OZ+.230),(.018,.013,.026),mark)
+# Horns: one ribbed tube each, so the rings are real geometry along the horn.
+for s in (-1,1):
+ pts=[];rad=[]
+ for i in range(19):
+  t=i/18;p0=(OX-.402,OY+s*.014,OZ+.546);p1=(OX-.206,OY+s*.040,OZ+.762)
+  pts.append((p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t,p0[2]+(p1[2]-p0[2])*t))
+  rad.append((.0285 if i%2 else .0190)*(1-.58*t))
+ tube('Oryx / horn',pts,rad,horn,sides=9,p=lid)
 
-# --- Skyline: seven recognisable towers --------------------------------------
-# 1. Tornado tower: octagonal shaft whose corners spiral 90 degrees on the way up.
+# --- Skyline: seven towers standing on the quay, front faces to the water -----
+# 1. Twisted tower: octagonal dark-glass shaft spiralling 90 degrees with four
+#    steel ridges following the twist.
+TX,TY=(1.10,quay(1.10,.316,.10))
 sect=[]
-for i in range(15):
- t=i/14.;r=.150-.062*t;ph=t*1.55
- sect.append((Z0+.580*t,ring(8,-1.05,.62,r,r,ph)))
-loft('Tower / tornado twist',sect,glass,smooth=False)
-# 2. Torch tower: slender column, then six fins flaring out into an open crown.
-sect=[(Z0+.560*t,ring(10,-.50,.80,.082,.082)) for t in (0,.3,.6,1.)]
-loft('Tower / torch column',sect,glass,smooth=False)
-for k in range(6):
- a=k*TAU/6;tube('Tower / torch fin',[(-.50+.030*math.cos(a),.80+.030*math.sin(a),Z0+.545),(-.50+.150*math.cos(a),.80+.150*math.sin(a),Z0+.660)],[.013,.007],steel,sides=5,p=lid)
-# 3. Cantilever tower: glass shaft with a bold deck cantilevered out to the east.
-cube('Tower / cantilever core',(.14,.72,Z0+.215),(.160,.160,.420),glass,lid,bevel=.006)
-cube('Tower / cantilever deck',(.40,.72,Z0+.330),(.42,.200,.048),steel,lid,bevel=.008)
-tube('Tower / cantilever strut',[(.14,.72,Z0+.400),(.56,.72,Z0+.345)],[.011,.008],steel,sides=6,p=lid)
-# 4. Pointed-arch tower: ogive shaft narrowing to a dark finial.
-sect=[]
-for i in range(12):
- t=i/11.;r=.155*math.cos(t*math.pi/2)**.40+.010
- sect.append((Z0+.520*t,ring(6,.82,.55,r,r*.58)))
-loft('Tower / pointed arch',sect,glass,smooth=False)
-tube('Tower / arch finial',[(.82,.55,Z0+.520),(.82,.55,Z0+.595)],[.012,.004],steel,sides=6,p=lid)
-# 5. Wide slab tower with vertical mullions.
-cube('Tower / slab wide',(-.52,.10,Z0+.030+.170),(.460,.150,.340),glass,lid,bevel=.006)
-for k in range(7):
- x=-.52-.195+k*.065
- cube('Tower / wide mullion',(x,-.028,Z0+.030+.170),(.013,.012,.336),steel,lid,bevel=.001)
-# 6. Tall slender slab, mullioned, rising well above the wide one.
-cube('Tower / slab tall',(.62,.14,Z0+.030+.300),(.210,.135,.600),glass,lid,bevel=.006)
+for i in range(16):
+ t=i/15.;r=.158-.058*t;ph=t*math.pi/2
+ sect.append((Z0+.630*t,ring(8,TX,TY,r,r,ph)))
+loft('Tower / twisted glass shaft',sect,glass,smooth=False)
 for k in range(4):
- x=.62-.080+k*.053
- cube('Tower / tall mullion',(x,.066,Z0+.030+.300),(.011,.012,.596),steel,lid,bevel=.001)
-# Low souq frontage along the quay, anchoring the scale of the skyline.
-for k in range(5):
- x=-.68+k*.34
- cube('Souq / low block',(x,-.34,Z0+.036),(.150,.085,.072),sandstone,lid,bevel=.008)
- cube('Souq / shade awning',(x,-.378,Z0+.010),(.140,.020,.022),dark,lid,bevel=.002)
-# 7. Heritage fanous: octagonal drum, pearl dome, brass finial.
-sect=[(Z0+.030+.215*t,ring(8,-1.32,.34,.118,.118,math.pi/8)) for t in (0,1)]
+ pts=[];rs=[]
+ for i in range(9):
+  t=i/8.;r=.158-.058*t+.004;ph=t*math.pi/2+k*TAU/4
+  pts.append((TX+r*math.cos(ph),TY+r*math.sin(ph),Z0+.630*t));rs.append(.0085-.003*t)
+ tube('Tower / twist ridge',pts,rs,steel,sides=5,p=lid)
+
+# 2. Torch tower: slender column flaring into an open crown, built as a solid
+#    flared basket with a dark mouth so it reads as a torch, not an antenna.
+TX,TY=(-.55,quay(-.55,.172))
+sect=[(Z0+.470*t,ring(10,TX,TY,.086-.012*t,.086-.012*t)) for t in (0.,.33,.66,1.)]
+loft('Tower / torch column',sect,glass,smooth=False)
+sect=[(Z0+.428,ring(10,TX,TY,.090,.090)),(Z0+.500,ring(10,TX,TY,.122,.122)),(Z0+.570,ring(10,TX,TY,.162,.162)),(Z0+.628,ring(10,TX,TY,.198,.198))]
+loft('Tower / torch crown',sect,steel,smooth=False)
+sect=[(Z0+.556,ring(10,TX,TY,.148,.148)),(Z0+.624,ring(10,TX,TY,.190,.190))]
+loft('Tower / torch mouth',sect,dark,smooth=False)
+
+# 3. Wide slab tower with light mullions set on its faces.
+TX,TY=(-.10,quay(-.10,.150))
+cube('Tower / slab wide',(TX,TY,Z0+.180),(.460,.150,.300),glass,lid,bevel=.006)
+for k in range(7):
+ cube('Tower / wide mullion',(TX-.18+k*.062,TY-.078,Z0+.180),(.013,.010,.296),steel,lid,bevel=.001)
+for k in range(3):
+ cube('Tower / wide side mullion',(TX-.232,TY-.117+k*.057,Z0+.180),(.010,.013,.296),steel,lid,bevel=.001)
+
+# 4. Tall slender slab, mullioned, nearly three times the low slab.
+TX,TY=(.40,quay(.40,.135))
+cube('Tower / slab tall',(TX,TY,Z0+.480),(.210,.135,.900),glass,lid,bevel=.006)
+for k in range(4):
+ cube('Tower / tall mullion',(TX-.085+k*.055,TY-.070,Z0+.480),(.011,.010,.896),steel,lid,bevel=.001)
+cube('Tower / tall crown',(TX,TY,Z0+.930),(.230,.150,.028),steel,lid,bevel=.004)
+
+# 5. Pointed-arch tower: mullioned glass slab with an ogive crown and a dark
+#    pointed opening at its foot.
+TX,TY=(.72,quay(.72,.124))
+sect=[]
+for t,hx,hy in ((0.,.100,.062),(.55,.100,.062),(.78,.086,.054),(.90,.060,.040),(.97,.028,.020),(1.,.006,.004)):
+ sect.append((Z0+.720*t,rect(TX,TY,hx,hy)))
+loft('Tower / pointed arch shaft',sect,glass,smooth=False)
+for k in range(3):
+ cube('Tower / arch mullion',(TX-.074+k*.064,TY-.064,Z0+.290),(.012,.010,.500),steel,lid,bevel=.001)
+sect=[(Z0+.020,rect(TX,TY-.064,.046,.006)),(Z0+.130,rect(TX,TY-.064,.046,.006)),(Z0+.168,rect(TX,TY-.064,.026,.006))]
+loft('Tower / arch opening',sect,dark,False)
+tube('Tower / arch finial',[(TX,TY,Z0+.720),(TX,TY,Z0+.794)],[.012,.004],steel,sides=6,p=lid)
+
+# 6. Cantilever tower: glass core whose steel deck hangs out over the bay on a
+#    single raking strut.
+TX,TY=(-1.05,quay(-1.05,.170))
+cube('Tower / cantilever core',(TX,TY,Z0+.300),(.165,.170,.600),glass,lid,bevel=.006)
+cube('Tower / cantilever mass',(TX-.260,TY,Z0+.320),(.440,.180,.240),glass,lid,bevel=.006)
+cube('Tower / cantilever deck',(TX-.340,TY,Z0+.455),(.520,.215,.048),steel,lid,bevel=.008)
+cube('Tower / cantilever pod',(TX-.520,TY,Z0+.395),(.090,.150,.066),glass,lid,bevel=.005)
+tube('Tower / cantilever strut',[(TX,TY,Z0+.560),(TX-.470,TY-.070,Z0+.472)],[.011,.008],steel,sides=6,p=lid)
+tube('Tower / cantilever strut',[(TX,TY,Z0+.560),(TX-.470,TY+.070,Z0+.472)],[.011,.008],steel,sides=6,p=lid)
+
+# 7. Heritage fanous on the quay between the torch and the overhanging deck:
+#    stone drum, dark doorway, pearl dome and brass finial.
+FX,FY=-.80,quay(-.80,.190)
+sect=[(Z0+.030+.215*t,ring(8,FX,FY,.118,.118,math.pi/8)) for t in (0,1)]
 loft('Tower / fanous drum',sect,sandstone,smooth=False)
-cube('Tower / fanous doorway',(-1.32,.223,Z0+.108),(.058,.020,.130),dark,lid,bevel=.003)
-egg('Tower / fanous dome',(-1.32,.34,Z0+.258),(.132,.132,.092),pearl)
-tube('Tower / fanous finial',[(-1.32,.34,Z0+.330),(-1.32,.34,Z0+.372)],[.011,.004],gold,sides=6,p=lid)
+cube('Tower / fanous doorway',(FX,FY-.118,Z0+.108),(.058,.020,.130),dark,lid,bevel=.003)
+egg('Tower / fanous dome',(FX,FY,Z0+.258),(.132,.132,.092),pearl)
+tube('Tower / fanous finial',[(FX,FY,Z0+.330),(FX,FY,Z0+.382)],[.011,.004],gold,sides=6,p=lid)
+
+# --- Souq: five low stalls in a row on the back shore behind the towers -----
+for sx,sy,rz in ((-.25,.420,-.03),(-.40,.436,-.07),(-.55,.418,-.10),(-.70,.442,-.05),(-.85,.424,-.09)):
+ cube('Souq / low block',(sx,sy,Z0+.038),(.150,.088,.076),sandstone,lid,bevel=.008)
+ rotcube('Souq / shade awning',(sx,sy-.048,Z0+.012),(.146,.026,.024),dark,rz,.002)

@@ -11,20 +11,22 @@ def select(o):
  bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
 def parent(o,p=lid):
  bpy.context.view_layer.update();mw=o.matrix_world.copy();o.parent=p;o.matrix_world=mw;return o
-def mat(n,c,r=.5,metal=0):
- m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=r;p.inputs['Metallic'].default_value=metal;return m
+def mat(n,c,r=.5,metal=0,spec=None):
+ m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=r;p.inputs['Metallic'].default_value=metal
+ if spec is not None and 'Specular IOR Level' in p.inputs:p.inputs['Specular IOR Level'].default_value=spec
+ return m
 def maptex(m,file,input,noncolor=False):
  t=m.node_tree.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(R/'maps'/file),check_existing=True)
  if noncolor:t.image.colorspace_settings.name='Non-Color'
  t.image.pack();m.node_tree.links.new(t.outputs['Color'],m.node_tree.nodes.get('Principled BSDF').inputs[input])
 sandstone=mat('Sandstone / desert',(.584,.414,.208),.62);maptex(sandstone,'sandstone.png','Base Color');maptex(sandstone,'rough.png','Roughness',True)
 dune=mat('Sand / dune ground',(.72,.57,.36),.72);maptex(dune,'dune.png','Base Color');maptex(dune,'rough.png','Roughness',True)
-maroon=mat('Maroon / flag stripe',(.19,.0048,.029),.5)
+maroon=mat('Maroon / flag stripe',(.156,.0009,.0215),.80,0,spec=.08)
 pearl=mat('Mother-of-pearl / inlay',(.80,.785,.745),.06,.62);maptex(pearl,'pearl.png','Base Color')
 teal=mat('Sea / corniche',(.0084,.101,.108),.08,.05)
 gold=mat('Brass / warm satin',(.48,.30,.10),.28,.8)
 dark=mat('Shadow / recess',(.045,.04,.03),.5)
-oryx_fur=mat('Oryx / white coat',(.66,.635,.565),.58)
+oryx_fur=mat('Oryx / white coat',(.815,.800,.760),.62)
 mark=mat('Oryx / black marking',(.012,.012,.011),.55)
 horn=mat('Oryx / horn',(.06,.05,.04),.35)
 hull=mat('Dhow / teak hull',(.09,.05,.025),.55)

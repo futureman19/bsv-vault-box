@@ -21,6 +21,9 @@ def maptex(m,file,input,noncolor=False):
 limestone=mat('Limestone / pale cream',(.72,.66,.53),.46);maptex(limestone,'limestone.png','Base Color');maptex(limestone,'rough.png','Roughness',True)
 stone=mat('Limestone / ashlar',(.60,.53,.40),.62)
 stone2=mat('Limestone / weathered block',(.52,.45,.33),.70)
+# House walls sit a clear step darker than the terrace walls so the building
+# separates at thumbnail size instead of merging into the retaining walls.
+house_stone=mat('House / limestone ashlar',(.395,.350,.280),.68);maptex(house_stone,'limestone.png','Base Color')
 soil=mat('Terraced soil / ochre',(.36,.215,.095),.9);maptex(soil,'earth.png','Base Color')
 gold=mat('Brass / warm satin',(.48,.30,.10),.28,.8)
 black=mat('Flag / black',(.006,.006,.007),.44)
