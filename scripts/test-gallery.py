@@ -32,14 +32,21 @@ assert len(manifest['entries']) == len({e['id'] for e in manifest['entries']}) =
 assert Counter(e['imageType'] for e in manifest['entries']) == {'Promotional art': 201}
 assert Counter(e['category'] for e in manifest['entries']) == {'Country': 195, 'Ocean': 5, 'Moon': 1}
 for entry in manifest['entries']:
-    for kind in ('image', 'thumbnail'):
+    kinds = [k for k in ('image', 'thumbnail', 'image4k') if k in entry]
+    for kind in kinds:
         meta = entry[kind]
         path = ROOT / 'docs' / meta['src']
         assert hashlib.sha256(path.read_bytes()).hexdigest() == meta['sha256']
         with Image.open(path) as image:
             assert image.size == (meta['width'], meta['height'])
             image.verify()
-print('PASS exact source roster: 201 unique designs / 195 countries / 5 oceans / 1 Moon; 402 image hashes and dimensions')
+    if 'image4k' in entry:
+        up = entry['image4k']['upscale']
+        assert (entry['image4k']['width'], entry['image4k']['height']) == (up['sourceWidth'] * 4, up['sourceHeight'] * 4)
+        assert up['sourceKind'] in ('provider-native-png', 'shipped-webp')
+        if up['sourceKind'] == 'shipped-webp': assert up['sourceSha256'] == entry['image']['sha256']
+        else: assert (up['sourceWidth'], up['sourceHeight']) == (entry['image']['width'], entry['image']['height'])
+print(f"PASS exact source roster: 201 unique designs / 195 countries / 5 oceans / 1 Moon; {sum(len([k for k in ('image','thumbnail','image4k') if k in e]) for e in manifest['entries'])} image hashes and dimensions ({sum('image4k' in e for e in manifest['entries'])} with a 4K variant)")
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT / 'docs')))
