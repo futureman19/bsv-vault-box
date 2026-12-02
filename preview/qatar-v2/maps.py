@@ -6,17 +6,26 @@ g = np.random.default_rng(909); r = random.Random(909)
 y, x = np.mgrid[:256, :512]
 cloud = np.asarray(Image.fromarray(g.integers(0,255,(16,30),dtype='uint8')).resize((512,256),Image.Resampling.BICUBIC), float)
 
-# Desert sandstone with faint dune ripple striations.
-v = (cloud-128)*0.05 + 2.6*np.sin(y*0.9 + np.sin(x*0.01)) + g.normal(0,1.1,(256,512))
-sandstone = Image.fromarray(np.clip(np.array([201,172,126])+v[:,:,None],0,255).astype('uint8'))
-d = ImageDraw.Draw(sandstone)
-for i in range(120):
-    a,b = r.randrange(512), r.randrange(256); w = r.randrange(1,3); ln = r.randrange(8,40)
-    c = r.randrange(180,205)
-    d.line([(a,b),(a+ln, b+r.randrange(-2,3))], fill=(c,c-8,c-16), width=w)
+# Desert sandstone: even fine grit, no directional grain.
+v = (cloud-128)*0.035 + g.normal(0,3.6,(256,512))
+sandstone = Image.fromarray(np.clip(np.array([190,154,108])+v[:,:,None],0,255).astype('uint8'))
 sandstone.save(R/'sandstone.png')
 
 # Shared roughness (non-color).
 rough = Image.fromarray(np.clip(150 + v*1.6, 0, 255).astype('uint8'))
 rough.save(R/'rough.png')
-print('QATAR MAPS', 'sandstone.png', 'rough.png')
+
+# Mother-of-pearl: pale blue/white/pink sheen, patchy across facets.
+yy, xx = np.mgrid[:256, :256]
+c1 = np.asarray(Image.fromarray(g.integers(0,255,(7,7),dtype='uint8')).resize((256,256),Image.Resampling.BICUBIC), float)
+pearl = np.stack([
+    228 + (c1-128)*0.20 + 9*np.sin(xx*0.05),
+    226 + (c1-128)*0.18 + 7*np.cos(yy*0.06),
+    223 + (c1-128)*0.24 + 13*np.sin((xx+yy)*0.032)], -1)
+Image.fromarray(np.clip(pearl,0,255).astype('uint8')).save(R/'pearl.png')
+print('QATAR MAPS', 'sandstone.png', 'dune.png', 'pearl.png', 'rough.png')
+
+# Loose dune sand for the diorama ground: lighter, finer, wind-rippled.
+dv = (cloud-128)*0.07 + 3.4*np.sin(y*2.1 + np.sin(x*0.013)*2.0) + g.normal(0,1.4,(256,512))
+dune = Image.fromarray(np.clip(np.array([219,192,152])+dv[:,:,None],0,255).astype('uint8'))
+dune.save(R/'dune.png')

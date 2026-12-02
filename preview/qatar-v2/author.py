@@ -17,18 +17,21 @@ def maptex(m,file,input,noncolor=False):
  t=m.node_tree.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(R/'maps'/file),check_existing=True)
  if noncolor:t.image.colorspace_settings.name='Non-Color'
  t.image.pack();m.node_tree.links.new(t.outputs['Color'],m.node_tree.nodes.get('Principled BSDF').inputs[input])
-sandstone=mat('Sandstone / desert',(.79,.67,.49),.62);maptex(sandstone,'sandstone.png','Base Color');maptex(sandstone,'rough.png','Roughness',True)
-maroon=mat('Maroon / flag stripe',(.42,.09,.15),.42)
-pearl=mat('Mother-of-pearl / inlay',(.92,.90,.85),.18)
-teal=mat('Sea / corniche',(.11,.44,.48),.25)
+sandstone=mat('Sandstone / desert',(.584,.414,.208),.62);maptex(sandstone,'sandstone.png','Base Color');maptex(sandstone,'rough.png','Roughness',True)
+dune=mat('Sand / dune ground',(.72,.57,.36),.72);maptex(dune,'dune.png','Base Color');maptex(dune,'rough.png','Roughness',True)
+maroon=mat('Maroon / flag stripe',(.19,.0048,.029),.5)
+pearl=mat('Mother-of-pearl / inlay',(.78,.76,.72),.14,.35);maptex(pearl,'pearl.png','Base Color')
+teal=mat('Sea / corniche',(.0084,.101,.108),.08,.05)
 gold=mat('Brass / warm satin',(.48,.30,.10),.28,.8)
 dark=mat('Shadow / recess',(.045,.04,.03),.5)
-oryx_fur=mat('Oryx / sand fur',(.90,.85,.74),.62)
-horn=mat('Oryx / horn',(.35,.30,.24),.35)
-hull=mat('Dhow / teak hull',(.44,.29,.16),.58)
-sail=mat('Dhow / sail cloth',(.95,.93,.86),.5)
-glass=mat('Tower / glass',(.15,.35,.42),.18,.25)
-steel=mat('Tower / steel',(.55,.58,.60),.35,.75)
+oryx_fur=mat('Oryx / white coat',(.86,.86,.84),.62)
+mark=mat('Oryx / black marking',(.012,.012,.011),.55)
+horn=mat('Oryx / horn',(.06,.05,.04),.35)
+hull=mat('Dhow / teak hull',(.09,.05,.025),.55)
+sail=mat('Dhow / sail cloth',(.82,.78,.70),.55)
+glass=mat('Tower / glass',(.004,.044,.059),.10,.35)
+steel=mat('Tower / steel',(.55,.58,.60),.28,.9)
+pale=mat('Promenade / pale stone',(.62,.58,.50),.5)
 def uv(o,axis='X',endgrain=False):
  layer=o.data.uv_layers.active or o.data.uv_layers.new(name='Oriented grain')
  for p in o.data.polygons:
@@ -85,7 +88,7 @@ for i in list(bpy.data.images):
 for o in bpy.data.objects:
  if o.name=='Studio / shadow floor':o.location.z=-.32
 bpy.ops.object.camera_add(location=(-5.6,-7.8,5.5));cam=bpy.context.object;cam.name='Studio / camera';cam.rotation_euler=(Vector((0,0,1.50))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=5.55
-scene=bpy.context.scene;scene.camera=cam;scene.render.engine='CYCLES';scene.cycles.samples=15;scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=4;scene.use_nodes=False;scene.render.resolution_x=900;scene.render.resolution_y=820;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG'
+scene=bpy.context.scene;scene.camera=cam;scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=4;scene.use_nodes=False;scene.render.resolution_x=900;scene.render.resolution_y=820;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG'
 bpy.context.view_layer.update();bpy.ops.wm.save_as_mainfile(filepath=str(R/'qatar.blend'))
 bpy.ops.object.select_all(action='DESELECT')
 for o in bpy.data.objects:

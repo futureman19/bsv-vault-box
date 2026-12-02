@@ -9,7 +9,7 @@ def vertices():
   if o.type!='MESH' or o.name.startswith('Studio'):continue
   ev=o.evaluated_get(dep);m=ev.to_mesh();out.extend([o.matrix_world@v.co for v in m.vertices]);ev.to_mesh_clear()
  return out
-source=vertices();image_names=[i.name for i in bpy.data.images if i.packed_file];assert set(image_names)=={'rough.png','limestone.png','earth.png'},image_names
+source=vertices();image_names=[i.name for i in bpy.data.images if i.packed_file];assert set(image_names)=={'rough.png','limestone.png','earth.png','keffiyeh.png'},image_names
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(R/'palestine.glb'));bpy.context.view_layer.update();export=vertices()
 def distance(a,b):

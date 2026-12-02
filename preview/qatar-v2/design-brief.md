@@ -1,25 +1,26 @@
 # Qatar / The Pearl Corniche — design brief
 
-**Concept.** A wide keepsake box representing Qatar through its capital's waterfront and desert craft, not its people. The lid carries a miniature of the Doha corniche: a cluster of seven distinct towers on a sand base, a pearl-diving dhow at rest on a strip of teal sea, and a stylized oryx standing on the sand. The body is desert sandstone with mother-of-pearl inlay bands and a deep-maroon stripe. Brass hardware is retained from the shared mechanism.
+**Concept.** A wide keepsake box representing Qatar through its capital's waterfront and desert craft, not its people. The lid carries a miniature of the Doha corniche: a skyline of seven distinct towers on a sand dune behind a crescent bay of glossy teal water with a pale quay edge, a pearl-diving dhow afloat on the bay with its lateen sail set, a low souq frontage along the quay, and a standing Arabian oryx on the sand. The body is desert sandstone with mother-of-pearl inlay bands and a deep-maroon stripe. Brass hardware is retained from the shared mechanism.
 
-**Lid (miniature scene).**
-- *Towers (7 distinct silhouettes, rear half of lid, rising from a low sand dune):* a twisted lattice tower (stacked, progressively rotated steel slabs), a torch tower (slender pearl column with a gold flame cap), an overhang tower (glass core under a bold cantilevered steel deck), a slim spire, a dome tower (sandstone base under a pearl dome), a wide slab tower, and a stepped tower (three receding tiers). Each is geometry, not a cloudy texture.
-- *Corniche:* a flat teal water strip across the front edge of the lid.
-- *Dhow:* a low teak hull with a vertical mast and a single lateen sail (thin pearl cloth), moored on the water.
-- *Oryx:* a sand-coloured body, four legs, a small head and two long swept-back horns, standing on the sand at front-right.
-- *Terrain:* the lid slab itself is sandstone; a low sand dune lifts the skyline.
+**Lid (miniature scene).** Everything below is parented to the lid; nothing floats free of the lid or overhangs its edge.
+- *Skyline (seven distinct silhouettes on the rear dune):* a tornado tower — an octagonal glass shaft whose facets spiral 90° from base to crown; a torch tower — a slender glass column ringed by six steel fins that flare open like a flame; a cantilever tower — a glass core with a bold steel deck cantilevered east and a raking strut beneath it; a pointed-arch tower — an ogive glass shaft tapering to a dark finial; a wide slab tower and a tall slender slab tower, both dark teal glass with vertical light mullions; and a fanous tower — a stone drum with a dark doorway under a mother-of-pearl dome and brass finial. Heights vary roughly two to one.
+- *Corniche:* a crescent bay of glossy teal water cut from the sand, edged by a continuous low pale-stone quay kerb that follows the water's curve; the towers stand on the sand behind it.
+- *Dhow:* a curved teak hull floating on the bay, a small stern cabin, a raked mast carrying a lateen yard and a pale triangular sail.
+- *Oryx:* a standing oryx on the right-hand sand — white coat, black face mask, black leg markings and flank stripe, two long straight horns with raised rings.
+- *Souq frontage:* five low sandstone blocks with dark shade awnings along the quay, giving the skyline its scale.
+- *Terrain:* a fine warm sand ground with a low dune ridge behind the towers.
 
 **Body.**
-- Desert sandstone shell (long shell + two end shells).
-- Two thin mother-of-pearl inlay bands per face (one near the top, one near the bottom) plus one deep-maroon horizontal stripe per face — the flag colour as a band, not an emblem.
+- Desert sandstone shell (long shell + two end shells) with fine grit, no directional grain.
+- Two thin mother-of-pearl inlay bands per face (low roughness, slight metallic, iridescent pale blue-white) plus one deep-maroon (`#8A1538`) horizontal stripe per face — the flag colour as a band, not an emblem.
 - Brass hasp, hinges, ring pull, ball feet and corner trim retained.
 
-**Palette.** Sand `(201,172,126)`, pearl white `(235,230,217)`, deep maroon `(107,23,38)`, teal `(28,112,122)`, warm brass.
+**Palette.** Sandstone `(190,154,108)`, dune sand `(219,192,152)`, pearl white `(199,194,184)` metallic, deep maroon `(138,21,56)`, teal sea `(24,84,88)`, warm brass.
 
-**Feature locations (world, lid closed).** Front latch `-Y`, rear hinge `+Y`, right `+X`, up `+Z`. Water strip centred at `y≈-0.82`; dhow at `(0,-0.82)`; oryx at `(0.95,-0.30)`; towers between `y≈-0.10` and `+0.80`, tallest top `z≈2.6`; body bands at `z≈0.55`, `0.95`, `1.32`.
+**Feature locations (world, lid closed).** Front latch `-Y`, rear hinge `+Y`, right `+X`, up `+Z`. Bay shoreline on a 1.0-radius arc centred `(0,-1.55)` from 25° to 155°, water top `z≈2.06`; dhow at `x≈0.10, y≈-0.86`; oryx at `(1.34,-0.36)`; towers between `y≈0.10` and `+0.80`, tallest top `z≈2.63`; body bands below the lid line.
 
 **Prohibitions.** No text, letters, wordmarks, logos, map outlines, flags, insignia or sacred inscriptions modelled into the box. The towers are an original, generic skyline — not specific branded buildings, and no politician or official likeness. The maroon stripe is a plain band; no emblem is formed.
 
-**Extrapolation (unseen details, labelled).** The tower shapes are generic skyscraper silhouettes (twist, torch, overhang, spire, dome, slab, stepped), not measured from any real Doha tower. The dhow is a simplified hull/mast/sail; its rigging and hull planking are omitted. The oryx is a blocky stylization; horn curvature and leg joints are simplified. The pearl-inlay band is a flat pearl strip, not a figurative inlay motif.
+**Extrapolation (unseen details, labelled).** The tower shapes are generic skyscraper archetypes (twist, torch, cantilever, pointed arch, two slabs, domed drum), not measured from any real Doha tower. The dhow is a simplified hull with mast, yard and sail; running rigging and hull planking are omitted. The oryx is a stylized miniature with simplified horn rings and leg joints. The souq frontage is a generic low-block row, not a surveyed building. The pearl inlay is a plain band, not a figurative inlay motif.
 
 **References (context only, no image pixels reused).** Doha West Bay skyline as a general type of glass-tower waterfront; the pearl-diving dhow and the Arabian oryx as general subjects; the Qatari maroon flag colour used only as a plain horizontal stripe. No scans, no photogrammetry, no downloaded assets.
