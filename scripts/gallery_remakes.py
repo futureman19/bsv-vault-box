@@ -15,6 +15,8 @@ MANIFEST = 'docs/assets/gallery/manifest.json'
 # Wave 1 also pins the posters to historical Git blobs. Wave 2 posters are
 # new inputs: their identity is pinned directly in the native evidence ledger.
 WAVES = {
+    4: ('f0b2dece779f414f88b9d72c53e3598bbd27cf1e', 'ea30188f65ee9d105d5950a6f5c07e2395875efc',
+        {'angola', 'barbados', 'brunei', 'armenia', 'bahrain', 'bosnia-and-herzegovina', 'burundi', 'cameroon', 'azerbaijan', 'bolivia'}),
     1: ('6cda0be65d4a9a3b1fcb531d7cd735f497572ed9', '385f2fba8655cfafc10e05aced5d5b659020ccee',
         {'philippines', 'north-korea', 'canada', 'russia', 'bahamas'}),
     2: ('14567c1ee509dcaf89c4df7b48b0bf7ce7b052c3', None,
@@ -87,7 +89,7 @@ def wave(write=False, number=1, dry_run=False, require4k=True):
             assert blob(checkpoint, poster) == source, poster
         assert digest(source) == r['sourceSha256'], poster
         allowed_names = {'provider-original.jpg': 'JPEG'}
-        if number == 3:
+        if number >= 3:
             allowed_names['provider-original.png'] = 'PNG'
             with Image.open(io.BytesIO(source)) as model_poster:
                 assert model_poster.format == 'PNG', poster
@@ -118,7 +120,7 @@ def wave(write=False, number=1, dry_run=False, require4k=True):
             files[ROOT / 'docs' / src] = raw
     site['imageTypeCounts'] = dict(Counter(e['imageType'] for e in entries.values()))
     baseline = json.loads(frozen)
-    if number == 3:
+    if number >= 3:
         # Unlike earlier releases, this base pins every 4K file. Do not inherit
         # untouched metadata from the worktree. On replay keep valid new 4Ks.
         rows = {r['id']: r for r in records}

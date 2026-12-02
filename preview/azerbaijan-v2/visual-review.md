@@ -1,0 +1,1 @@
+At default mobile size all three towers separate, and the navy medallion field reads clearly. The crater reads first as a folded mound; zoom or rotate to inspect its wet depression. Candidate for visual review, not a surveyed reconstruction.

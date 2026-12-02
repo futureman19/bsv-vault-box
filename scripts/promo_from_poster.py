@@ -2,7 +2,7 @@
 
 Mirrors the Hermes `image_generate` xai edit request the original 197 promos used:
 POST {base}/images/edits with a JSON body {model, prompt, image:{url: data URI, type: image_url}}.
-Reads XAI_API_KEY from the environment or ~/.hermes/.env. Writes the provider PNG unchanged
+Uses the authorized telegram2 resolver and wave-4 spend ledger. Writes provider bytes unchanged
 (no crop, no padding) plus a <out>.json sidecar recording prompt, model, hashes and dimensions.
 
 python scripts/promo_from_poster.py --poster preview/<slug>-v2/poster.png --out preview/<slug>-v2/promo.png
@@ -25,16 +25,23 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 UA = 'hermes-agent/1.0 (+https://hermes-agent.nousresearch.com)'
 
 def api_key():
-    k = os.environ.get('XAI_API_KEY', '').strip()
-    if k: return k
-    for p in [Path.home() / '.hermes' / '.env', Path.home() / '.hermes' / 'profiles' / 'glm' / '.env']:
-        try:
-            for line in p.read_text(encoding='utf-8').splitlines():
-                m = re.match(r'\s*XAI_API_KEY\s*=\s*"?([^"\r\n]+)"?', line)
-                if m: return m.group(1).strip()
-        except FileNotFoundError:
-            pass
-    sys.exit('XAI_API_KEY not found')
+    from tools.xai_http import resolve_xai_http_credentials
+    if Path(os.environ.get('HERMES_HOME', '')).resolve() != (Path.home() / '.hermes/profiles/telegram2').resolve():
+        sys.exit('Wrong Hermes profile; no edit submitted')
+    c = resolve_xai_http_credentials(prefer_api_key=True)
+    if c.get('provider') != 'xai' or c.get('base_url') != 'https://api.x.ai/v1' or not c.get('api_key'):
+        sys.exit('Wrong xAI route; no edit submitted')
+    import requests
+    response = requests.get('https://api.x.ai/v1/api-key', headers={'Authorization': 'Bearer ' + c['api_key'], 'User-Agent': UA}, allow_redirects=False, timeout=15)
+    decision = Path.home() / '.hermes/profiles/manager/outbox/telegram2/decision__1796239139.json'
+    if not decision.exists(): decision = decision.parent / 'done' / decision.name
+    policy = json.loads(decision.read_text(encoding='utf-8-sig'))['decision']
+    uid, team = re.search(r'user_id ([0-9a-f-]{36}).*?team_id ([0-9a-f-]{36})', policy).groups()
+    fingerprint = re.search(r'fingerprint=([a-f0-9]{64})\.', policy)[1]
+    ident = response.json() if response.status_code == 200 else {}
+    if (sha(c['api_key'].encode()) != fingerprint or ident.get('user_id') != uid or ident.get('team_id') != team or ident.get('name',ident.get('key_name')) != 'Hermes' or ident.get('team_blocked') is not False):
+        sys.exit('Authorized xAI identity not verified; no edit submitted')
+    return c['api_key']
 
 def main():
     ap = argparse.ArgumentParser()
@@ -42,7 +49,7 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--model', default='grok-imagine-image')
     ap.add_argument('--prompt-file', type=Path)
-    ap.add_argument('--base', default='https://api.x.ai/v1')
+    ap.add_argument('--base', choices=['https://api.x.ai/v1'], default='https://api.x.ai/v1')
     a = ap.parse_args()
     prompt = a.prompt_file.read_text(encoding='utf-8').strip() if a.prompt_file else DEFAULT_PROMPT
     raw = a.poster.read_bytes()
@@ -53,12 +60,39 @@ def main():
                                  headers={'Authorization': 'Bearer ' + api_key(), 'Content-Type': 'application/json',
                                           # xAI's edge returns 403 to the default urllib User-Agent on /images/edits.
                                           'User-Agent': 'hermes-agent/1.0 (+https://hermes-agent.nousresearch.com)'})
+    from decimal import Decimal
+    from datetime import datetime, timezone
+    root = Path(__file__).resolve().parents[1]
+    folder = root / 'evidence/remake-wave-4'
+    ledger_path = folder / 'spend-ledger.json'
+    roster = json.loads((folder / 'model-ledger.json').read_text())
+    ledger = json.loads(ledger_path.read_text())
+    calls = ledger['image_edit_calls']
+    if ledger['task'] != 't_e407552c' or len(calls) >= 10 or any(c['status'] != 'ok' for c in calls): sys.exit('Spend ledger hold')
+    target = roster[len(calls)]
+    if (a.model != 'grok-imagine-image' or (root / target['poster']['path']).resolve() != a.poster.resolve() or sha(raw) != target['poster']['sha256'] or a.out.exists()): sys.exit('Wrong model, poster or output')
+    costs = [Decimal(c['cost_usd']) for c in calls]
+    if sum(costs) != Decimal(ledger['actual_total_usd']) or sum(costs) + max(costs, default=Decimal('2')) > 25: sys.exit('Spend limit')
+    def persist():
+        tmp = ledger_path.with_suffix('.tmp'); tmp.write_text(json.dumps(ledger, indent=2)); tmp.replace(ledger_path)
+    row = {'slug':target['id'], 'timestamp':datetime.now(timezone.utc).isoformat(), 'status':'pending', 'usage':None}
+    calls.append(row); persist()
     t0 = time.time()
     try:
         with urllib.request.urlopen(req, timeout=180) as r:
             resp = json.loads(r.read())
     except urllib.error.HTTPError as e:
+        row['status'] = f'HTTP {e.code}'; persist()
         sys.exit(f'HTTP {e.code}: {e.read(400).decode("utf-8", "replace")}')
+    row['usage'] = resp.get('usage'); row['status'] = 'cost_unverified'; persist()
+    usage = row['usage'] or {}
+    if 'cost_in_usd' in usage: cost = Decimal(str(usage['cost_in_usd']))
+    elif type(usage.get('cost_in_usd_ticks')) is int: cost = Decimal(usage['cost_in_usd_ticks']) / Decimal(10**10)
+    else: sys.exit('Missing actual cost; no further calls')
+    if not cost.is_finite() or cost < 0: sys.exit('Unreadable actual cost')
+    row['cost_usd'] = str(cost); ledger['actual_total_usd'] = str(sum(costs) + cost)
+    row['status'] = 'ok' if cost < 2 and sum(costs) + cost <= 25 else 'cap_failure'; persist()
+    if row['status'] != 'ok': sys.exit('Spend limit reached')
     d = (resp.get('data') or [{}])[0]
     if d.get('b64_json'):
         img = base64.b64decode(d['b64_json'])
