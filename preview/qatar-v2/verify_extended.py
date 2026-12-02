@@ -7,6 +7,12 @@ out={}
 a=np.asarray(Image.open(R/'poster.png').convert('RGBA'))
 assert (a[:,:,3]>0).mean()>.2 and a[:,:,:3].max()>100
 out['poster_nonblack_alpha']=True
+# Rendered stripe must be Qatar's #8A1538, measured on the poster itself rather
+# than trusted from the albedo (the previous round shipped a rose band).
+h,w=a.shape[:2];sx,sy=w/900,h/820;g=lambda v,s:int(round(v*s))
+band=np.median(a[g(586,sy):g(600,sy),g(240,sx):g(390,sx),:3].reshape(-1,3),axis=0).astype(int)
+out['maroon_band_median']='#%02X%02X%02X'%tuple(band)
+assert abs(int(band[0])-138)<=12 and abs(int(band[1])-21)<=14 and abs(int(band[2])-58)<=14,tuple(int(v) for v in band)
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='msedge',headless=True,args=['--allow-file-access-from-files'])
  c=b.new_context(offline=True,viewport={'width':1440,'height':1080});p=c.new_page();p.goto((R/'qatar-v2.html').as_uri());p.wait_for_function('pilot.ready')
