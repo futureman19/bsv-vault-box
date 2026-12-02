@@ -1,0 +1,1 @@
+Candidate for art review. The rounded tiger reads as a stage mascot, not a naturalistic animal. The two original crown lights remain legible at mobile size; cheek stripes and speaker drivers are easier to inspect when zoomed. Closed and fully open silhouettes fit the tested desktop and emulated mobile views. See comparison.jpg and full-resolution captures.

@@ -25,7 +25,7 @@ def main():
     from gallery_remakes import dispatch
     dispatch(write=True)
     if (ROOT / 'evidence/remake-wave-1/native.json').exists():
-        raise SystemExit('Select --remake-wave-1 or --remake-wave-2; use a historical checkout for archive replay.')
+        raise SystemExit('Select --remake-wave-1, --remake-wave-2 or --remake-wave-3; use a historical checkout for archive replay.')
     parser = argparse.ArgumentParser()
     parser.add_argument('--batches', type=Path, required=True)
     parser.add_argument('--redesigns', type=Path, help='Native USA redesign directory; defaults to sibling boxsv-usa-flag-fireworks')

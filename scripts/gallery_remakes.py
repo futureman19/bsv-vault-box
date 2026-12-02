@@ -19,6 +19,9 @@ WAVES = {
         {'philippines', 'north-korea', 'canada', 'russia', 'bahamas'}),
     2: ('14567c1ee509dcaf89c4df7b48b0bf7ce7b052c3', None,
         {'costa-rica', 'cuba', 'czechia', 'germany', 'greece', 'india', 'israel', 'japan', 'mexico', 'morocco'}),
+    3: ('cd9f3ce3f397086df8d98aa863e3c6d0eea7b7e8', None,
+        {'central-african-republic', 'palestine', 'qatar', 'samoa', 'saudi-arabia', 'somalia',
+         'south-korea', 'thailand', 'united-kingdom', 'united-arab-emirates'}),
 }
 
 
@@ -48,7 +51,20 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def wave(write=False, number=1, dry_run=False):
+def validate_wave3_4k(entry, record, meta):
+    slug = entry['id']
+    up = meta['upscale']
+    assert meta['src'] == f'assets/gallery/{slug}-4k.webp', slug
+    source_hash, size = {
+        'provider-native-png': (record['pngSha256'], record['dimensions']),
+        'shipped-webp': (entry['image']['sha256'], [entry['image']['width'], entry['image']['height']]),
+    }[up['sourceKind']]
+    assert source_hash == up['sourceSha256'] and size == [up['sourceWidth'], up['sourceHeight']], slug
+    assert [x * 4 for x in size] == [meta['width'], meta['height']], slug
+    assert (up['tool'], up['model'], up['modelSha256Prefix']) == ('Real-ESRGAN', 'realesrgan-x4plus', 'ec90f9f7'), slug
+
+
+def wave(write=False, number=1, dry_run=False, require4k=True):
     if not __debug__:
         raise RuntimeError('Gallery gates require Python assertions (no -O)')
     base, checkpoint, ids = WAVES[number]
@@ -70,14 +86,23 @@ def wave(write=False, number=1, dry_run=False):
         if checkpoint:
             assert blob(checkpoint, poster) == source, poster
         assert digest(source) == r['sourceSha256'], poster
-        assert r['original'] == 'provider-original.jpg', slug
+        allowed_names = {'provider-original.jpg': 'JPEG'}
+        if number == 3:
+            allowed_names['provider-original.png'] = 'PNG'
+            with Image.open(io.BytesIO(source)) as model_poster:
+                assert model_poster.format == 'PNG', poster
+                model_poster.load()
+        assert r['original'] in allowed_names, slug
         native = (ROOT / folder / r['original']).read_bytes()
         png = (ROOT / folder / 'promo.png').read_bytes()
         assert digest(native) == r['sha256'] and digest(png) == r['pngSha256'], slug
-        image = Image.open(io.BytesIO(native)).convert('RGB')
+        with Image.open(io.BytesIO(native)) as original:
+            assert original.format == allowed_names[r['original']] and getattr(original, 'n_frames', 1) == 1, slug
+            pixels = original.convert('RGBA')
+            image = original.convert('RGB')
         with Image.open(io.BytesIO(png)) as replica:
             assert replica.format == 'PNG' and list(image.size) == r['dimensions'] and replica.size == image.size, slug
-            assert image.convert('RGBA').tobytes() == replica.convert('RGBA').tobytes(), slug
+            assert replica.n_frames == 1 and pixels.tobytes() == replica.convert('RGBA').tobytes(), slug
         assert isinstance(r.get('reviewNotes'), str) and r['reviewNotes'].strip(), (slug, 'missing reviewNotes')
         e = entries[slug]
         e['imageType'] = 'Promotional art'
@@ -93,21 +118,40 @@ def wave(write=False, number=1, dry_run=False):
             files[ROOT / 'docs' / src] = raw
     site['imageTypeCounts'] = dict(Counter(e['imageType'] for e in entries.values()))
     baseline = json.loads(frozen)
-    # 4K variants (derived files pinned per entry) postdate the frozen base: carry them over for
-    # untouched designs and drop them for remade ones until scripts/build-gallery-4k.py re-derives
-    # them from the new originals. Compare against the current release under the same rule.
-    current_by_id = {e['id']: e for e in current['entries']}
-    for e in site['entries']:
-        cur = current_by_id[e['id']]
-        if 'image4k' in cur and e['id'] not in ids: e['image4k'] = cur['image4k']
-    current_cmp = json.loads(json.dumps(current))
-    for e in current_cmp['entries']:
-        if e['id'] in ids: e.pop('image4k', None)
-    baseline_cmp = json.loads(json.dumps(baseline))
-    for e in baseline_cmp['entries']: e.pop('image4k', None)
-    current_no4k = json.loads(json.dumps(current))
-    for e in current_no4k['entries']: e.pop('image4k', None)
-    assert current_cmp == site or (write and current_no4k == baseline_cmp), 'gallery manifest is not the expected release'
+    if number == 3:
+        # Unlike earlier releases, this base pins every 4K file. Do not inherit
+        # untouched metadata from the worktree. On replay keep valid new 4Ks.
+        rows = {r['id']: r for r in records}
+        cur_entries = {e['id']: e for e in current['entries']}
+        for old in baseline['entries']:
+            slug = old['id']
+            pinned = old['image4k']
+            meta = cur_entries[slug].get('image4k')
+            if slug in ids:
+                entries[slug].pop('image4k')
+                if meta is not None and meta != pinned:
+                    validate_wave3_4k(entries[slug], rows[slug], meta)
+                    entries[slug]['image4k'] = meta
+                elif not write and require4k:
+                    raise ValueError(f'{slug}: missing rebuilt 4K')
+            expected = entries[slug].get('image4k', pinned)
+            raw = (ROOT / 'docs' / expected['src']).read_bytes()
+            assert digest(raw) == expected['sha256'] and len(raw) == expected['bytes'], (slug, '4K')
+        assert current == site or (write and current == baseline), 'gallery manifest is not the expected release'
+    else:
+        # Waves 1 and 2 predate the pinned 4K release.
+        current_by_id = {e['id']: e for e in current['entries']}
+        for e in site['entries']:
+            cur = current_by_id[e['id']]
+            if 'image4k' in cur and e['id'] not in ids: e['image4k'] = cur['image4k']
+        current_cmp = json.loads(json.dumps(current))
+        for e in current_cmp['entries']:
+            if e['id'] in ids: e.pop('image4k', None)
+        baseline_cmp = json.loads(json.dumps(baseline))
+        for e in baseline_cmp['entries']: e.pop('image4k', None)
+        current_no4k = json.loads(json.dumps(current))
+        for e in current_no4k['entries']: e.pop('image4k', None)
+        assert current_cmp == site or (write and current_no4k == baseline_cmp), 'gallery manifest is not the expected release'
     # Validate every file before the first write; the untouched entries and
     # hashes come from the immutable baseline, never the working manifest.
     for old in baseline['entries']:

@@ -1,0 +1,1 @@
+Candidate suitable for review; not final art approval. Actual source render, desktop closed/open and mobile closed are assembled in comparison.jpg. The spire reads clearly on mobile; small fronds and wing details are less distinct and the falcon reads first as a perched bird. The shadow seam is pronounced and the eight-sample source render retains grain.

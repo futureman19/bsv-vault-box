@@ -1,0 +1,1 @@
+Candidate suitable for review; not final art approval. Actual source render, desktop closed/open and mobile closed are assembled in comparison.jpg. Oryx horns overlap the skyline in the default projection and the shell rim loses contrast against the lid on mobile. The shadow seam is pronounced and the eight-sample source render retains grain.
