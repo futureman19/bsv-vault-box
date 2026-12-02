@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-from gallery_remakes import wave_args, wave
+from gallery_remakes import WAVES, wave_args, wave
 wave_args(parser)
 parser.add_argument('--review', type=Path)
 parser.add_argument('--output', type=Path, required=True)
@@ -45,6 +45,8 @@ for entry in manifest['entries']:
         assert (entry['image4k']['width'], entry['image4k']['height']) == (up['sourceWidth'] * 4, up['sourceHeight'] * 4)
         assert up['sourceKind'] in ('provider-native-png', 'shipped-webp')
         if up['sourceKind'] == 'shipped-webp': assert up['sourceSha256'] == entry['image']['sha256']
+        elif args.number == 3 and entry['id'] in WAVES[3][2]:
+            assert [up['sourceWidth'], up['sourceHeight']] == entry['provenance']['nativeDimensions']
         else: assert (up['sourceWidth'], up['sourceHeight']) == (entry['image']['width'], entry['image']['height'])
 print(f"PASS exact source roster: 201 unique designs / 195 countries / 5 oceans / 1 Moon; {sum(len([k for k in ('image','thumbnail','image4k') if k in e]) for e in manifest['entries'])} image hashes and dimensions ({sum('image4k' in e for e in manifest['entries'])} with a 4K variant)")
 class QuietHandler(SimpleHTTPRequestHandler):
