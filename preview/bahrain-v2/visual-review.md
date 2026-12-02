@@ -1,0 +1,1 @@
+The dark hull, lateen sail, pearl and teal water read clearly on mobile. The sail partly overlaps the fort gateway from the default angle; rotate to inspect the opening and courtyard. Candidate for visual review, not a surveyed reconstruction.
