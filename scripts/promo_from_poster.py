@@ -72,9 +72,10 @@ def main():
     a.out.write_bytes(img)
     with Image.open(io.BytesIO(img)) as im:
         w, h = im.size
+        fmt = (im.format or 'PNG').upper()
     side = {'poster': str(a.poster), 'posterSha256': sha(raw), 'out': str(a.out), 'outSha256': sha(img),
-            'dimensions': [w, h], 'model': a.model, 'provider': 'xai', 'prompt': prompt,
-            'usage': resp.get('usage'), 'seconds': round(time.time() - t0, 1)}
+            'dimensions': [w, h], 'format': fmt, 'model': a.model, 'provider': 'xai', 'prompt': prompt,
+            'providerUrl': d.get('url'), 'usage': resp.get('usage'), 'seconds': round(time.time() - t0, 1)}
     a.out.with_suffix('.json').write_text(json.dumps(side, indent=1), encoding='utf-8')
     print(json.dumps({k: side[k] for k in ('out', 'dimensions', 'outSha256', 'seconds')} | {'usage': resp.get('usage')}))
 

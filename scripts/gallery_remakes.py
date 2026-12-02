@@ -93,7 +93,21 @@ def wave(write=False, number=1, dry_run=False):
             files[ROOT / 'docs' / src] = raw
     site['imageTypeCounts'] = dict(Counter(e['imageType'] for e in entries.values()))
     baseline = json.loads(frozen)
-    assert current == site or (write and current == baseline), 'gallery manifest is not the expected release'
+    # 4K variants (derived files pinned per entry) postdate the frozen base: carry them over for
+    # untouched designs and drop them for remade ones until scripts/build-gallery-4k.py re-derives
+    # them from the new originals. Compare against the current release under the same rule.
+    current_by_id = {e['id']: e for e in current['entries']}
+    for e in site['entries']:
+        cur = current_by_id[e['id']]
+        if 'image4k' in cur and e['id'] not in ids: e['image4k'] = cur['image4k']
+    current_cmp = json.loads(json.dumps(current))
+    for e in current_cmp['entries']:
+        if e['id'] in ids: e.pop('image4k', None)
+    baseline_cmp = json.loads(json.dumps(baseline))
+    for e in baseline_cmp['entries']: e.pop('image4k', None)
+    current_no4k = json.loads(json.dumps(current))
+    for e in current_no4k['entries']: e.pop('image4k', None)
+    assert current_cmp == site or (write and current_no4k == baseline_cmp), 'gallery manifest is not the expected release'
     # Validate every file before the first write; the untouched entries and
     # hashes come from the immutable baseline, never the working manifest.
     for old in baseline['entries']:

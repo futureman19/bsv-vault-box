@@ -23,6 +23,11 @@ block('gold field rim',0,0,1.982,3.41,2.14,.025,gold,.01);block('enamel field',0
 for x in [-1.48,-1.08,-.66,-.25,.25,.66,1.08,1.48]:
  for y in [-.895,.895]:
   loft('crystal bezel',x,y,[(2.006,.149,.086),(2.028,.142,.08)],gold);loft('crystal step cut',x,y,[(2.026,.131,.070),(2.052,.117,.067),(2.087,.07,.029)],red)
+# Pale bevelled Old Town paving: a raised stone plinth between the garnet rows so the skyline is not on a flat board.
+stone=mat('Old Town limestone',(.58,.54,.47),.62);water=mat('Vltava night water',(.02,.12,.16),.10)
+block('Old Town paving',0,0,2.039,3.28,1.59,.06,stone,.012)
+# Glossy Vltava inlay runs along y beneath the bridge tower and through its arch, flush with the paving.
+block('Vltava inlay',.93,0,2.0705,.30,1.55,.009,water,0)
 # Cathedral with west towers and a great south tower; dark lancet-shaped etched marks.
 block('nave',-.43,.31,2.22,1.38,.47,.44,pale);loft('steep nave roof',-.43,.31,[(2.435,1.02,.377),(2.699,.82,.018)],gold,4,math.pi/4)
 def lancet(x,y,z,w,h):face('engraved lancet',x,y,[(-w/2,z),(w/2,z),(w/2,z+h*.7),(0,z+h),(-w/2,z+h*.7)],.007,black)
@@ -41,4 +46,19 @@ block('bridge tower gallery',x,y,2.708,.702,.46,.093);block('bridge tower upper 
 loft('bridge tower hipped roof',x,y,[(2.919,.515,.342),(3.214,.34,.01)],gold,4,math.pi/4)
 for q in [-.20,0,.20]:lancet(x+q,y-.195,2.772,.08,.13)
 for q in [-.29,.29]:loft('bridge roof turret',x+q,y,[(2.908,.054,.054),(3.205,.048,.048),(3.30,.005,.005)],gold,6)
-for k in range(5):block('bridge approach paving',x,y-.25-k*.06,2.026,.42,.056,.04,pale,.002)
+# Approach paving is a deck: each plank spans the Vltava bank to bank above the water; open water stays in front.
+for k in range(3):block('bridge approach paving',x,y-.25-k*.06,2.091,.42,.056,.04,pale,.002)
+# Body: Bohemian crystal. Five brass bezel panels per long wall, each holding a 3x2 grid of steeply cut pale stones.
+crystal=mat('Bohemian crystal',(.82,.88,.95),.06,.10)
+def wloft(n,x,z,sy,levels,m):
+ vs=[(x-sy*rx*math.cos(a*math.tau/8),sy*(1.24+out),z+rz*math.sin(a*math.tau/8)) for out,rx,rz in levels for a in range(8)];K=len(levels)
+ fs=[tuple(reversed(range(8))),tuple(range((K-1)*8,K*8))]+[(k*8+i,k*8+(i+1)%8,(k+1)*8+(i+1)%8,(k+1)*8+i) for k in range(K-1) for i in range(8)]
+ return mesh(n,vs,fs,m,None)
+def panel(cx,cz,h,sy):
+ cube('Case / Bohemian bezel',(cx,sy*1.242,cz),(.56,.024,h),gold,None,bevel=.006)
+ dx,dz,rx,rz=(.18,.092,.072,.068) if h>.3 else(.165,.060,.060,.050)
+ for a in [-1,0,1]:
+  for b in [-1,1]:wloft('Case / Bohemian facet',cx+a*dx,cz+b*dz,sy,[(.004,rx,rz),(.024,rx*.9,rz*.9),(.048,rx*.52,rz*.5)],crystal)
+for sy in [-1,1]:
+ for cx in [-1.30,-.66,.66,1.30]:panel(cx,.93,.38,sy)
+panel(0,.567,.24,-1);panel(0,.93,.38,1)
