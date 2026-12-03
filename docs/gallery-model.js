@@ -72,7 +72,12 @@
       root=gltf.scene;
       const lid=root.getObjectByName('Lid_Hinge'), latch=root.getObjectByName('Latch_Pivot');
       if(!lid || !latch)throw Error('Missing rig');
-      renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+      // Detect unavailable WebGL before Three reports a renderer construction error.
+      // Reuse the same context so opening a box never allocates a second one.
+      const surface=document.createElement('canvas');
+      const context=surface.getContext('webgl2',{antialias:true,alpha:true,depth:true,stencil:false,premultipliedAlpha:true,powerPreference:'default'});
+      if (!context) throw Error('WebGL unavailable');
+      renderer=new T.WebGLRenderer({canvas:surface,context,antialias:true,alpha:true});
       renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=1.2;
       const canvas=renderer.domElement; canvas.tabIndex=0; canvas.setAttribute('aria-label', `${entry.name} 3D view. Use arrow keys or drag to rotate.`);
       canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;cursor:grab';

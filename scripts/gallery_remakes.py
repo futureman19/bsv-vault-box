@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'docs/assets/gallery/manifest.json'
 # Wave 1 also pins the posters to historical Git blobs. Wave 2 posters are
 # new inputs: their identity is pinned directly in the native evidence ledger.
+from wave5_promotions import IDS as WAVE5_IDS, BASE as WAVE5_BASE, MODEL_REF as WAVE5_MODEL_REF
+
 WAVES = {
+    5: (WAVE5_BASE, WAVE5_MODEL_REF, WAVE5_IDS),
     4: ('f0b2dece779f414f88b9d72c53e3598bbd27cf1e', 'ea30188f65ee9d105d5950a6f5c07e2395875efc',
         {'angola', 'barbados', 'brunei', 'armenia', 'bahrain', 'bosnia-and-herzegovina', 'burundi', 'cameroon', 'azerbaijan', 'bolivia'}),
     1: ('6cda0be65d4a9a3b1fcb531d7cd735f497572ed9', '385f2fba8655cfafc10e05aced5d5b659020ccee',
@@ -70,6 +73,12 @@ def wave(write=False, number=1, dry_run=False, require4k=True):
     if not __debug__:
         raise RuntimeError('Gallery gates require Python assertions (no -O)')
     base, checkpoint, ids = WAVES[number]
+    if number == 5:
+        from wave5_promotions import gate
+        if write and not dry_run:
+            raise ValueError('Use wave5_promotions.py --apply --onnx <pinned model> for Wave 5')
+        gate('dry-run' if dry_run else 'verify', None)
+        return json.loads(blob(base, MANIFEST))
     records = json.loads((ROOT / f'evidence/remake-wave-{number}/native.json').read_bytes())
     assert len(records) == len(ids) and {r['id'] for r in records} == ids, 'unexpected wave roster'
     frozen = blob(base, MANIFEST)

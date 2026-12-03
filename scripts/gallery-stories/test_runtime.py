@@ -107,6 +107,18 @@ def normal(page, url, mobile, out, result):
         page.goto(page.url.split('#')[0]+'#'+other, wait_until='domcontentloaded'); expect(canvas).to_have_attribute('aria-label', re.compile('^'+('Pacific Ocean' if other=='pacific-ocean' else 'Moon')+' 3D view'), timeout=30000)
         expect(page.locator('#story-title')).to_have_text(stories[other]['title']); expect(canvas).to_have_count(1); layout(page)
 
+    wave5 = 'croatia denmark equatorial-guinea eritrea estonia eswatini france guyana honduras hungary'.split()
+    for other in wave5:
+        with page.expect_response(lambda r: r.url.endswith('/' + other + '.glb')) as model:
+            page.goto(url + '#' + other, wait_until='domcontentloaded')
+        check(model.value.ok, 'model request failed: ' + other)
+        expect(canvas).to_be_visible(timeout=30000)
+        expect(page.locator('#story-title')).to_have_text(stories[other]['title'])
+        expect(page.locator('#story-copy')).to_have_text(stories[other]['narrative'])
+        check(stories[other]['design_version'] == other + '-v2', 'wrong Wave 5 version: ' + other)
+        layout(page)
+        if other == 'eswatini': shot('eswatini-v2')
+    result['wave5_story_models'] = wave5
     page.keyboard.press('Escape'); expect(canvas).to_have_count(0)
     result.update(design=slug, sources=len(expected), open_pixel_delta=round(delta,3), model_requests=[x.rsplit('/',1)[1] for x in glbs])
 

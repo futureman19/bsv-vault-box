@@ -1,0 +1,26 @@
+{
+  "stage": "controller-independent-4k-verification",
+  "process_id": "proc_dba12a585eac",
+  "command": "python -B scripts/wave5_promotions.py --verify --onnx <pinned realesrgan_x4plus.onnx>",
+  "onnx_sha256": "ec90f9f71386729be0d7ffb324ac4c61a55f3539c8e7ff42ab57984952005ce9",
+  "exit_code": 0,
+  "duration_seconds": 1701,
+  "provider_calls_reconciled": 11,
+  "actual_spend_usd": 0.242,
+  "marketing_files_verified": 603,
+  "derivatives_verified": 30,
+  "other_designs_unchanged": 191,
+  "other_webps_unchanged": 573,
+  "baseline_commit": "475433996a7aa89b5c73f1275b43c731824494a1",
+  "output": [
+    "Verified 11 provider calls ($0.220 original + $0.022 correction) and all 603 current marketing files.",
+    "PASS verify: 30 derivatives checked; other 191 entries and 573 WebPs pinned to 4754339."
+  ],
+  "local_release_evidence": {
+    "offline": "evidence/remake-wave-5/qa/runs/local/20261203T040309050794Z-offline",
+    "existing": "evidence/remake-wave-5/qa/runs/local/20261203T040538425190Z-existing",
+    "browser": "evidence/remake-wave-5/qa/runs/local/20261203T040722407482Z-browser",
+    "no_webgl": "evidence/remake-wave-5/qa/runs/local/20261203T040921Z-no-webgl"
+  },
+  "physical_phone_and_safari_tested": false
+}
