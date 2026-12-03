@@ -1,0 +1,41 @@
+{
+  "production_url": "https://boxsv.com/gallery.html",
+  "release_pr": 35,
+  "release_commit": "c87f2b9f639f4ae0bad2d15c6398559d99669cb2",
+  "merge_commit": "629c8a1c570fae7428d68101e0fca65c035b689f",
+  "merged_at": "2026-12-03T04:29:34Z",
+  "pages_run_id": 47035647196,
+  "pages_status": "success",
+  "browser": "Chrome 158.0.8127.36",
+  "live_existing": {
+    "report": "evidence/remake-wave-5/qa/runs/live/20261203T043111002450Z-existing/report.json",
+    "pass": true,
+    "desktop_browser_errors": 0,
+    "touch390_browser_errors": 0
+  },
+  "live_browser_initial": {
+    "report": "evidence/remake-wave-5/qa/runs/live/20261203T043135494919Z-browser/report.json",
+    "pass": false,
+    "classification": "Test readiness failure: the category click ran before the asynchronous catalog initialized. The catalog and existing live runtime passed. Preserved as invalid release evidence."
+  },
+  "readiness_fix": "The journey now waits for all 201 initial cards before interacting. No assertion count or product requirement was relaxed.",
+  "live_browser_final": {
+    "report": "evidence/remake-wave-5/qa/runs/live/20261203T043535055841Z-browser/report.json",
+    "pass": true,
+    "thumbnail": 201,
+    "image": 201,
+    "image4k": 201,
+    "poster": 201,
+    "glb": 201,
+    "static": 14,
+    "desktop_wave5_journeys": 10,
+    "touch390_wave5_journeys": 10
+  },
+  "local_readiness_recheck": {
+    "report": "evidence/remake-wave-5/qa/runs/local/20261203T044009163951Z-browser/report.json",
+    "pass": true
+  },
+  "physical_phone_and_safari_tested": false,
+  "owner_comparison_approval_required_for_wave_closure": true,
+  "wave6_released": false
+}

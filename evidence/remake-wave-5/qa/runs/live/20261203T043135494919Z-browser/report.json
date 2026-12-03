@@ -1,0 +1,18 @@
+{
+  "stage": "browser",
+  "baseline": false,
+  "live": true,
+  "head": "c87f2b9f639f4ae0bad2d15c6398559d99669cb2",
+  "pass": false,
+  "browser": "158.0.8127.36",
+  "url": "https://boxsv.com/gallery.html",
+  "catalog": {
+    "thumbnail": 201,
+    "image": 201,
+    "image4k": 201,
+    "poster": 201,
+    "glb": 201,
+    "static": 14
+  },
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 181, in <module>\n    else: browse()\n          ~~~~~~^^\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 160, in browse\n    try: report[mode]=catalog(page,url) if mode=='catalog' else journey(page,url,touch);must(not errors,str(errors));print(mode,'PASS',flush=True)\n                                                                ~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 113, in journey\n    act(page.locator(f'[data-category=\"{category}\"]'));expect(cards).to_have_count(count)\n                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Users\\futur\\.hermes\\installs\\60215e25aec448c9\\environments\\f8a9ba42fcd8485fb7ede9d28ac36676\\venv\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 15216, in to_have_count\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.to_have_count(count=count, timeout=to_milliseconds(timeout))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\futur\\.hermes\\installs\\60215e25aec448c9\\environments\\f8a9ba42fcd8485fb7ede9d28ac36676\\venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 111, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"C:\\Users\\futur\\.hermes\\installs\\60215e25aec448c9\\environments\\f8a9ba42fcd8485fb7ede9d28ac36676\\venv\\Lib\\site-packages\\playwright\\_impl\\_assertions.py\", line 465, in to_have_count\n    await self._expect_impl(\n    ...<5 lines>...\n    )\n  File \"C:\\Users\\futur\\.hermes\\installs\\60215e25aec448c9\\environments\\f8a9ba42fcd8485fb7ede9d28ac36676\\venv\\Lib\\site-packages\\playwright\\_impl\\_assertions.py\", line 128, in _expect_impl\n    _record_soft_or_raise(\n    ~~~~~~~~~~~~~~~~~~~~~^\n        AssertionError(\n        ^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        self._is_soft,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\futur\\.hermes\\installs\\60215e25aec448c9\\environments\\f8a9ba42fcd8485fb7ede9d28ac36676\\venv\\Lib\\site-packages\\playwright\\_impl\\_assertions.py\", line 60, in _record_soft_or_raise\n    raise error\nAssertionError: Locator expected to have count '195'\nActual value: 201 \nCall log:\n  - Expect \"to_have_count\" locator(\".design:visible\") with timeout 5000ms\n  - waiting for locator(\".design:visible\")\n    3 \u00d7 locator resolved to 0 elements\n      - unexpected value \"0\"\n    11 \u00d7 locator resolved to 201 elements\n       - unexpected value \"201\"\n\n"
+}
