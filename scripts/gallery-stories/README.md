@@ -11,7 +11,7 @@
 
 ## Held material (never copied into the static site)
 
-`held/` preserves ten original Wave 5 v2 brief files and the owner’s complete story direction byte-for-byte. Its separate `stories.json` binds the ten full narratives and source links to the unreleased GLBs. Git attributes preserve the Markdown bytes on Windows. This directory is not a public asset or a release allowlist. A future, separately authorized release must first reconcile the newly released model bytes and version, then deliberately select the matching story.
+`held/` preserves the manager's ten Wave 5 briefs and story direction byte-for-byte. The original handoff and public v1 catalog remain available at `475433996a7aa89b5c73f1275b43c731824494a1`. The Wave 5 integration selects the ten revised records from `held/stories.json` and exact model/poster Git blobs from `2faf1ec376c51b7def25656d7f9c6c7a9dd1800c`. For Eswatini, `brief_sha256` identifies the model's committed design brief and `editorial_brief_sha256` identifies the manager's separately preserved brief. Neither this directory nor a passing local test authorizes publication.
 
 ## Validate
 

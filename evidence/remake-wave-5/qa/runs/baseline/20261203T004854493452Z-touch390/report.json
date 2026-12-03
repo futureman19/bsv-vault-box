@@ -1,0 +1,22 @@
+{
+  "stage": "touch390",
+  "baseline": true,
+  "live": false,
+  "head": "03989a744fd445968fa56079f2ddffb311e627a6",
+  "pass": false,
+  "browser": "158.0.8127.36",
+  "url": "http://127.0.0.1:53439/gallery.html",
+  "touch390": [
+    "croatia",
+    "denmark",
+    "eritrea",
+    "estonia",
+    "eswatini",
+    "france",
+    "equatorial-guinea",
+    "guyana",
+    "honduras",
+    "hungary"
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 155, in <module>\n    else: browse()\n          ~~~~~~^^\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 140, in browse\n    try: report[mode]=catalog(page,url) if mode=='catalog' else journey(page,url,touch);must(not errors,str(errors));print(mode,'PASS',flush=True)\n                                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 22, in must\n    if not ok: raise ValueError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: ['Failed to load resource: net::ERR_CONNECTION_REFUSED', 'Failed to load resource: net::ERR_CONNECTION_REFUSED', 'Failed to load resource: net::ERR_CONNECTION_REFUSED']\n"
+}

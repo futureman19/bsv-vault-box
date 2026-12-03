@@ -22,8 +22,8 @@ Fiat Tagliero is Asmara's modernist service station, not a cinema. Its cantileve
 ### Estonia — Spires beyond the bog
 Tallinn's spires provide the historic skyline; a dark bog lake represents quieter wetland landscapes. Amber is a Baltic material association. The striped band takes inspiration from Kihnu island textiles but is reinterpreted rather than represented as an exact traditional garment.
 
-### Eswatini — A bridge through highveld grass
-Malolotja inspired rolling grasslands, stream, and gorge. The rock arch is an invented compositional bridge, not a named formation. The grass-gold body references lutindzi grass basketry; the crimson-and-charcoal diamond layout is original, not copied from an artisan.
+### Eswatini — Highveld watercourse
+Malolotja inspired the rolling grass banks, winding blue-green stream, and restrained shale ledges. The landscape is an artistic composite, not a named formation; the rejected handle-like rock arch was removed after owner feedback. The grass-gold body references lutindzi grass basketry, while the crimson-and-charcoal diamond layout is original rather than copied from an artisan or ceremonial pattern. Owner approved this revised Wave 5 model on 2026-12-02.
 
 ### France — Paris in porcelain, with lavender
 The Eiffel Tower supplies recognition; Haussmann zinc rooftops make the scene a city rather than a single monument. Lavender is an editorial rural contrast, not vegetation claimed at the Champ de Mars. Cream-and-navy Toile de Jouy references pastoral/botanical print traditions through original vignettes.

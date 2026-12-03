@@ -1,0 +1,10 @@
+{
+  "stage": "browser",
+  "baseline": true,
+  "live": false,
+  "head": "03989a744fd445968fa56079f2ddffb311e627a6",
+  "pass": false,
+  "browser": "158.0.8127.36",
+  "url": "http://127.0.0.1:59270/gallery.html",
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 143, in <module>\n    else: browse()\n          ~~~~~~^^\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 128, in browse\n    try: report[mode]=catalog(page,url) if mode=='catalog' else journey(page,url,touch);must(not errors,str(errors));print(mode,'PASS',flush=True)\n                      ~~~~~~~^^^^^^^^^^\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 60, in catalog\n    if args.baseline or s not in IDS: must((e,m,st)==(prior[s],oldmodels[s],oldstories[s]),s+' frozen row')\n                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\futur\\Desktop\\bsv-vault-box\\.worktrees\\t_4ec63787\\evidence\\remake-wave-5\\qa\\verify.py\", line 22, in must\n    if not ok: raise ValueError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: croatia frozen row\n"
+}
