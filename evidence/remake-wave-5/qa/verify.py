@@ -107,7 +107,7 @@ def catalog(page,url):
     must(set(counts.values())=={201} and len(counts)==5,'asset totals');return dict(counts,static=len(statics))
 
 def journey(page,url,touch):
-    page.goto(url); cards=page.locator('.design:visible');act=lambda loc:loc.tap() if touch else loc.click();btn=lambda s:page.get_by_role('button',name=s,exact=True)
+    page.goto(url); cards=page.locator('.design:visible');expect(cards).to_have_count(201);act=lambda loc:loc.tap() if touch else loc.click();btn=lambda s:page.get_by_role('button',name=s,exact=True)
     must(page.evaluate('innerWidth')==(390 if touch else 1440) and bool(page.evaluate('navigator.maxTouchPoints'))==touch,'input profile')
     for category,count in [('Country',195),('Ocean',5),('Moon',1),('All',201)]:
         act(page.locator(f'[data-category="{category}"]'));expect(cards).to_have_count(count)
