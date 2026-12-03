@@ -75,7 +75,7 @@ for i in list(bpy.data.images):
 # Studio rendering is a real render of the exact exported mesh.
 for o in bpy.data.objects:
  if o.name=='Studio / shadow floor':o.location.z=-.32
-bpy.ops.object.camera_add(location=(-5.6,-7.8,5.5));cam=bpy.context.object;cam.name='Studio / camera';cam.rotation_euler=(Vector((0,0,1.50))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=5.55
+bpy.ops.object.camera_add(location=(-5.6,-7.8,7.9));cam=bpy.context.object;cam.name='Studio / camera';cam.rotation_euler=(Vector((0,0,1.50))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=5.55
 scene=bpy.context.scene;scene.camera=cam;scene.render.engine='CYCLES';scene.cycles.samples=12;scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=2;scene.use_nodes=False;scene.render.resolution_x=720;scene.render.resolution_y=660;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG'
 bpy.context.view_layer.update();bpy.ops.wm.save_as_mainfile(filepath=str(R/'eswatini.blend'))
 bpy.ops.object.select_all(action='DESELECT')

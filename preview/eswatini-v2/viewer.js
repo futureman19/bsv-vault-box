@@ -11,9 +11,9 @@ function fail(error){failed=true;ready=false;window.pilot.errors.push(String(err
 const timeout=setTimeout(()=>{if(!ready)fail('Asset loading timed out');},15000);
 try{
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0x10151a,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
- stage.prepend(renderer.domElement);renderer.domElement.setAttribute('aria-label','Interactive Eswatini The Grass Bridge model. Drag to rotate.');
- scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(-5,3.7,7);
- controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.95,0);controls.enablePan=false;controls.enableDamping=false;controls.minDistance=5.5;controls.maxDistance=11;controls.maxPolarAngle=Math.PI*.49;controls.update();controls.saveState();
+ stage.prepend(renderer.domElement);renderer.domElement.setAttribute('aria-label','Interactive Eswatini Highveld Watercourse model. Drag to rotate.');
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(-5.1,6.55,6.9);
+ controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.95,0);controls.enablePan=false;controls.enableDamping=false;controls.minDistance=5.5;controls.maxDistance=14;controls.maxPolarAngle=Math.PI*.49;controls.update();controls.saveState();
  const pmrem=new THREE.PMREMGenerator(renderer);const room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,.04).texture;scene.environmentIntensity=.22;room.dispose();pmrem.dispose();
  scene.add(new THREE.HemisphereLight(0xc9e4ff,0x242526,2));
  const key=new THREE.DirectionalLight(0xe3efff,4);key.position.set(-3,6,5);scene.add(key);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-4,right:4,top:5,bottom:-4,near:.1,far:20});key.shadow.bias=-.00015;key.shadow.normalBias=.018;const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.26}));floor.rotation.x=-Math.PI/2;floor.position.y=-.29;floor.receiveShadow=true;scene.add(floor);
