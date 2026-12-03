@@ -1,0 +1,11 @@
+00:02.796  blend            | Read blend: "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_e2e98bbf\preview\uganda-v3\uganda.blend"
+Traceback (most recent call last):
+  File "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_e2e98bbf\preview\uganda-v3\verify_source.py", line 8, in <module>
+    moving=[o for o in bpy.data.objects if o.type=='MESH' and lid in o.parent_recursive]
+                                                                     ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Object' object has no attribute 'parent_recursive'. Did you mean: 'children_recursive'?
+
+Error: script failed, file: 'verify_source.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

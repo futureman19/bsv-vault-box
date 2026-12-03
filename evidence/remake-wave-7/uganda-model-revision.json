@@ -1,0 +1,1349 @@
+{
+  "baseline": "209fe9d8b9746fcae0c8a0ebbab5842d39714408",
+  "previous": {
+    "assets": {
+      "glb": {
+        "path": "uganda.glb",
+        "bytes": 1526264,
+        "sha256": "16e48fc98b101bcc4b00761006ee19fa3e0a891d9c8d90966a7a474a5118b18f"
+      },
+      "html": {
+        "path": "uganda-v2.html",
+        "bytes": 2807013,
+        "sha256": "556b77bcd63d7ddc29d548334faf1826c6788ec41126cb7ba43b2dadf5797306"
+      },
+      "poster": {
+        "path": "poster.png",
+        "bytes": 955917,
+        "sha256": "2133762ed996e548cadebb0c0551a501a7a0169ee146bbe0e34e1e2503e32e73"
+      },
+      "source": {
+        "path": "uganda.blend",
+        "bytes": 543743,
+        "sha256": "5fc1d0ab0ab22a88eee1c687e589b3edafe1b5f938e8398ec30a78edeb2d5f32"
+      },
+      "archive": {
+        "path": "uganda-v2-source.zip",
+        "bytes": 5719146,
+        "sha256": "3cc99d09936c99358d77af56b334e37bb6f8810b0250650411d5e4521f78cc8b"
+      }
+    },
+    "triangles": 31276,
+    "materials": 18,
+    "meshes": 124
+  },
+  "candidate": {
+    "assets": {
+      "glb": {
+        "path": "uganda.glb",
+        "bytes": 1780844,
+        "sha256": "f6bbe2d754385ba0a44b501ac7f4619d7d967ec1f170ee655c9dff2e288cd514"
+      },
+      "html": {
+        "path": "uganda-v3.html",
+        "bytes": 3155720,
+        "sha256": "4f399a44f4dc4835fe5aa0c6ae35f271fbdd59a50ac77234f32d1942b69f6395"
+      },
+      "poster": {
+        "path": "poster.png",
+        "bytes": 1478427,
+        "sha256": "6ebda91305e2338643e09950cb6039ab003f707e1e82953918d058a4d12568cd"
+      },
+      "source": {
+        "path": "uganda.blend",
+        "bytes": 583938,
+        "sha256": "b9f04a9926575e18a29c6ea0b04519dbf7b34f6782f2b4961ca38a15548c83ef"
+      },
+      "archive": {
+        "path": "uganda-v3-source.zip",
+        "bytes": 6589370,
+        "sha256": "785ec27b9926f2a1fefdea8295419539ad01d7df934f6dea7934e8f5444c34a5"
+      }
+    },
+    "triangles": 34030,
+    "materials": 18,
+    "meshes": 217
+  },
+  "qa": {
+    "source-check": {
+      "saved_source_reopened": true,
+      "named_lid": "Lid_Hinge",
+      "latch_parent": "Lid_Hinge",
+      "moving_meshes": 174,
+      "static_meshes": 43,
+      "collision_samples": 81,
+      "collisions": [],
+      "bearing_contact_exclusion": "moving hinge leaf vs fixed barrel; latch knuckle/bridge vs latch pin (intentional bearings)",
+      "hollow_floor_ray_z": 0.26500001549720764,
+      "source_objects": 224
+    },
+    "parity-check": {
+      "source_vertices": 17445,
+      "imported_vertices": 37938,
+      "source_to_glb_max": 2.384185791015625e-07,
+      "glb_to_source_max": 2.384185791015625e-07,
+      "source_packed_images": [
+        "rough.png",
+        "shell.png",
+        "weave.png"
+      ],
+      "source_and_export_geometry_match": true
+    },
+    "reexport-check": {
+      "delivered_sha256": "f6bbe2d754385ba0a44b501ac7f4619d7d967ec1f170ee655c9dff2e288cd514",
+      "reopened_export_sha256": "dba75e793b579edffe60c8a7b514b49aaca837b68abf7f047751876506207e59",
+      "whole_file_identical": false,
+      "equality": {
+        "materials": true,
+        "textures": true,
+        "images": true,
+        "node_set": true,
+        "node_transforms_hierarchy_materials": true,
+        "indexed_triangle_attributes_within_1e-5": true
+      },
+      "raw_index_arrays_identical": true,
+      "max_per_triangle_corner_delta": {
+        "POSITION": 0,
+        "NORMAL": 0,
+        "TEXCOORD_0": 5.960464477539063e-08,
+        "COLOR_0": 0
+      },
+      "compared_nodes": 219,
+      "source_sha256": "b9f04a9926575e18a29c6ea0b04519dbf7b34f6782f2b4961ca38a15548c83ef"
+    },
+    "browser-check": [
+      {
+        "case": "desktop",
+        "asset": {
+          "triangles": 34030,
+          "meshes": 217,
+          "materials": 18,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8690000353381038,
+              3.1909998953342438,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1780844,
+          "open_projection_max_abs_ndc": 0.8923646516630197
+        },
+        "offline_file": true,
+        "external_requests": [],
+        "errors": [],
+        "rotation": true,
+        "touch_rotation": false,
+        "open_close": true,
+        "reset_mid_motion": true,
+        "observed_interrupted_progress": 0.03726315789473742,
+        "reduced_frame_samples": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "reduced_motion": true,
+        "overflow": false,
+        "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "case": "mobile",
+        "asset": {
+          "triangles": 34030,
+          "meshes": 217,
+          "materials": 18,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8690000353381038,
+              3.1909998953342438,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1780844,
+          "open_projection_max_abs_ndc": 0.8923646516630216
+        },
+        "offline_file": true,
+        "external_requests": [],
+        "errors": [],
+        "rotation": true,
+        "touch_rotation": true,
+        "open_close": true,
+        "reset_mid_motion": true,
+        "observed_interrupted_progress": 0.03705263157894718,
+        "reduced_frame_samples": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "reduced_motion": true,
+        "overflow": false,
+        "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "case": "corrupted GLB",
+        "fallback": true,
+        "unhandled_errors": [],
+        "caught_loader_errors": [
+          "SyntaxError: Unexpected token 'i', \"invalid glb bytes\" is not valid JSON"
+        ]
+      }
+    ],
+    "extended-check": {
+      "poster_nonblack_alpha": true,
+      "visible_country_copy": true,
+      "features": {
+        "ornaments": [
+          {
+            "name": "Forest__branching_trunk",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__branching_trunk001",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__branching_trunk002",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__branching_trunk003",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__branching_trunk004",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__branching_trunk005",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__branching_trunk006",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__branching_trunk007",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__canopy_island",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown001",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown002",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown003",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown004",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown005",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown006",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown007",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown008",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown009",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown010",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown011",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown012",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown013",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown014",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown015",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown016",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown017",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown018",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown019",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown020",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown021",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown022",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown023",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown024",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown025",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown026",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown027",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown028",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown029",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown030",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__crown031",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__peninsula",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone001",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone002",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone003",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone004",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone005",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone006",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone007",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone008",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone009",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone010",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone011",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone012",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone013",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone014",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone015",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone016",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone017",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone018",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone019",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone020",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone021",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone022",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone023",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone024",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone025",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone026",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone027",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone028",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone029",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__shoreline_stone030",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough001",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough002",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough003",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough004",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough005",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough006",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough007",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough008",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough009",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough010",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough011",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough012",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough013",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough014",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough015",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough016",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough017",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough018",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough019",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough020",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough021",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough022",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough023",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough024",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough025",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough026",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough027",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough028",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough029",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough030",
+            "lidOwned": true
+          },
+          {
+            "name": "Forest__sunlit_bough031",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__barrel_torso_and_silver_saddle",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__brow",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__brow001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__cheek",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__cheek001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__chin",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger002",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger003",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger004",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger005",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger006",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__curled_finger007",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__deltoid_to_elbow",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__deltoid_to_elbow001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__ear_concha",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__ear_concha001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__ear_fold",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__ear_fold001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__ear_rim",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__ear_rim001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__flexed_hind_calf",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__flexed_hind_calf001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__folded_thumb",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__folded_thumb001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__haunch_and_thigh",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__haunch_and_thigh001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_sole",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_sole001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe002",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe003",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe004",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe005",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe006",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__hind_toe007",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__iris",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__iris001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__jaw",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__knuckles",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__knuckles001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__lower_lip",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__muzzle_lobe",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__muzzle_lobe001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__nasal_wing",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__nasal_wing001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__nose_bridge",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__nostril",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__nostril001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__opposable_hind_toe",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__opposable_hind_toe001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__pupil",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__pupil001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__sagittal_crown",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__socket",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__socket001",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__tapered_forearm",
+            "lidOwned": true
+          },
+          {
+            "name": "Gorilla__tapered_forearm001",
+            "lidOwned": true
+          },
+          {
+            "name": "Lake__deep_inlet",
+            "lidOwned": true
+          }
+        ],
+        "maps": [
+          {
+            "material": "Polished shell",
+            "slot": "map",
+            "channel": 0,
+            "width": 512,
+            "height": 256,
+            "range": 26
+          },
+          {
+            "material": "Polished shell",
+            "slot": "roughnessMap",
+            "channel": 1,
+            "width": 512,
+            "height": 256,
+            "range": 65
+          },
+          {
+            "material": "Painted barkcloth",
+            "slot": "map",
+            "channel": 0,
+            "width": 512,
+            "height": 256,
+            "range": 166
+          }
+        ]
+      },
+      "noJS_poster": true,
+      "status": "PASS"
+    },
+    "viewer-qa": {
+      "input_sha256": {
+        "uganda.blend": "b9f04a9926575e18a29c6ea0b04519dbf7b34f6782f2b4961ca38a15548c83ef",
+        "uganda.glb": "f6bbe2d754385ba0a44b501ac7f4619d7d967ec1f170ee655c9dff2e288cd514",
+        "poster.png": "6ebda91305e2338643e09950cb6039ab003f707e1e82953918d058a4d12568cd",
+        "viewer.bundle.js": "6e4d217d6f8dde19be262abc58523fc5408347cc6cf83966efd139484fb9a40e"
+      },
+      "inputs_unchanged": true,
+      "exit_codes": {
+        "build": 0,
+        "source": 0,
+        "motion": 0,
+        "parity": 0,
+        "reexport": 0,
+        "browser": 0,
+        "extended": 0
+      },
+      "html_bytes": 3155720
+    }
+  },
+  "archive_recovery": {
+    "members": {
+      ".gitattributes": {
+        "path": ".gitattributes",
+        "bytes": 8,
+        "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+      },
+      "author-output.txt": {
+        "path": "author-output.txt",
+        "bytes": 22607,
+        "sha256": "ab293b747b6c31c8539b2dd79bf2e394bdfc495e3d0d8ff8b987b116fb977c2b"
+      },
+      "author.py": {
+        "path": "author.py",
+        "bytes": 6757,
+        "sha256": "8904e6f85e9f0e776f7b6501dc69a69b0c43cbcf6c03bd1bc77fbe40b616cf63"
+      },
+      "browser-check.json": {
+        "path": "browser-check.json",
+        "bytes": 2438,
+        "sha256": "a0070b34dafbfe95b4b86d0be1f1198398e8f631f833767ea3f8c3953c2ffd63"
+      },
+      "browser-output.txt": {
+        "path": "browser-output.txt",
+        "bytes": 2440,
+        "sha256": "0d51eccec19435837b47e919b7b3cd710644a94496faa282655cae6b3c9bb104"
+      },
+      "build-output.txt": {
+        "path": "build-output.txt",
+        "bytes": 38,
+        "sha256": "157fa0f176b12d15cac33b235343cfec22707c2fe491d7a65c5c8458996b8cd9"
+      },
+      "build.py": {
+        "path": "build.py",
+        "bytes": 708,
+        "sha256": "a1fbc261ba7d929e9be73eb691ba6409cdcc7b5172965844983d0681bda64893"
+      },
+      "design-brief.md": {
+        "path": "design-brief.md",
+        "bytes": 1232,
+        "sha256": "94e75a0d4ae5173cdfcbbc0021aa633eb3890bc7e6d46d6fe8172c1cf99f0df8"
+      },
+      "desktop-closed.png": {
+        "path": "desktop-closed.png",
+        "bytes": 390533,
+        "sha256": "6cb40804b9c3b7f8bff0f2a9681e4a280c1be7aedaa170f3dce32cecedf0acc1"
+      },
+      "desktop-open-rear.png": {
+        "path": "desktop-open-rear.png",
+        "bytes": 367176,
+        "sha256": "d5f4ed3fd6b6369dbac87447bfda62835932969548dbd6efadbc2d8b24ec6b43"
+      },
+      "desktop-open.png": {
+        "path": "desktop-open.png",
+        "bytes": 389990,
+        "sha256": "6ff46aa0a0e280b3ca58b7b6630ced1913129cc6e143734e37cb26e02fb59cd5"
+      },
+      "diagnostic-reexport-output.txt": {
+        "path": "diagnostic-reexport-output.txt",
+        "bytes": 25374,
+        "sha256": "6f81eafbecddd6787b0e212822606a4e3b10686619e0846c0c89dc35b7b0c1c5"
+      },
+      "diorama.py": {
+        "path": "diorama.py",
+        "bytes": 9687,
+        "sha256": "61692e82dfbb2a06d1d0c2f279c53199d36a0eff589361c557520ea2255ac4dc"
+      },
+      "extended-check.json": {
+        "path": "extended-check.json",
+        "bytes": 15230,
+        "sha256": "8370556156aa14347605c5ee9c47ac0ac0d356e3c8f815307c2bf8eac36dbf52"
+      },
+      "extended-output.txt": {
+        "path": "extended-output.txt",
+        "bytes": 9345,
+        "sha256": "785fa9f10b26fc6bf24a7d2ac299daef4264e2b2042df87be8c75e7015db8f1c"
+      },
+      "hinge-attachment-check.json": {
+        "path": "hinge-attachment-check.json",
+        "bytes": 970,
+        "sha256": "aa784daa672915c8f61396e0b97134ac4b0899cc2b1b1569fdf67d69c390c226"
+      },
+      "initial-reexport-check.json": {
+        "path": "initial-reexport-check.json",
+        "bytes": 450,
+        "sha256": "5014d5ed72a5fef858e6f42479e4f7e4f4ed3de77d1c3de16c027e24dcc72f3e"
+      },
+      "initial-reexport-output.txt": {
+        "path": "initial-reexport-output.txt",
+        "bytes": 23276,
+        "sha256": "939bd16507abe8b3d71e394cb11ecba25fa44bafee48ee02138e14a19e1c122e"
+      },
+      "initial-source-output.txt": {
+        "path": "initial-source-output.txt",
+        "bytes": 716,
+        "sha256": "2779ce55d3ab8674da3bf2bfe00ab179834a3a513dbb6b570ca6ad13e246f99a"
+      },
+      "initial-viewer-qa.json": {
+        "path": "initial-viewer-qa.json",
+        "bytes": 594,
+        "sha256": "34b6476c1475f4ed1f578b16b21dba345ac19baae937ce03642582df36e4cee6"
+      },
+      "maps/rough.png": {
+        "path": "rough.png",
+        "bytes": 75496,
+        "sha256": "9984d6a45a6d636b8472ada70df78b1680304dc4c619e0debbaa91d8e35dda09"
+      },
+      "maps/shell.png": {
+        "path": "shell.png",
+        "bytes": 66675,
+        "sha256": "7b8b0cde5f239b59510743233a7eb7f83fccd254d0806cd4233091aef5d58f93"
+      },
+      "maps/weave.png": {
+        "path": "weave.png",
+        "bytes": 85551,
+        "sha256": "f61c99c5ea742f5c5c4f0ca48797a41c3fca54cd751c5b67fe0a7efbefc933cb"
+      },
+      "maps.py": {
+        "path": "maps.py",
+        "bytes": 1166,
+        "sha256": "06b3392262e391fe2ed18b88207402a61b64a45e457087c26dc10f7fa01d2890"
+      },
+      "mechanism.blend": {
+        "path": "mechanism.blend",
+        "bytes": 328105,
+        "sha256": "121d2db9de506e89fdc04efd51a83767dc744eb0954fb57a9a92a6f04259026d"
+      },
+      "mobile-closed.png": {
+        "path": "mobile-closed.png",
+        "bytes": 132472,
+        "sha256": "876a88569fe177f89fb41bd6234c88b55f90ac162f16a18020035a3488f9db4c"
+      },
+      "mobile-fallback.png": {
+        "path": "mobile-fallback.png",
+        "bytes": 161806,
+        "sha256": "ff71ad8defaadcfa566963bed844a225207baf4701fce036e0b31b8780fed5be"
+      },
+      "mobile-nojs.png": {
+        "path": "mobile-nojs.png",
+        "bytes": 161740,
+        "sha256": "d8d458c2617d5772e11c9c11aa704aebacf6b847c8b7572b06dd5cc55a377a08"
+      },
+      "mobile-open.png": {
+        "path": "mobile-open.png",
+        "bytes": 130474,
+        "sha256": "7531483bc0eb8564bfd830b9419aa6170a8e23b8ffb79da1f2b4d2f95c106703"
+      },
+      "motion-output.txt": {
+        "path": "motion-output.txt",
+        "bytes": 500,
+        "sha256": "34e09c479dd91597e5d8d29b55cb8a66ea879cb7d4b3348a286005fef5bb07e3"
+      },
+      "motion.mjs": {
+        "path": "motion.mjs",
+        "bytes": 363,
+        "sha256": "fbe06c4b0806490fc5fd1a3e47415f3349a1209aef94386c890f2ad9f18db3f2"
+      },
+      "package-lock.json": {
+        "path": "package-lock.json",
+        "bytes": 14827,
+        "sha256": "6de4c48a8ec2aff53d165681e2493593068a5061a95759a1d17a708ebb525d74"
+      },
+      "package.json": {
+        "path": "package.json",
+        "bytes": 155,
+        "sha256": "d6d454b397939ac580011f83544a824d1646032b8a47ae1c245695e0cf0d5f98"
+      },
+      "package_review.py": {
+        "path": "package_review.py",
+        "bytes": 3720,
+        "sha256": "2a3938c249f6dd70bfeef303097a48b7b55f68eabf1b6d6d3843bdec4b6019f9"
+      },
+      "parity-check.json": {
+        "path": "parity-check.json",
+        "bytes": 290,
+        "sha256": "f4388f53f9cda451cdcf7753e49b46f4c80601a9d441b66bf9f288d78025059c"
+      },
+      "parity-output.txt": {
+        "path": "parity-output.txt",
+        "bytes": 13377,
+        "sha256": "cec6a54babbfb5f6c5b75418bf61361f809ec34c6aeaac9f016853e43f8d950b"
+      },
+      "poster.jpg": {
+        "path": "poster.jpg",
+        "bytes": 133117,
+        "sha256": "157f2ed4fb6e059d29ce89954f5cb585827f3555e910bb09f33f46597cf003d6"
+      },
+      "poster.png": {
+        "path": "poster.png",
+        "bytes": 1478427,
+        "sha256": "6ebda91305e2338643e09950cb6039ab003f707e1e82953918d058a4d12568cd"
+      },
+      "README.md": {
+        "path": "README.md",
+        "bytes": 884,
+        "sha256": "2a56576388744ddbd79a5a3350e37c2561c4039180d9e9d645846d1cd97b4b3b"
+      },
+      "reexport-check.json": {
+        "path": "reexport-check.json",
+        "bytes": 737,
+        "sha256": "57c0a19e9030121003c1986b6d056afed6ab27826b1c6448e2f15088e200c9b2"
+      },
+      "reexport-output.txt": {
+        "path": "reexport-output.txt",
+        "bytes": 22101,
+        "sha256": "98019caa487f0b0e81a36c563106592dc562c97f9c7373107fa9a6ff414f0125"
+      },
+      "run_viewer_qa.py": {
+        "path": "run_viewer_qa.py",
+        "bytes": 1689,
+        "sha256": "849df6db33e0d58111b5819e1cca80a9d8279a57c1418414265c960cd901443c"
+      },
+      "source-check.json": {
+        "path": "source-check.json",
+        "bytes": 395,
+        "sha256": "f2425945a87cdd94cc3749f6fa335e2fe76b9644bb00df8554c1c649bf4a73d3"
+      },
+      "source-output.txt": {
+        "path": "source-output.txt",
+        "bytes": 576,
+        "sha256": "25e3306b8dcb4137465482f6d22b5cea044556c27a7fb837416160524be0233f"
+      },
+      "template.html": {
+        "path": "template.html",
+        "bytes": 3757,
+        "sha256": "8c00fd7dcf7717aeafebb3cb2227ae6f6754a710e77a0dfe6d76355ed1938983"
+      },
+      "tests.mjs": {
+        "path": "tests.mjs",
+        "bytes": 939,
+        "sha256": "5124f40d7cb481c6755683d47e714d90aa2d87f04c41e4c81507cfdcee0cfedd"
+      },
+      "THREE-LICENSE.txt": {
+        "path": "THREE-LICENSE.txt",
+        "bytes": 1081,
+        "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+      },
+      "uganda-model-review.jpg": {
+        "path": "uganda-model-review.jpg",
+        "bytes": 381013,
+        "sha256": "39dbf3dcecd76d2526649381cadf7d4d0f69cec9f258b33b6533ae380509703d"
+      },
+      "uganda-v3.html": {
+        "path": "uganda-v3.html",
+        "bytes": 3155720,
+        "sha256": "4f399a44f4dc4835fe5aa0c6ae35f271fbdd59a50ac77234f32d1942b69f6395"
+      },
+      "uganda.blend": {
+        "path": "uganda.blend",
+        "bytes": 583938,
+        "sha256": "b9f04a9926575e18a29c6ea0b04519dbf7b34f6782f2b4961ca38a15548c83ef"
+      },
+      "uganda.glb": {
+        "path": "uganda.glb",
+        "bytes": 1780844,
+        "sha256": "f6bbe2d754385ba0a44b501ac7f4619d7d967ec1f170ee655c9dff2e288cd514"
+      },
+      "verify_browser.py": {
+        "path": "verify_browser.py",
+        "bytes": 5340,
+        "sha256": "7ddd971b01e4f63a41e8c5cd505bfef28c5cb5e7d79658fb3a93fc1c85bad172"
+      },
+      "verify_extended.py": {
+        "path": "verify_extended.py",
+        "bytes": 2960,
+        "sha256": "9ca62b8c2fd6026804bb5e91b7d08f915c5e9052c4900084c70fb2f8f06738e0"
+      },
+      "verify_parity.py": {
+        "path": "verify_parity.py",
+        "bytes": 1304,
+        "sha256": "7a7a6c01e8ee58d760929582b30a1bdb4503d14061d1fd94d9563116edf23aa5"
+      },
+      "verify_reexport.py": {
+        "path": "verify_reexport.py",
+        "bytes": 3398,
+        "sha256": "96df6c1d5ee7e8cc3bc4aea5883c22658c0773d8f4a064be53f6dd6bd34ffc13"
+      },
+      "verify_source.py": {
+        "path": "verify_source.py",
+        "bytes": 3376,
+        "sha256": "841bef433f2107064f1e26e13d36554eef5eefe73eef31149ddf41dc8c4b1244"
+      },
+      "viewer-qa.json": {
+        "path": "viewer-qa.json",
+        "bytes": 594,
+        "sha256": "6b5bc5c6c400852c3465f23d693e2cd60d5e094accc6ff5c4a261c718f453bda"
+      },
+      "viewer.bundle.js": {
+        "path": "viewer.bundle.js",
+        "bytes": 600035,
+        "sha256": "6e4d217d6f8dde19be262abc58523fc5408347cc6cf83966efd139484fb9a40e"
+      },
+      "viewer.js": {
+        "path": "viewer.js",
+        "bytes": 6546,
+        "sha256": "ca5206fa59bf99343bb50eabf2fb0eec286ff243683a3dcb62f38bba49a93b07"
+      }
+    },
+    "crc_verified": true,
+    "fresh_extraction_bytes_verified": true,
+    "offline_browser": [
+      {
+        "case": "desktop",
+        "asset": {
+          "triangles": 34030,
+          "meshes": 217,
+          "materials": 18,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8690000353381038,
+              3.1909998953342438,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1780844,
+          "open_projection_max_abs_ndc": 0.8923646516630197
+        },
+        "offline_file": true,
+        "external_requests": [],
+        "errors": [],
+        "rotation": true,
+        "touch_rotation": false,
+        "open_close": true,
+        "reset_mid_motion": true,
+        "observed_interrupted_progress": 0.03789473684210526,
+        "reduced_frame_samples": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "reduced_motion": true,
+        "overflow": false,
+        "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "case": "mobile",
+        "asset": {
+          "triangles": 34030,
+          "meshes": 217,
+          "materials": 18,
+          "bounds": {
+            "min": [
+              -1.927119004633135,
+              -0.26099999994039536,
+              -1.3950000554323196
+            ],
+            "max": [
+              1.8690000353381038,
+              3.1909998953342438,
+              1.4875000286847353
+            ]
+          },
+          "lid": "Lid_Hinge",
+          "latch": "Latch_Pivot",
+          "nonfinite": 0,
+          "degenerate": 0,
+          "bytes": 1780844,
+          "open_projection_max_abs_ndc": 0.8923646516630209
+        },
+        "offline_file": true,
+        "external_requests": [],
+        "errors": [],
+        "rotation": true,
+        "touch_rotation": true,
+        "open_close": true,
+        "reset_mid_motion": true,
+        "observed_interrupted_progress": 0.03747368421052622,
+        "reduced_frame_samples": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "reduced_motion": true,
+        "overflow": false,
+        "webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "case": "corrupted GLB",
+        "fallback": true,
+        "unhandled_errors": [],
+        "caught_loader_errors": [
+          "SyntaxError: Unexpected token 'i', \"invalid glb bytes\" is not valid JSON"
+        ]
+      }
+    ]
+  },
+  "review": {
+    "path": "uganda-model-review.jpg",
+    "bytes": 381013,
+    "sha256": "39dbf3dcecd76d2526649381cadf7d4d0f69cec9f258b33b6533ae380509703d"
+  },
+  "disposition": "Owner visual approval required; rear digits are subtle at gallery scale. No promo update or release. Call 18 stale; 23-24 reserved."
+}
