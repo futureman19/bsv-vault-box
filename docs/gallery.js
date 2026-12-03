@@ -6,6 +6,7 @@
   const viewer = document.querySelector('#viewer');
   const fullImage = document.querySelector('#full-image');
   const close = document.querySelector('#close');
+  let unmount;
   const params = new URLSearchParams(location.search);
   let category = ['All', 'Country', 'Ocean', 'Moon'].includes(params.get('category')) ? params.get('category') : 'All';
   search.value = params.get('q') || '';
@@ -33,6 +34,9 @@
     viewer.addEventListener('pointercancel', () => { pressedOutside = releasedOutside = false; });
   }
   viewer.addEventListener('close', () => {
+    if (viewer.open) return;
+    unmount?.(); unmount = null;
+    fullImage.removeAttribute('srcset');
     fullImage.removeAttribute('src');
     history.replaceState(null, '', location.pathname + location.search);
 
@@ -47,6 +51,28 @@
     const response = await fetch('assets/gallery/manifest.json');
     if (!response.ok) throw new Error('Collection unavailable');
     const { entries } = await response.json();
+    const [stories, models] = await Promise.all(['stories.json', 'models/index.json'].map(async path => {
+      const result = await fetch('assets/gallery/' + path);
+      if (!result.ok) throw new Error('Design catalog unavailable');
+      return result.json();
+    }));
+    function showStory(entry) {
+      unmount?.();
+      const model = models[entry.id], story = stories[entry.id];
+      const matched = model && story && model.sha256 === story.model_sha256 && model.design_version === story.design_version;
+      const sources = document.querySelector('#story-sources');
+      sources.open = false; sources.hidden = !matched;
+      const list = sources.querySelector('ul'); list.replaceChildren();
+      document.querySelector('#story-title').textContent = matched ? story.title : 'Design notes unavailable';
+      document.querySelector('#story-copy').textContent = matched ? story.narrative : 'No story is available for this model version.';
+      if (matched) for (const source of story.sources) {
+        let href; try { href = new URL(source.url); } catch { continue; }
+        if (!['https:', 'http:'].includes(href.protocol)) continue;
+        const item = document.createElement('li'), link = document.createElement('a');
+        link.href = href.href; link.textContent = source.label; item.append(link); list.append(item);
+      }
+      unmount = window.mountGalleryModel(document.querySelector('#model-host'), entry, matched ? story : null);
+    }
     const cards = entries.map(entry => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -90,7 +116,7 @@
         fullImage.src = entry.image.src;
         document.querySelector('#full-4k').href = fourK ? fourK.src : '';
         document.querySelector('#image-4k').hidden = !fourK;
-        viewer.showModal(); viewer.scrollTop = 0; close.focus();
+        showStory(entry); viewer.showModal(); viewer.scrollTop = 0; close.focus();
       });
       grid.append(button);
       return { button, entry, text: normalize(`${entry.name} ${entry.id} ${entry.category}`) };
