@@ -1,0 +1,25 @@
+00:00.671  blend            | Read blend: "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_856e36a1\preview\uganda-v2\mechanism.blend"
+C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_856e36a1\preview\uganda-v2\author.py:15: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=r;p.inputs['Metallic'].default_value=metal;return m
+Traceback (most recent call last):
+  File "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_856e36a1\preview\uganda-v2\author.py", line 62, in <module>
+    exec(compile((R/'diorama.py').read_text(),str(R/'diorama.py'),'exec'))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_856e36a1\preview\uganda-v2\diorama.py", line 51, in <module>
+    g('nostril',-.033+.046*sign,-.522,2.732,(.022,.009,.012),black);g('iris',-.036+sign*.082,-.462,2.789,(.031,.014,.025),amber);g('pupil',-.036+sign*.082,-.472,2.789,(.016,.009,.018),black);g('brow',-.036+sign*.079,-.433,2.823,(.105,.047,.046),fur,-sign*.13);g('ear',-.036+sign*.192,-.254,2.75,(.042,.049,.064),face)
+                                                                                                                                                                                               ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_856e36a1\preview\uganda-v2\diorama.py", line 48, in g
+    def g(n,dx,dy,zz,dim,m=fur,rot=0):return egg('Gorilla / '+n,(x+dx,y+dy,zz),dim,m,rot)
+                                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_856e36a1\preview\uganda-v2\diorama.py", line 6, in egg
+    if p:parent(o,p)
+         ~~~~~~^^^^^
+  File "C:\Users\futur\Desktop\bsv-vault-box\.worktrees\t_856e36a1\preview\uganda-v2\author.py", line 13, in parent
+    bpy.context.view_layer.update();mw=o.matrix_world.copy();o.parent=p;o.matrix_world=mw;return o
+                                                             ^^^^^^^^
+TypeError: bpy_struct: item.attr = val: Object.parent expected a Object type, not float
+
+Error: script failed, file: 'author.py', exiting.
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit
