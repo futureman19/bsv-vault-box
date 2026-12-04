@@ -1,0 +1,7 @@
+"""Build the offline review index, never the public gallery."""
+import json,os
+from pathlib import Path as P
+E=P(__file__).parent;D=E/'local-gallery'; rows=json.loads((E/'model-ledger.json').read_bytes());cards=[]
+for r in rows:
+ s=r['id'];name=s.title();url=P(os.path.relpath(r['html']['path'],D)).as_posix();native=P(os.path.relpath(r['poster']['path'],D)).as_posix();cards.append(f'<article id="{s}"><h2>{name}</h2><a href="{s}-promo.webp"><img loading="lazy" src="{s}-promo.webp" width="1056" height="976" alt="{name} promotional illustration"></a><p><a href="{s}-poster.webp">Model poster</a> · <a class="viewer" href="{url}">Open interactive box</a></p></article>')
+(D/'index.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wave 6 · BoxSV</title><style>*{box-sizing:border-box}body{background:#15191a;color:#f4eee2;font:16px/1.5 system-ui;margin:0 auto;max-width:1200px;padding:16px}h1,h2{font-family:Georgia,serif;margin:.3em 0}a{color:#f2d698}main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}article{padding:12px;background:#202728;border-radius:8px}img{width:100%;height:auto;display:block}p{margin:.4em 0 1em}</style><header><h1>Wave 6 · BoxSV</h1><p>Private review. Illustrations and model posters are AI-upscaled, not native 4K. Open a box to see its original interactive model.</p></header><main>'''+''.join(cards)+'</main></html>',encoding='utf8')
