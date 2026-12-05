@@ -89,13 +89,17 @@
       for(const [color,power,x,y,z] of [[0xe3efff,4,-3,6,5],[0xffcc8c,3,3,4,-3]]){
         const light=new T.DirectionalLight(color,power); light.position.set(x,y,z); scene.add(light);
       }
-      const startYaw=-.59, startPitch=.33;
+      // Preserve the existing gallery view for versions without an authored camera.
+      const focusY=.95, profile=asset.camera;
+      const [x,y,z]=profile?.position || [0,focusY,1];
+      const startYaw=profile?Math.atan2(x,z):-.59, startPitch=profile?Math.atan2(y-focusY,Math.hypot(x,z)):.33;
+      const closedDistance=profile?Math.hypot(x,y-focusY,z):8.85, openGain=profile?.open_distance_gain??.15;
       let yaw=startYaw,pitch=startPitch,progress=0,target=0,rotating=!reduced.matches,pointer=null,last=0;
       function labels(){play.textContent=rotating?'Pause rotation':'Play rotation';open.textContent=target?'Close lid':'Open lid';}
       function draw(){
         latch.rotation.x=-80*Math.PI/180*Math.min(1,progress/.25);
         lid.rotation.x=-105*Math.PI/180*Math.max(0,(progress-.25)/.75);
-        const focus=.95+.95*progress, distance=8.85*(1+.15*progress)/Math.min(1,camera.aspect/1.05);
+        const focus=focusY+.95*progress, distance=closedDistance*(1+openGain*progress)/Math.min(1,camera.aspect/1.05);
         camera.position.set(distance*Math.cos(pitch)*Math.sin(yaw),focus+distance*Math.sin(pitch),distance*Math.cos(pitch)*Math.cos(yaw));
         camera.lookAt(0,focus,0); renderer.render(scene,camera);
       }
