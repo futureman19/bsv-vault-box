@@ -1,0 +1,5 @@
+from pathlib import Path
+from PIL import Image, ImageDraw
+import numpy as np
+R=Path(__file__).resolve().parent;P=R/'maps';P.mkdir(exist_ok=True); y,x=np.mgrid[:256,:512];rng=np.random.default_rng(25);n=rng.normal(0,1,x.shape)
+g=2.3*n+2*np.sin(.056*y+.6*np.cos(.045*x));Image.fromarray(np.uint8(np.clip(g[:,:,None]+[224,188,113],0,255))).save(P/'shell.png');Image.fromarray(np.uint8(np.clip(116+4*g,0,255))).save(P/'rough.png');u=(x%64-31.5)/32;v=(y%128-63.5)/64;r=np.hypot(u,v);a=np.arctan2(v,u);im=np.full((*x.shape,3),[238,222,183]);im[(abs(u)>.93)|(abs(v)>.93)]=[44,100,125];im[(r<.63+.24*np.cos(4*a))]=[31,93,130];im[(r<.45+.18*np.cos(4*a))]=[213,162,69];im[(r<.25+.06*np.cos(4*a))]=[248,228,176];im[r<.12]=[36,107,128];im[(abs(u)+abs(v)>1.43)&(abs(u)<.91)&(abs(v)<.91)]=[59,139,145];Image.fromarray(np.uint8(np.clip(im+n[:,:,None]*2,0,255))).save(P/'weave.png')

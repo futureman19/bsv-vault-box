@@ -6,6 +6,7 @@ from threading import Thread
 import hashlib
 import json
 import os
+from math import dist
 from playwright.sync_api import sync_playwright
 
 DOCS = Path(__file__).resolve().parents[1] / 'docs'
@@ -64,7 +65,28 @@ if __name__ == '__main__':
             page.route('**/the-moon.glb',lambda route:route.abort()); mount('the-moon'); page.get_by_text('3D unavailable — rendered model poster.',exact=True).wait_for()
             assert page.locator('img').is_visible() and page.locator('img').evaluate('i=>i.naturalWidth')>0
             mount('japan'); page.evaluate('clean()'); page.wait_for_timeout(500); assert not page.locator('main > *').count()
+            # Observe the gallery's actual 36-degree camera (not the environment cube cameras).
+            page.evaluate('''async () => {
+              const {PerspectiveCamera}=await import('/vendor/three/three.module.min.js');
+              const proto=PerspectiveCamera.prototype, update=proto.updateMatrixWorld;
+              proto.updateMatrixWorld=function(...args){
+                if(this.fov===36) window.cameraSample=[this.position.toArray(),this.aspect];
+                return update.apply(this,args);
+              };
+            }''')
+            for slug in 'italy latvia libya lithuania luxembourg mali mauritania mauritius nauru nicaragua'.split():
+                mount(slug); ready()
+                xyz = (-3.85,6.55,6.05) if slug=='nicaragua' else (-5,3.7,7)
+                def check_camera(opened):
+                    page.evaluate('() => new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)))')
+                    actual, aspect = page.evaluate('window.cameraSample')
+                    gain = (.30 if slug=='nicaragua' else .15) if opened else 0
+                    scale = (1+gain)/min(1,aspect/1.05)
+                    expected = (xyz[0]*scale,(xyz[1]-.95)*scale+.95*(1+opened),xyz[2]*scale)
+                    assert dist(actual,expected)<1e-6, (slug,opened,actual,expected)
+                check_camera(False); button('Open lid').click(); check_camera(True)
+                button('Reset view').click(); check_camera(False)
             assert not errors, errors
-            browser.close(); print('PASS: real WebGL, pause/play, lid, reset, keyboard/touch orientation, reduced motion, context loss, missing GLB, wrong hash, cleanup')
+            browser.close(); print('PASS: real WebGL, pause/play, lid, reset, keyboard/touch orientation, reduced motion, context loss, missing GLB, wrong hash, cleanup, all ten Wave 6 closed/open/reset camera profiles')
     finally:
         server.shutdown(); server.server_close()

@@ -17,6 +17,8 @@ PUBLIC_REF = '14855c69baad4e1de24a5023a8f7539597afab28'
 
 WAVE5_REF = '2faf1ec376c51b7def25656d7f9c6c7a9dd1800c'
 WAVE5 = frozenset('croatia denmark equatorial-guinea eritrea estonia eswatini france guyana honduras hungary'.split())
+WAVE6_REF = '42ee39658cc03815352ff45b4350c5852fc37854'
+WAVE6 = frozenset('italy latvia libya lithuania luxembourg mali mauritania mauritius nauru nicaragua'.split())
 
 
 def require(ok, message):
@@ -45,8 +47,8 @@ def run(write=False):
         path = OUT / name
         expected.add(name)
         if write:
-                    if not path.exists() or path.read_bytes() != data:
-                        path.write_bytes(data)
+            if not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
         else:
             require(path.read_bytes() == data, f'Gallery file changed: {name}')
     with subprocess.Popen(['git', 'cat-file', '--batch'], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
@@ -57,9 +59,11 @@ def run(write=False):
             data = proc.stdout.read(int(header[2])); proc.stdout.read(1)
             return data
         try:
-            ledger = json.loads(blob(WAVE5_REF, 'evidence/remake-wave-5/model-ledger.json'))
-            audited = {r['id']: r for r in ledger}
-            require(len(ledger) == len(WAVE5) and audited.keys() == WAVE5, 'Wave 5 audit roster mismatch')
+            audited = {}
+            for wave, ref, slugs in [(5, WAVE5_REF, WAVE5), (6, WAVE6_REF, WAVE6)]:
+                ledger = json.loads(blob(ref, f'evidence/remake-wave-{wave}/model-ledger.json'))
+                require(len(ledger) == len(slugs) and {r['id'] for r in ledger} == slugs, f'Wave {wave} audit roster mismatch')
+                audited.update({r['id']: (ref, r) for r in ledger})
             for item in public:
                 slug = item['id']
                 require(re.fullmatch(r'[a-z0-9-]+', slug), slug)
@@ -67,15 +71,15 @@ def run(write=False):
                 commit, path = (model['source'][k] for k in ('commit', 'path'))
                 source = item['provenance']['source']
                 remake = source.startswith('preview/')
-                if slug in WAVE5:
-                    record = audited[slug]
-                    commit, path = WAVE5_REF, f'preview/{slug}-v2/{slug}.glb'
+                if slug in audited:
+                    commit, record = audited[slug]
+                    path = f'preview/{slug}-v2/{slug}.glb'
                     png = f'preview/{slug}-v2/poster.png'
-                    require(record['glb']['path'] == path and record['poster']['path'] == png, 'Wave 5 source mismatch: ' + slug)
+                    require(record['glb']['path'] == path and record['poster']['path'] == png, 'Audit source mismatch: ' + slug)
                     png_hash = sha(blob(commit, png))
-                    require(png_hash == record['poster']['sha256'], 'Wave 5 poster mismatch: ' + slug)
+                    require(png_hash == record['poster']['sha256'], 'Audit poster mismatch: ' + slug)
                     if remake:
-                        require(source == png and item['provenance']['sourceSha256'] == png_hash, 'Wave 5 promo source mismatch: ' + slug)
+                        require(source == png and item['provenance']['sourceSha256'] == png_hash, 'Promo source mismatch: ' + slug)
                 elif remake:
                     require(source == f'preview/{slug}-v2/poster.png', f'Unexpected public source: {source}')
                     commit = PUBLIC_REF
@@ -90,8 +94,8 @@ def run(write=False):
                 digest = sha(data)
                 if slug == 'united-states':
                     require(digest == '030a5893401d8ba8871269880a5946e8b5cf9e10178d6cface5701259928a132', 'US gallery model mismatch')
-                elif slug in WAVE5:
-                    require((len(data), digest) == (record['glb']['bytes'], record['glb']['sha256']), 'Wave 5 model mismatch: ' + slug)
+                elif slug in audited:
+                    require((len(data), digest) == (record['glb']['bytes'], record['glb']['sha256']), 'Audited model mismatch: ' + slug)
                 elif not remake:
                     require((len(data), digest) == (model['bytes'], model['sha256']), f'Candidate mismatch: {slug}')
                 magic, version, length, json_length, chunk = struct.unpack_from('<4sIII4s', data)
@@ -108,6 +112,10 @@ def run(write=False):
                 index[slug] = dict(sha256=digest, src=prefix+'.glb', design_version=folder.split('/')[-1], bytes=len(data),
                                    poster=prefix+'.jpg', poster_sha256=sha(poster), source_commit=commit, source_path=path,
                                    poster_source_path=poster_path)
+                if slug in WAVE6:
+                    # Closed camera and open-distance increase from the pinned preview/viewer.js.
+                    position = [-3.85, 6.55, 6.05] if slug == 'nicaragua' else [-5, 3.7, 7]
+                    index[slug]['camera'] = dict(position=position, open_distance_gain=.30 if slug == 'nicaragua' else .15)
         finally:
             proc.stdin.close()
     emit('index.json', (json.dumps(index, indent=2) + '\n').encode())

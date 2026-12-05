@@ -1,0 +1,9 @@
+{
+  "owner_decision": "I'll go with your recommendations",
+  "authority": "decision__1796329824.json",
+  "interactive_glbs": "preserve accepted bytes and lightweight geometry; no high-poly rewrite",
+  "promo_derivative": {"source": [1056, 976], "output": [4224, 3904], "method": "pinned Real-ESRGAN realesrgan-x4plus 4x", "label": "4x AI-upscaled; not native 4K"},
+  "poster_derivative": {"source": [720, 660], "output": [3840, 3520], "method": "offline pinned Real-ESRGAN 4x then Lanczos to exact dimensions, preserving aspect ratio", "label": "4K-class AI-upscaled; source 720x660; not a native render"},
+  "requirements": ["offline only/no paid calls", "only exact owner-approved promo hashes", "preserve native originals and hashes", "record source/output dimensions+bytes+SHA-256+ONNX hash+method", "show AI-upscaled disclosure", "owner promo and release gates still apply"],
+  "release_approved": false
+}

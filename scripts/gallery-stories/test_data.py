@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 GALLERY = ROOT / 'docs/assets/gallery'
 HELD = Path(__file__).resolve().parent / 'held'
 WAVE5 = set('croatia denmark equatorial-guinea eritrea estonia eswatini france guyana honduras hungary'.split())
+WAVE6 = set('italy latvia libya lithuania luxembourg mali mauritania mauritius nauru nicaragua'.split())
+WAVE6_BASE = '9aa2b9a80e752d1d2bbdadb0a848b06e5dd29806'  # Wave 5 on master
+WAVE6_MODELS = '42ee39658cc03815352ff45b4350c5852fc37854'
 
 
 BASE = '475433996a7aa89b5c73f1275b43c731824494a1'
@@ -113,9 +116,28 @@ class Stories(unittest.TestCase):
                     self.assertEqual(public[slug], r)
                 self.assertEqual({s['url'] for s in r['sources']}, set(re.findall(r'https?://[^\s<>]+', brief.decode())))
 
-    def test_only_ten_replaced(self):
+    def test_wave6_stories(self):
+        path = GALLERY / 'stories.json'
+        before = json.loads(git_bytes(WAVE6_BASE, path), object_pairs_hook=unique)
+        after = load(path)
+        self.assertEqual(before.keys(), after.keys())
+        self.assertEqual({s for s in before if before[s] != after[s]}, WAVE6)
+        for slug in WAVE6:
+            with self.subTest(slug=slug):
+                row = after[slug]
+                p = row['provenance']
+                self.assertEqual(row['design_version'], slug + '-v2')
+                self.assertNotEqual(row['narrative'], before[slug]['narrative'])
+                self.assertEqual(p['commit'], WAVE6_MODELS)
+                self.assertEqual(p['model_path'], f'preview/{slug}-v2/{slug}.glb')
+                self.assertEqual(p['brief_path'], f'preview/{slug}-v2/design-brief.md')
+                brief = git_bytes(WAVE6_MODELS, ROOT / p['brief_path'])
+                self.assertEqual({s['url'] for s in row['sources']}, set(re.findall(r'https?://[^\s<>]+', brief.decode())))
+
+    def test_wave5_only_ten_replaced(self):
         for path in [GALLERY / 'models/index.json', GALLERY / 'stories.json']:
-            before, after = baseline(path), load(path)
+            before = baseline(path)
+            after = json.loads(git_bytes(WAVE6_BASE, path), object_pairs_hook=unique)
             self.assertEqual(before.keys(), after.keys())
             self.assertEqual({s for s in before if before[s] != after[s]}, WAVE5)
         for slug in WAVE5:
