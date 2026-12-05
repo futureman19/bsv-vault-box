@@ -14,8 +14,11 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-from gallery_remakes import WAVES, wave_args, wave
-wave_args(parser)
+from gallery_remakes import WAVES, wave
+selector = parser.add_mutually_exclusive_group()
+selector.add_argument('--number', type=int, choices=sorted(WAVES))
+for number in WAVES:
+    selector.add_argument(f'--remake-wave-{number}', dest='number', action='store_const', const=number)
 parser.add_argument('--review', type=Path)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
@@ -182,6 +185,30 @@ with sync_playwright() as p:
     print('PASS six ordered showcase links and thumbnails, exact dialog artwork, deep-link focus/Escape, invalid hash, hashchange with filters')
     print('PASS homepage links, homepage mobile/desktop overflow and gallery navigation')
     assert not errors, errors
+    # Inject faults in isolated pages; normal-path HTTP checks above stay strict.
+    for catalog in ('stories.json', 'models/index.json', 'manifest.json'):
+        fault = browser.new_page(viewport={'width': 390, 'height': 844})
+        failures = []
+        fault.on('pageerror', lambda error: failures.append(str(error)))
+        fault.route('**/assets/gallery/' + catalog, lambda route: route.fulfill(status=503, body='Unavailable'))
+        fault.goto(url + '/gallery.html#italy')
+        if catalog == 'manifest.json':
+            fault.locator('#load-retry').wait_for()
+            assert fault.locator('.design').count() == 0
+        else:
+            fault.locator('#viewer[open]').wait_for()
+            assert fault.locator('.design').count() == 201
+            assert fault.locator('#story-title').inner_text() == 'Design notes unavailable'
+            assert fault.locator('#story-sources').is_hidden()
+            fault.locator('#full-image').evaluate('i=>i.decode()')
+            fault.get_by_text('3D unavailable — rendered model poster.', exact=True).wait_for()
+            fault.locator('#model-host img').evaluate('i=>i.decode()')
+            assert not fault.locator('#model-host canvas').count()
+            fault.keyboard.press('Escape'); fault.locator('#search').fill('italy')
+            assert fault.locator('.design:visible').count() == 1
+        assert not failures, failures
+        fault.close()
+    print('PASS missing story/model catalogs preserve searchable artwork and poster; missing manifest retains retry')
     browser.close()
 server.shutdown()
 report = {'result': 'PASS', 'designs': 201, 'imagesDecoded': loaded, 'browserErrors': errors, 'screenshots': sorted(p.name for p in args.output.glob('*.png'))}

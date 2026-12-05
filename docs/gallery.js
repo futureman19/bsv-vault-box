@@ -51,10 +51,13 @@
     const response = await fetch('assets/gallery/manifest.json');
     if (!response.ok) throw new Error('Collection unavailable');
     const { entries } = await response.json();
+    // The manifest owns the art grid. Missing supplementary records must not
+    // hide it or authorize a version-unmatched story or interactive model.
     const [stories, models] = await Promise.all(['stories.json', 'models/index.json'].map(async path => {
-      const result = await fetch('assets/gallery/' + path);
-      if (!result.ok) throw new Error('Design catalog unavailable');
-      return result.json();
+      try {
+        const result = await fetch('assets/gallery/' + path);
+        return result.ok ? (await result.json()) ?? {} : {};
+      } catch { return {}; }
     }));
     function showStory(entry) {
       unmount?.();
