@@ -16,7 +16,10 @@ MANIFEST = 'docs/assets/gallery/manifest.json'
 # new inputs: their identity is pinned directly in the native evidence ledger.
 from wave5_promotions import IDS as WAVE5_IDS, BASE as WAVE5_BASE, MODEL_REF as WAVE5_MODEL_REF
 
+from wave7_release import BASE as WAVE7_BASE, CALLS as WAVE7_CALLS
+
 WAVES = {
+    7: (WAVE7_BASE, None, set(WAVE7_CALLS)),
     6: ('9aa2b9a80e752d1d2bbdadb0a848b06e5dd29806', '42ee39658cc03815352ff45b4350c5852fc37854',
         set('italy latvia libya lithuania luxembourg mali mauritania mauritius nauru nicaragua'.split())),
     5: (WAVE5_BASE, WAVE5_MODEL_REF, WAVE5_IDS),
@@ -75,6 +78,9 @@ def wave(write=False, number=1, dry_run=False, require4k=True):
     if not __debug__:
         raise RuntimeError('Gallery gates require Python assertions (no -O)')
     base, checkpoint, ids = WAVES[number]
+    if number == 7:
+        from wave7_release import gate
+        return gate(apply=write and not dry_run)
     if number == 6:
         from wave6_promotions import gate
         return gate(apply=write and not dry_run)

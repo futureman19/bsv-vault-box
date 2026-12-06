@@ -64,6 +64,13 @@ def run(write=False):
                 ledger = json.loads(blob(ref, f'evidence/remake-wave-{wave}/model-ledger.json'))
                 require(len(ledger) == len(slugs) and {r['id'] for r in ledger} == slugs, f'Wave {wave} audit roster mismatch')
                 audited.update({r['id']: (ref, r) for r in ledger})
+            wave7 = load(ROOT / 'evidence/remake-wave-7/accepted.json')
+            require(len(wave7) == 9 and {r['id'] for r in wave7} == set('atlantic-ocean niger oman senegal southern-ocean suriname tunisia tuvalu uganda'.split()), 'Wave 7 roster')
+            for r in wave7:
+                slug = r['id']; v = slug + ('-v3' if slug == 'uganda' else '-v2')
+                require(r['version'] == v, 'Wrong approved version')
+                prefix = 'preview/' + v + '/'; path = prefix + slug + '.glb'
+                audited[slug] = (r['commit'], dict(glb=dict(path=path, sha256=r['embedded_glb_sha256'], bytes=len(blob(r['commit'], path))), poster=dict(path=prefix+'poster.png', sha256=r['source_poster_sha256'])))
             for item in public:
                 slug = item['id']
                 require(re.fullmatch(r'[a-z0-9-]+', slug), slug)
@@ -73,8 +80,9 @@ def run(write=False):
                 remake = source.startswith('preview/')
                 if slug in audited:
                     commit, record = audited[slug]
-                    path = f'preview/{slug}-v2/{slug}.glb'
-                    png = f'preview/{slug}-v2/poster.png'
+                    version = slug + ('-v3' if slug == 'uganda' else '-v2')
+                    path = f'preview/{version}/{slug}.glb'
+                    png = f'preview/{version}/poster.png'
                     require(record['glb']['path'] == path and record['poster']['path'] == png, 'Audit source mismatch: ' + slug)
                     png_hash = sha(blob(commit, png))
                     require(png_hash == record['poster']['sha256'], 'Audit poster mismatch: ' + slug)
@@ -112,7 +120,7 @@ def run(write=False):
                 index[slug] = dict(sha256=digest, src=prefix+'.glb', design_version=folder.split('/')[-1], bytes=len(data),
                                    poster=prefix+'.jpg', poster_sha256=sha(poster), source_commit=commit, source_path=path,
                                    poster_source_path=poster_path)
-                if slug in WAVE6:
+                if slug in WAVE6 or any(r['id'] == slug for r in wave7):
                     # Closed camera and open-distance increase from the pinned preview/viewer.js.
                     position = [-3.85, 6.55, 6.05] if slug == 'nicaragua' else [-5, 3.7, 7]
                     index[slug]['camera'] = dict(position=position, open_distance_gain=.30 if slug == 'nicaragua' else .15)

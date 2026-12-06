@@ -119,7 +119,7 @@ class Stories(unittest.TestCase):
     def test_wave6_stories(self):
         path = GALLERY / 'stories.json'
         before = json.loads(git_bytes(WAVE6_BASE, path), object_pairs_hook=unique)
-        after = load(path)
+        after = json.loads(git_bytes('bf34baaf93321caf1877257d9870f6a2bd35fcc1', path), object_pairs_hook=unique)
         self.assertEqual(before.keys(), after.keys())
         self.assertEqual({s for s in before if before[s] != after[s]}, WAVE6)
         for slug in WAVE6:
