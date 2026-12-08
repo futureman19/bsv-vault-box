@@ -12,6 +12,7 @@ Prerequisites: `npm ci` in `vault/`, and the native compiler at `vault/node_modu
 node compile.js    # COMPILE OK -> artifacts/qps2box.json  templateBytes 36803  abi move,claim  netCalls 0
 node vectors.js    # SUMMARY positives 22/22 negatives 73/73 ruleChecksLocated 27/27 sabotage 38/38 alternatives 1/1 xlang 5/5 builders 3/3 -> QPS2 VECTORS PASS   (~8 min)
 node template.js   # MASKED TEMPLATE HASH ff8eac1a… -> QPS2 TEMPLATE PASS
+node collection.js --self-test   # 38/38 -> QPS2 COLLECTION SELF-TEST PASS. A collection's issuerId / collectionId / boxId(n), masked template hash and Classic pin, without recompiling; descriptors in artifacts/collections/ - design/issue42/collection-identity.md
 node measure.js    # GO/NO-GO …Qps2Box.move peak stack 855/1000 -> GO;  …Qps2Box.claim peak stack 83/1000 -> GO -> QPS2 MEASUREMENT PASS
 ```
 
