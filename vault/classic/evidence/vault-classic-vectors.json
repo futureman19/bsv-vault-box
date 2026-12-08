@@ -1,0 +1,3551 @@
+{
+ "artifact": "artifacts/vault-classic.json",
+ "flags": {
+  "rule": 853638,
+  "policy": 870366
+ },
+ "template": {
+  "artifactMd5": "a3dc1bba73b155825ac3362b32baa939",
+  "deployLockBytes": 9983,
+  "continuationLockBytes": 10046,
+  "codePartBytes": 9969,
+  "chunks": 8550,
+  "locator": {
+   "checksigVerify": [
+    2210,
+    4982,
+    7749
+   ]
+  },
+  "deployCodePartSha256": "5dba7be2ab3a11ff5bae97364fda4bb0a57da7f6d3d6d612042e1769545f99e4",
+  "continuationCodePartSha256": "c2d31a4cb0a63bad7a51a7c774ab4e768eb9c6328562012fb9b3f8b745853ba4"
+ },
+ "layout": {
+  "evidence": {
+   "artifactMd5": "60ef81e5d2e34bff430588ecaba34dd0",
+   "codeBytes": 36984,
+   "network": 117,
+   "issuerAt": 119,
+   "collectionAt": 152,
+   "boxIdAt": 185,
+   "boxIdOccurrences": 1,
+   "genesisAt": 217,
+   "genesisLen": 91,
+   "maskedTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba"
+  },
+  "contract": {
+   "codeBytes": 36984,
+   "issuerAt": 119,
+   "collectionAt": 152,
+   "boxIdAt": 185,
+   "genesisAt": 217,
+   "genesisLen": 91,
+   "canonicalGenesis": "20000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000"
+  },
+  "rows": [
+   {
+    "what": "the QPS2 artifact is the one template.js measured (md5)",
+    "ok": true
+   },
+   {
+    "what": "scryptlib codePart == evidence code region length",
+    "ok": true
+   },
+   {
+    "what": "the code region ends with the OP_RETURN separator",
+    "ok": true
+   },
+   {
+    "what": "network literal at the evidence offset",
+    "ok": true
+   },
+   {
+    "what": "issuerId literal at the evidence offset",
+    "ok": true
+   },
+   {
+    "what": "collectionId literal at the evidence offset",
+    "ok": true
+   },
+   {
+    "what": "boxId literal at the evidence offset",
+    "ok": true
+   },
+   {
+    "what": "boxId occurs exactly once in the code region",
+    "ok": true
+   },
+   {
+    "what": "the genesis-state literals are canonical zero",
+    "ok": true
+   },
+   {
+    "what": "masked template hash recomputed from the bytes == evidence",
+    "ok": true
+   },
+   {
+    "what": "contract constant code region length == evidence",
+    "ok": true
+   },
+   {
+    "what": "contract constant issuerId offset == evidence",
+    "ok": true
+   },
+   {
+    "what": "contract constant collectionId offset == evidence",
+    "ok": true
+   },
+   {
+    "what": "contract constant boxId offset == evidence",
+    "ok": true
+   },
+   {
+    "what": "contract constant genesis offset == evidence",
+    "ok": true
+   },
+   {
+    "what": "contract constant genesis block length == evidence",
+    "ok": true
+   },
+   {
+    "what": "contract constant canonical-zero block == the bytes of the artifact",
+    "ok": true
+   },
+   {
+    "what": "another Box of the collection shares the masked template hash",
+    "ok": true
+   }
+  ]
+ },
+ "qps2": {
+  "artifactMd5": "60ef81e5d2e34bff430588ecaba34dd0",
+  "maskedTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba",
+  "codeRegionBytes": 36984
+ },
+ "positives": [
+  {
+   "id": "P1",
+   "name": "mint: P2PKH-funded transaction creating the SEALED Classic box (release shape: canonical-zero constructor, state in the tail), sealNo 3, template pinned",
+   "contract": "classic",
+   "method": "mint",
+   "ok": true,
+   "state": {
+    "issuerId": "1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570",
+    "collectionId": "48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5",
+    "boxId": "ab44aef9778e395f43aa3fdb98e546a1cbdb10eea1de6f8c061380d0c61e928e",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "boxState": "0",
+    "sealNo": "3",
+    "qpsTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba",
+    "owner": "03f2dac991cc4ce4b9ea44887e5c7c0bce58c80074ab9d4dbaeb28531b7739f530",
+    "isGenesis": false
+   },
+   "stateMismatch": [],
+   "txBytes": 10214,
+   "txSha256": "ebb5e9e9f2c164ecd0ceca6e0740944883764d91f845ecad994222535bb43dc9",
+   "txid": "63079f301964c42a05d07f276717ad8f01a673b94c4d6ae063d9b84d975bb9f2",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": false,
+   "unlockChunks": null,
+   "steps": 7
+  },
+  {
+   "id": "P2",
+   "name": "transfer sealed: OWNER -> BUYER, state, sealNo and the template pin preserved",
+   "contract": "classic",
+   "method": "transfer",
+   "ok": true,
+   "state": {
+    "issuerId": "1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570",
+    "collectionId": "48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5",
+    "boxId": "ab44aef9778e395f43aa3fdb98e546a1cbdb10eea1de6f8c061380d0c61e928e",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "boxState": "0",
+    "sealNo": "3",
+    "qpsTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba",
+    "owner": "0229757774cc6f3be1d5f1774aefa8f02e50bc64404230e7a67e8fde79bd559a9a",
+    "isGenesis": false
+   },
+   "stateMismatch": [],
+   "txBytes": 20632,
+   "txSha256": "83c99062cc529dad22659c9e8db6a7d280c70ef78094b34fe960125f2e139701",
+   "txid": "29a8ea71213b07e75e59beccd76e42cfc9a92a497649e31e2d28b64141a1075c",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10340
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 6,
+   "steps": 8550
+  },
+  {
+   "id": "P3",
+   "name": "open by BUYER: SEALED -> OPENED, irreversible",
+   "contract": "classic",
+   "method": "open",
+   "ok": true,
+   "state": {
+    "issuerId": "1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570",
+    "collectionId": "48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5",
+    "boxId": "ab44aef9778e395f43aa3fdb98e546a1cbdb10eea1de6f8c061380d0c61e928e",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "boxState": "1",
+    "sealNo": "3",
+    "qpsTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba",
+    "owner": "0229757774cc6f3be1d5f1774aefa8f02e50bc64404230e7a67e8fde79bd559a9a",
+    "isGenesis": false
+   },
+   "stateMismatch": [],
+   "txBytes": 20597,
+   "txSha256": "a597c6b4c6870cb6b7cbb1e346e2031935334228f531ed5033e43923bfdd8cd0",
+   "txid": "01f450bf42cf2c95bd59b64d29014e10e0e9c1bbce56660d8702bf1e2bbf3a25",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10305
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 5,
+   "steps": 8549
+  },
+  {
+   "id": "P4",
+   "name": "transfer opened: BUYER -> OWNER",
+   "contract": "classic",
+   "method": "transfer",
+   "ok": true,
+   "state": {
+    "issuerId": "1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570",
+    "collectionId": "48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5",
+    "boxId": "ab44aef9778e395f43aa3fdb98e546a1cbdb10eea1de6f8c061380d0c61e928e",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "boxState": "1",
+    "sealNo": "3",
+    "qpsTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba",
+    "owner": "03f2dac991cc4ce4b9ea44887e5c7c0bce58c80074ab9d4dbaeb28531b7739f530",
+    "isGenesis": false
+   },
+   "stateMismatch": [],
+   "txBytes": 20631,
+   "txSha256": "0cbcf1c67b14649a43aa9ffa910ff9c2e0ada5f0ea3f0987ec4a5cdfe0d83118",
+   "txid": "2c449caf6cee247ddf3ea88b388ee50fd5dd380478f833086d1f74e70524c630",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 6,
+   "steps": 8550
+  },
+  {
+   "id": "P5",
+   "name": "upgrade of the transferred SEALED box, signed by the current owner (BUYER): ONE QPS2 output, continuation form, phase SEALED, sealNo 3 and contentRef carried, gen 0, owner := Q0, value 1000 carried whole",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "3",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84757,
+   "txSha256": "e202141bd2411781d4fb48c6876f11ec23e42b22252c52ea3550d42a12d9bf79",
+   "txid": "646513608c9d55239d0940135875b11769db2ce33dc17462ad0841a1d9917127",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "P6",
+   "name": "cross-contract: QPS2 transfer of the upgraded sealed Box (Qps2Box.move, built with vault/qps2/lib.js), Q0 -> Q1, gen 0 -> 1",
+   "contract": "qps2",
+   "method": "move",
+   "ok": true,
+   "state": {
+    "owner": "e9e1756c297bd55d9eaf2ed4a1d76a52622d5ab3e97262f9f267b76e1944ec4f",
+    "phase": "1",
+    "sealNo": "3",
+    "gen": "1",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 100038,
+   "txSha256": "8310beada9be1097e1b5174b65fd2471c39da10d4f65f26c1cf52eecb1f41445",
+   "txid": "1701d74e9480fe3b691b54cd2c5b45b5b91ab279e9c51bd57b0febb2259484f9",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 778,
+   "steps": 31619
+  },
+  {
+   "id": "P7",
+   "name": "upgrade of the OPENED box: phase mapped to QPS2 OPENED, sealNo 3 and contentRef carried, gen 0, owner := Q0",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "2",
+    "sealNo": "3",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84756,
+   "txSha256": "58f0587abbc2bbdecf3ed3914df82531fcfc71aa6bd98f3a003b812767153fd0",
+   "txid": "b4e66e112f297b19447703ba1a8333408fec8eff39cba57e2d9680e7c4d97a04",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "P8",
+   "name": "cross-contract: QPS2 transfer of the upgraded OPENED Box, Q0 -> Q1",
+   "contract": "qps2",
+   "method": "move",
+   "ok": true,
+   "state": {
+    "owner": "e9e1756c297bd55d9eaf2ed4a1d76a52622d5ab3e97262f9f267b76e1944ec4f",
+    "phase": "2",
+    "sealNo": "3",
+    "gen": "1",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 100038,
+   "txSha256": "37040b6d20fb0b29d6d0e9078350ebeda7570fb85a818f75fd15a4c8610063a8",
+   "txid": "3e5ccec1a043d8c94c6d911129d5e7f2d3590d1d9ed1bc7f79c1558d0f5081fa",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 778,
+   "steps": 31619
+  },
+  {
+   "id": "P9",
+   "name": "cross-contract: QPS2 open of the upgraded sealed Box (seal broken by the QPS2 contract), Q0 -> Q1",
+   "contract": "qps2",
+   "method": "move",
+   "ok": true,
+   "state": {
+    "owner": "e9e1756c297bd55d9eaf2ed4a1d76a52622d5ab3e97262f9f267b76e1944ec4f",
+    "phase": "2",
+    "sealNo": "3",
+    "gen": "1",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 100039,
+   "txSha256": "b079d252f23540066d9786ff741ef64823703577daf6742a096cff9c7e58e4fa",
+   "txid": "cf079679808f625d5279aa64aff0e71cdf94ff076efcdd1f9dfb194c28c76479",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 778,
+   "steps": 31619
+  },
+  {
+   "id": "P10",
+   "name": "cross-contract: QPS2 reseal continues the Classic seal number (3 -> 4), Q1 -> Q2",
+   "contract": "qps2",
+   "method": "move",
+   "ok": true,
+   "state": {
+    "owner": "d990abbeb9954a3014bdbd8cfb1f043dfe0c2c8e42ad1177bead579c09ab05f8",
+    "phase": "1",
+    "sealNo": "4",
+    "gen": "2",
+    "contentRef": "eb9c1c96a72280408d0826ad205eb22848a1625d66d70e326f6f7474eb645817",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 100039,
+   "txSha256": "31b6ef6d90efd4fdff721307ad2ee8683e6d72bc6e0da042aff6a9c6f04479be",
+   "txid": "79d53295d4cf2134dbe7bd5acd3ba3911a01031870e815080d58e1f8f0a14f5e",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 778,
+   "steps": 31619
+  },
+  {
+   "id": "P11",
+   "name": "mint in the deploy form (constructor state as literal pushes; recorded, never funded)",
+   "contract": "classic",
+   "method": "mint",
+   "ok": true,
+   "state": {
+    "issuerId": "1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570",
+    "collectionId": "48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5",
+    "boxId": "ab44aef9778e395f43aa3fdb98e546a1cbdb10eea1de6f8c061380d0c61e928e",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "boxState": "0",
+    "sealNo": "3",
+    "qpsTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba",
+    "owner": "03f2dac991cc4ce4b9ea44887e5c7c0bce58c80074ab9d4dbaeb28531b7739f530",
+    "isGenesis": true
+   },
+   "stateMismatch": [],
+   "txBytes": 10151,
+   "txSha256": "00adb170e958868bf0edbaee1b6a6e6992a50e895362c93743806b0890e8ee3d",
+   "txid": "e3c9e484768f61c28f438b68755ea3dfd7276fc42b1b2c5b7a29583e56fee09d",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    9983
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": false,
+   "unlockChunks": null,
+   "steps": 7
+  },
+  {
+   "id": "P12",
+   "name": "transfer of the deploy-form box: the contract spends it too (the state is read from the suffix)",
+   "contract": "classic",
+   "method": "transfer",
+   "ok": true,
+   "state": {
+    "issuerId": "1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570",
+    "collectionId": "48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5",
+    "boxId": "ab44aef9778e395f43aa3fdb98e546a1cbdb10eea1de6f8c061380d0c61e928e",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "boxState": "0",
+    "sealNo": "3",
+    "qpsTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba",
+    "owner": "0229757774cc6f3be1d5f1774aefa8f02e50bc64404230e7a67e8fde79bd559a9a",
+    "isGenesis": false
+   },
+   "stateMismatch": [],
+   "txBytes": 20569,
+   "txSha256": "c6801a5a578425bf0dbc47a0c82fc014e1edf9e466fdde81cffe47ec31929825",
+   "txid": "cc374cb3842c4ba120e6d583b8de7da30e0abbb22b36fd4e1ed1ccf89e24ec56",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 9983,
+     "unlockBytes": 10277
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 6,
+   "steps": 8550
+  },
+  {
+   "id": "B1",
+   "name": "upgrade of a box minted with sealNo 1 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "1",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84757,
+   "txSha256": "85c787859c2a65016e1f877737158d14bd4781f9515c31d60230f69cc89f43f8",
+   "txid": "2066138c59b440f52f24d7884d5ae1e6cc44cdfca87141f3180fd4eacfbbd8d1",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B2",
+   "name": "upgrade of a box minted with sealNo 127 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "127",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84756,
+   "txSha256": "462effcec3125f1dbe0c889129634a585e9b1d4ab5e8bf1bd53215959da58754",
+   "txid": "c32ceb563ed9e9b4ae6f43b1c80056d2e79a337ecbef74455671a696faca2549",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B3",
+   "name": "upgrade of a box minted with sealNo 128 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "128",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84760,
+   "txSha256": "07168c34e4b6cbdd8c8ce3350d2a699c606960093b287d2093eecb3d21e22899",
+   "txid": "65963fbadac8fcf71de4da833b6db2537da18745c1d146b96321debfe9f716f6",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47428
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37086,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B4",
+   "name": "upgrade of a box minted with sealNo 255 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "255",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84761,
+   "txSha256": "8a0f8474b4a1c325fdd72714c79b65e14caa2401a2a9a06765b64f006432a00a",
+   "txid": "ca0e10d49d93a7146b044a2cdebbb73b9da0a0adf2fdfc19de5239003edfe845",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47429
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37086,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B5",
+   "name": "upgrade of a box minted with sealNo 256 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "256",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84760,
+   "txSha256": "25d08034c4e712c9ac9339704ca78d764e37294d19367b7de3256ddeec3b4ec3",
+   "txid": "eb7178e1b1133758e11ad9882eaf088159e61bdb7c74005a0fd5fb9d95ff935b",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47429
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37086,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B6",
+   "name": "upgrade of a box minted with sealNo 32767 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "32767",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84759,
+   "txSha256": "9e193ed5aae61bc015185f343a25be0ece5ca1e994eac932bec76dc47cb9b783",
+   "txid": "d96a53fa5d523bbbfef6fc1f5d4764da10b104602727f3c8db4819add908f30d",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47428
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37086,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B7",
+   "name": "upgrade of a box minted with sealNo 32768 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "32768",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84764,
+   "txSha256": "b6828ee6afcc3697ccc89d31e5bf1556798ab1084cfa161438f43edffbe56a46",
+   "txid": "a2dbeb39718db7f7feb4da3335fa3f822ce26ae605852b9703dd03cb5bb680c8",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10048,
+     "unlockBytes": 47431
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37087,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B8",
+   "name": "upgrade of a box minted with sealNo 4294967295 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "4294967295",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84770,
+   "txSha256": "799b1fab2debbb7df224c03dc9afc23740fc6f477a4692f0dd9fc140954c6cff",
+   "txid": "9c14b9da8d592101324d2e3070a5bb7dde1ab05c553f516d740b8801db1e4907",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10050,
+     "unlockBytes": 47435
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37089,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B9",
+   "name": "upgrade of a box minted with sealNo 4294967296 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "4294967296",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84769,
+   "txSha256": "c00fc12c9a7f8c3f84bd16022e4bd6279a75f5bda7374b28f7821efbef0c9cbe",
+   "txid": "04f482203919f42ab94603cf03807db0185884164070a0c5eace54c2cac1029f",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10050,
+     "unlockBytes": 47434
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37089,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  },
+  {
+   "id": "B10",
+   "name": "upgrade of a box minted with sealNo 9223372036854775807 (a boundary of the seal-number encoding)",
+   "contract": "qps2",
+   "method": "upgrade",
+   "ok": true,
+   "state": {
+    "owner": "c784f59217567edb9c4099ab466601604b1feeafcaf134b3f457fca9185e8432",
+    "phase": "1",
+    "sealNo": "9223372036854775807",
+    "gen": "0",
+    "contentRef": "915417e9cab4ac7c3ab8f467cdeddd1d46e80437bcd245bf0adc6e54932fa7de",
+    "price": "0",
+    "sellerHash": "0000000000000000000000000000000000000000"
+   },
+   "stateMismatch": [],
+   "txBytes": 84779,
+   "txSha256": "91be3ef53e24a80f5adaac69224a143c346562f51861fdd5c601650a22a76b5a",
+   "txid": "7bac7ea116ba2f3324769a57f258d9f4d20677e29e862b9b251a41cc5dee6bd2",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10053,
+     "unlockBytes": 47441
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37092,
+    25
+   ],
+   "rule": "OK",
+   "policy": "OK",
+   "protected": true,
+   "unlockChunks": 7,
+   "steps": 8551
+  }
+ ],
+ "lifecycle": [
+  {
+   "line": "Classic mint -> transfer -> upgrade (SEALED) -> QPS2 transfer -> QPS2 open -> QPS2 reseal",
+   "ids": [
+    "P1",
+    "P2",
+    "P5",
+    "P6",
+    "P9",
+    "P10"
+   ],
+   "ok": true
+  },
+  {
+   "line": "Classic mint -> transfer -> open -> transfer -> upgrade (OPENED) -> QPS2 transfer",
+   "ids": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "P8"
+   ],
+   "ok": true
+  }
+ ],
+ "negatives": [
+  {
+   "id": "U01",
+   "name": "wrong pin: the Classic box was minted with another template hash",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-template-hash",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "b7cce8106d918c011064ed5f59d2208d33d83941cbd93d033d9456c37ba02ea8",
+   "txid": "73a4429a3a5b39ad55a640e88120127f26db3e83bb0aee6ea88bf467cd29b656",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8098,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8106
+   },
+   "check": "QPS2 template hash (code region, boxId slot zeroed)",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U02",
+   "name": "modified QPS2 code region (one byte of the code flipped outside the identity and genesis slots), right pin",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-template-hash",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "258ab6346ceb347db1aa659b5a45668ab27be4978f63ad285be47c2dce87ea6a",
+   "txid": "f6bf40eba502b373911dd55a1abb947a73b0546f56b75e9d115b9d298ab07b1e",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8098,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8106
+   },
+   "check": "QPS2 template hash (code region, boxId slot zeroed)",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U03",
+   "name": "boxId mismatch: the QPS2 output carries another boxId (same collection, so the same masked template hash)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-boxid",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "593c6053ca28b2ecd5e056246fc526eb5669f71414fd415dce2e62d9f7cae919",
+   "txid": "89dd07980612ab1a1d5904115a904e04dc46b708772cb58f546fe5f849d4020f",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8061,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8069
+   },
+   "check": "QPS2 boxId literal == the Classic boxId",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U04",
+   "name": "issuer mismatch, mis-pinned box: pin = the masked hash of another issuer's template; that template carries this box's boxId",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-issuer",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "e3a590d884fd2f8bbc52af85e26835ca989fb3d8c202afa513b9757a8a8641ed",
+   "txid": "5890b86539b838bc21f24cc28e9d4e359cc8a4e156d85dd21124692faf7a6017",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8035,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8043
+   },
+   "check": "QPS2 issuerId literal == the Classic issuerId",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U05",
+   "name": "issuer mismatch, right pin: the output of another issuer's template (the template hash is the second guard)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-issuer",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "767167bb57f27b18f134b09726a176a9c576e0a83cf2683d57933f96792c488b",
+   "txid": "83777c50b1d0758d7e8560898d87f81b0d83949a0fe717d955e03ef408246ebd",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8035,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8043
+   },
+   "check": "QPS2 issuerId literal == the Classic issuerId",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U06",
+   "name": "collection mismatch, mis-pinned box: pin = the masked hash of another collection's template",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-collection",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "88064a13dea8fce001adf00e7f770ce4ca119beb8b0b1e3e943f5ca932ba048b",
+   "txid": "3c1e27ba0cb01586583fa230b1ca97dc59f657eb0719451ca506ba2cce0b0dac",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8048,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8056
+   },
+   "check": "QPS2 collectionId literal == the Classic collectionId",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U07",
+   "name": "collection mismatch, right pin (second guard: the template hash)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-collection",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "54aa523321b7e0580284c0ce92140f8478d5001f63a1666c613e466626d9530f",
+   "txid": "a3decbab263bc295b6db50e7c90bdc7534535c18d2b9b1ea37198e4c5f10f972",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8048,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8056
+   },
+   "check": "QPS2 collectionId literal == the Classic collectionId",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U08",
+   "name": "non-canonical genesis literals, mis-pinned box: pin = the masked hash of the OWNER-LITERAL shape (first owner key ID in the code region)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-genesis-zero",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "8b65ec7b8b0a21089b476666a79140f0c4c3db9daabd6b5a64eb0a25cf776203",
+   "txid": "8c4f59005718d50ec3e455fe391817e7c338b219f7aac3e95b2e59b3d99c4055",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8073,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8081
+   },
+   "check": "QPS2 genesis literals canonical zero",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U09",
+   "name": "non-canonical genesis literals, right pin: the owner-literal shape (second guard: the template hash)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-genesis-zero",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "594cb3d441cc54dec22b8d73a7c1412ffcc7a8f83d8793a53dcdf170f150af4a",
+   "txid": "1097e022a2206e7bb8b23a79f21c9d3d4fec95c389959e5a5989b0d8165b6921",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8073,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8081
+   },
+   "check": "QPS2 genesis literals canonical zero",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U10",
+   "name": "zero QPS2 owner key ID (witness and tail)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-owner-nonzero",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84758,
+   "txSha256": "0c90d679c653901a20dbee4c69da93fe997f89af7ee9a0ab764911e2f3d9e8ae",
+   "txid": "79c965c68b62644478075eeba37a789a5ef8bbd591ce1abe5c064ca6d3bb1c12",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 7779,
+    "opcode": "OP_VERIFY",
+    "steps": 7787
+   },
+   "check": "upgrade: QPS2 owner key ID != 0",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U11",
+   "name": "script length: the QPS2 DEPLOY form as the upgrade output (genesis tail, not a continuation)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-script-length",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84595,
+   "txSha256": "46701a3158ad93fbeed8129fd7c2dcb24e620db65e8e19e61169511cf33f7688",
+   "txid": "cb4eef273f91358788fc17345f2c0a64afcf3979b8d36babf55deaa3b24d3c66",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47346
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37004,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+    "pc": 8022,
+    "opcode": "OP_NUMEQUALVERIFY",
+    "steps": 8030
+   },
+   "check": "QPS2 script length",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U12",
+   "name": "script length: the QPS2 script truncated by one byte",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-script-length",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84754,
+   "txSha256": "c0dc2ac69ba5d99495607a82ab222bfab685e24fc8e6f3b9ab4f5c03b588f647",
+   "txid": "f43e10dc3f733c0d3e305572738c9e8574121e1932f7b4e15c107229fb5ee782",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47425
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37084,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+    "pc": 8022,
+    "opcode": "OP_NUMEQUALVERIFY",
+    "steps": 8030
+   },
+   "check": "QPS2 script length",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U13",
+   "name": "script length: one byte appended to the QPS2 script",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-script-length",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84759,
+   "txSha256": "6f9dfbb1ecc4c97a9736e9dc379489b5fcaea53f88186712419249b20c1685a7",
+   "txid": "39085e376a372d4b2594f88f4930371422f432ec95d7cf2c3ba5f0fd75fbc40b",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37086,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+    "pc": 8022,
+    "opcode": "OP_NUMEQUALVERIFY",
+    "steps": 8030
+   },
+   "check": "QPS2 script length",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U14",
+   "name": "witnessed key ID (Q1) differs from the owner in the tail (Q0)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-owner-phase",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "0ca7842e44f9551d0603639ca1e7d3842281b8c7c827f21555a793e40fd1ee32",
+   "txid": "41e0c29d3d66e2e25ede9e8ac5a2e949b6e929311f59e0cb80600f48c901e423",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8136,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8144
+   },
+   "check": "QPS2 tail: owner key ID == qpsOwner and the phase mapping",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U15",
+   "name": "phase mapping: an OPENED Classic box upgraded with phase SEALED in the tail",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-owner-phase",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84758,
+   "txSha256": "745a9a6304dcd123c5acc83b27a65b825eaf816456898ef841d8305192ddd60e",
+   "txid": "774404cf3eddd6e03915c20e598aeab7cefa60a6782abca92199c6b0c8ad2a62",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8136,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8144
+   },
+   "check": "QPS2 tail: owner key ID == qpsOwner and the phase mapping",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U16",
+   "name": "phase mapping: a SEALED Classic box upgraded with phase OPENED in the tail",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-owner-phase",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84758,
+   "txSha256": "a195f6f9f0052eaac9262b9af1f8e87dab963dd6fcf0418ac1b52a754ea29fae",
+   "txid": "85de602046028a44524a45ba5167bc61978206b4aa5924c89dfdb6b20881f753",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8136,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8144
+   },
+   "check": "QPS2 tail: owner key ID == qpsOwner and the phase mapping",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U17",
+   "name": "sealNo not carried (Classic 3, tail 4)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-sealno",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "27062237242adc1d19f519880fce06e316b7fd294aefa46f4aeb2589e4b9f290",
+   "txid": "f6f68c8c805cb43df5cdc2e16459e0b7aaf95f7532f83416d6ac73c4794c9607",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8150,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8158
+   },
+   "check": "QPS2 tail: sealNo carried",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U18",
+   "name": "contentRef not carried (another manifest hash in the tail)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-contentref",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84758,
+   "txSha256": "81739b3447b8266020e59423257a50da0ace933a87130391d7765bc9e889c302",
+   "txid": "a389fb4f3cd1b32522d3408b2014933ed206699ff67b747e6dbcac6a7c174f0d",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8183,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8191
+   },
+   "check": "QPS2 tail: contentRef carried",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U19",
+   "name": "gen 1 in the tail (not a genesis)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-gen-zero",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "5b7ac91491fd3fffa800a5df3c26a625983125b04e1099bd7da4c5f437ef6267",
+   "txid": "85fdb94666711e7f32a0ee32cb65dcf6804bd983f580482d28fdb8dcbcb6fd29",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8164,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8172
+   },
+   "check": "QPS2 tail: gen 0",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U20",
+   "name": "a listed Box in the tail (price 700, sellerHash set): the price encoding lengthens the tail, so the length check is the first guard and the unlisted rule the second",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-script-length",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84760,
+   "txSha256": "d4646efb08c7a864b240a0b8f42b41e367930a56b87555cdb2eb2bc9ccc84c98",
+   "txid": "870aab57d4c887251c77ccf8828f5a8924a11a010897708f391b6f1a53cf1dba",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47428
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37086,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+    "pc": 8022,
+    "opcode": "OP_NUMEQUALVERIFY",
+    "steps": 8030
+   },
+   "check": "QPS2 script length",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U21",
+   "name": "sellerHash set while price is 0",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-tail-canonical",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "81c4ab2a64fd390b45af6b0cab4844d67acb0b67fe65a2f788fbaef8ac97325e",
+   "txid": "8546247aaf609239a0251b5576fc2007cf44368aaa5bc656cdb974aace4b2c64",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8223,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8231
+   },
+   "check": "QPS2 tail: unlisted (price 0, sellerHash 0), state length, version",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U22",
+   "name": "state tail format version 01",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-tail-canonical",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84758,
+   "txSha256": "94bbedb1fb1d241e8c9339bb3c19481e8a77cc344bdc63350ed9d1708ffc2275",
+   "txid": "9d63971e721e8ad799deb71c52cb9db795643071c3ab68475fb7be4e6e789a1c",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8223,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8231
+   },
+   "check": "QPS2 tail: unlisted (price 0, sellerHash 0), state length, version",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U23",
+   "name": "state length field of the tail off by one",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "qps-tail-canonical",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "631945f8c7f17702c4ea05de12c0f85b27f83c89539ee7048d18b9fa79f04fa2",
+   "txid": "c189efa244ef63c3774050087f02b492bdfac1c86716282a64f7e84da933cb2b",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 8223,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 8231
+   },
+   "check": "QPS2 tail: unlisted (price 0, sellerHash 0), state length, version",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U24",
+   "name": "Classic box with sealNo 0 (constructed state) cannot be upgraded",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "upgrade-sealno-min",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84758,
+   "txSha256": "b07b014f16c46b69fa80e6e48b07c1d2004d034b6237b95b07f5a2d5435ad26f",
+   "txid": "093b158b89da8acecd9171068bf43b054e9a8e728549e74a004fe50dc2bb5e95",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 7767,
+    "opcode": "OP_VERIFY",
+    "steps": 7775
+   },
+   "check": "upgrade: sealNo >= 1",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U25",
+   "name": "Classic box without a content commitment (minted with contentRef 0)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "upgrade-contentref",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "f564805e271f4cb65ca6e7f94273ce4891fe06f78605b979add85663ba7e10d7",
+   "txid": "1b72e02e212ffddf4f066f85b3b5a18174b316b9b98acfc3cf3ab03c2d6d6cee",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 7773,
+    "opcode": "OP_VERIFY",
+    "steps": 7781
+   },
+   "check": "upgrade: contentRef != 0",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U26",
+   "name": "Classic box in unknown state 2 (constructed)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "upgrade-boxstate",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "d08a6dafcf932132523c3ff2d88a385f6bd89f1ca4c05087c28eeb75ffbb5674",
+   "txid": "f0dbf516b8266eca6cf6606cbe7d657ae065298562bbbc270fb6fa5c579ab71d",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 7762,
+    "opcode": "OP_VERIFY",
+    "steps": 7770
+   },
+   "check": "upgrade: boxState is SEALED or OPENED",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U27",
+   "name": "upgrade without the owner signature: signed by another key",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "sig-upgrade",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "ab5c26f0191a82f6389412154d73768ab1607f818b7fd2c0611bb394bde12401",
+   "txid": "c06b866a453d28669986479054280eb9de29b3b3165d6b92edf4220297821e26",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+    "pc": 7749,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 7757
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U28",
+   "name": "upgrade with an empty signature (also rejected by the non-empty-signature replacement the sabotage child compiles)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "sig-upgrade",
+   "redundant": true,
+   "gate": null,
+   "txBytes": 84685,
+   "txSha256": "5dacb9f623434acd2bf59387302298cc3dbff4086ae69ec1dfab0c4861ca6278",
+   "txid": "353d3eb5e5714d89f0a4217e7e4be08bd70d43a3ed2205651388a5846f2e8b2b",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47355
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+    "pc": 7749,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 7757
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U29",
+   "name": "former owner (OWNER) upgrades the box after transferring it to BUYER",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "sig-upgrade",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "befedc6c9fd5c92a0dcbae5cf998b08d91d84c8681d0a3b315f6180571195def",
+   "txid": "5e52aab5a010c5824d0b190fca55d18d305220f2f2f2ad06c97609c60761b0f4",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+    "pc": 7749,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 7757
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U30",
+   "name": "two QPS2 outputs (999 + 1 sats)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "outputs-upgrade",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 121854,
+   "txSha256": "580c1dc75904e6e74d70f025d0f367d91023d3ab5b94f087d151d337f4e6b3a3",
+   "txid": "f778f1e3ae1e614049cfb81f1ee5a3ae72b124195921eae1255cee70abfd11d3",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8551
+   },
+   "check": "outputs rebuild (hashOutputs) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U31",
+   "name": "value not preserved: the QPS2 output carries 999 of 1000 sats, the rest paid into the change output",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "outputs-upgrade",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "540ac521684da4769ecb4f561c32be965486bf5ba33e29749116cb3aee419c33",
+   "txid": "77c7bcd8cda36309a2b560f23e1a589fface0cd6918372643b05c5cd12c5ed9e",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8551
+   },
+   "check": "outputs rebuild (hashOutputs) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U32",
+   "name": "the QPS2 output plus an extra P2PKH output of 1 sat",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "outputs-upgrade",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84791,
+   "txSha256": "cd65ce4ff95e8bc822fe5914cbc67f5f3a16bb2f472860610d67b63a9d10599d",
+   "txid": "0526bdaddb37d7d1e10c3b9a54fb5fc22106ac41852ba2cc338784492b51f248",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8551
+   },
+   "check": "outputs rebuild (hashOutputs) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U33",
+   "name": "fee change output 1 sat larger than the change amount the contract rebuilds from its witness",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": "outputs-upgrade",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84758,
+   "txSha256": "0f8fc7fc598174958722ea34da8477cf82b2b39c23d191d447f8885a7f9834d4",
+   "txid": "a6f7148a960905159e2f37cb785595e35eb7076c241d2a3275551002c807fa31",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8551
+   },
+   "check": "outputs rebuild (hashOutputs) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U34",
+   "name": "the upgrade transaction presented through transfer (selector confusion: another argument order)",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": null,
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "b3012a9f88bf19d1f28ba3c3426cb09b328fa2e43b5b43c32d13eda6152962e6",
+   "txid": "6aa934f7bfcd8fc10545be1397b61c018f196cd1f5dc97ee0bf153dc57f1d327",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_SIG_DER_INVALID_FORMAT",
+    "pc": 2210,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 2218
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of transfer",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U35",
+   "name": "a transfer transaction presented through upgrade (selector confusion: fewer witness items than upgrade reads)",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": null,
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20630,
+   "txSha256": "648082495352c804b5adfd7a35e39bbf9efb15dd3c5660e9bf26b6bd079921bf",
+   "txid": "7d3da0bec137f983fd0fca996f1a4d6a77d870ba622a87582e652f6d51680145",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_INVALID_STACK_OPERATION",
+    "pc": 7746,
+    "opcode": "OP_PICK",
+    "steps": 7753
+   },
+   "check": "witness argument access before the signature check of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U36",
+   "name": "preimage tampered: input value rewritten",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": null,
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "86cefd31a9856aeb525b019e4019f47c3e776cdfa9e58769cc1b3c9b092507a1",
+   "txid": "96f1708610ed624906bfcba91f7fa5e0463814eb33da59bffa9c7f986628c3d8",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 7642,
+    "opcode": "OP_VERIFY",
+    "steps": 7650
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U37",
+   "name": "preimage tampered: sighash type 01 instead of 41",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": null,
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "ed4c03ba5c6756ef76c9f2aabbcabee5d5bfcecafe02716f277f19fa35f64cdb",
+   "txid": "e52f48fa5e4af4dba10b4d15100743afe284187f2f0eb8cfed07fd02c7dd442f",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 7642,
+    "opcode": "OP_VERIFY",
+    "steps": 7650
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U38",
+   "name": "preimage tampered: nVersion 1 inside the preimage",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": null,
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84757,
+   "txSha256": "7f646aa6afac83d379ff647b7a0b1540610703e14d6ec3924aed86c47dc4e88d",
+   "txid": "45d9847f17c0e2ff42c69059d3a4119565046ca479ede80818148a058dc958ab",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47427
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 7642,
+    "opcode": "OP_VERIFY",
+    "steps": 7650
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding) of upgrade",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U39",
+   "name": "surplus stack item: accepted at rule flags, rejected by CLEANSTACK",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": null,
+   "redundant": false,
+   "gate": "SCRIPT_ERR_CLEANSTACK",
+   "txBytes": 84759,
+   "txSha256": "27b6de004b15404e5c357467b8a6192bd32438b4578433025e6b52251752ade2",
+   "txid": "eac56243492be1acc5c3e9da0954c86f96a862f9319726e29befa75500538927",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47428
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": true,
+    "error": null,
+    "pc": null,
+    "opcode": null,
+    "steps": null
+   },
+   "policy": {
+    "success": false,
+    "error": "SCRIPT_ERR_CLEANSTACK"
+   },
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U40",
+   "name": "non-minimal push: accepted at rule flags, rejected by MINIMALDATA",
+   "method": "upgrade",
+   "selector": 2,
+   "sabotage": null,
+   "redundant": false,
+   "gate": "SCRIPT_ERR_MINIMALDATA",
+   "txBytes": 84759,
+   "txSha256": "ea1fde0faef9eb936364d8f2050e7b330b558b5cc1f3778f057bb3a992986536",
+   "txid": "0ca7aba470c5ae72c85de2ef9d40c2fe31849caf90f2a86974f6b4d092574bc5",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47428
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": true,
+    "error": null,
+    "pc": null,
+    "opcode": null,
+    "steps": null
+   },
+   "policy": {
+    "success": false,
+    "error": "SCRIPT_ERR_MINIMALDATA"
+   },
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "U41",
+   "name": "unknown public-method selector 3",
+   "method": "selector 3",
+   "selector": 3,
+   "sabotage": null,
+   "redundant": false,
+   "gate": null,
+   "txBytes": 84756,
+   "txSha256": "a022a3ab3fa024ede800a4032acc556ae559a16cc1cef9126260993ebf8c8076",
+   "txid": "692008e6da1ad5fb9a3b1fb176c0d44926ec3c43bb99ada92e9b9ee53140aa5d",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    37085,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8551
+   },
+   "check": "dispatch: no public method for selector 3 (the trailing result is false)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L01",
+   "name": "transfer signed by a non-owner",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": "sig-transfer",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20630,
+   "txSha256": "1ed8ebee63deab171962a2a86d53761307738e689bc5a38df5dc50e1fbadb8fc",
+   "txid": "f2546efdb4e7d328dd4cec4332735b580cd22bccc91ad66e4f603a4a71eaa557",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+    "pc": 2210,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 2217
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of transfer",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L02",
+   "name": "open signed by a non-owner",
+   "method": "open",
+   "selector": 1,
+   "sabotage": "sig-open",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20597,
+   "txSha256": "c79e41c893b188460e7d16147c1e2f0b6ec630622aaaf685c312c4592ab6557d",
+   "txid": "0d00f3d86ae443b336e47aff307d8f6ff3d7c0b418e70d3f69413404f07013a0",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10306
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+    "pc": 4982,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 4988
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of open",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L03",
+   "name": "former owner (OWNER) transfers after transferring to BUYER",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": "sig-transfer",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20631,
+   "txSha256": "428ce756a95a119def61f8c6b4180bda6307304734e739821d68c313525b8a8f",
+   "txid": "1dcd525f695f8a9efda3860623a41e103cc6698cc43cc8964f31eaca03f5569c",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+    "pc": 2210,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 2217
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of transfer",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L04",
+   "name": "former owner (OWNER) opens after transferring to BUYER",
+   "method": "open",
+   "selector": 1,
+   "sabotage": "sig-open",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20597,
+   "txSha256": "e817bd7fdaa261d690708478d1463550b5f3bee96a41ea8e1d0463fddb738f95",
+   "txid": "bbac32c8aa6f598a656b146e346a07dffa7ac03282ac3861c438ab5e6542f487",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10305
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+    "pc": 4982,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 4988
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of open",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L05",
+   "name": "open twice",
+   "method": "open",
+   "selector": 1,
+   "sabotage": "open-phase",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20597,
+   "txSha256": "2eccd4f2cc9fb2a95386c46c7f65121a7e142197ed5078a7d9b36c1e5f70f24b",
+   "txid": "8383b37b615f572b8342efd3f0a434de7337a857f4d469d80a44b9393b9c18b2",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10305
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+    "pc": 4986,
+    "opcode": "OP_NUMEQUALVERIFY",
+    "steps": 4992
+   },
+   "check": "open: boxState == SEALED",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L06",
+   "name": "reseal by a tampered transfer (successor boxState SEALED of an opened box)",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": "outputs-transfer",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20630,
+   "txSha256": "9e039ea6769515aa114874b6fcbbb493874a57038c3a1d9f4dff89ffaadaacdb",
+   "txid": "b8b25e2191983a331636b6fe0a9ef137da4361c7fb067dd0e74cf05011380fc5",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8550
+   },
+   "check": "outputs rebuild (hashOutputs) of transfer",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L07",
+   "name": "transfer that rewrites the template pin in the successor",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": "outputs-transfer",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20631,
+   "txSha256": "1159c554efa71e1a572ea1e4f384c0443e35c356d70a11c8d6e735fb7cb9c68e",
+   "txid": "9cf7e5153c5e5d8ec9c184fa85fb21584c8d3c77add462457408d4ebbf4b3500",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10340
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8550
+   },
+   "check": "outputs rebuild (hashOutputs) of transfer",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L08",
+   "name": "transfer that rewrites sealNo in the successor (3 -> 4)",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": "outputs-transfer",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20630,
+   "txSha256": "3bdb141fc0b2af797bb83d945612103fd4a240d6c7719bde7fd1368e0290695a",
+   "txid": "2fc83e06f74b0b95d336aca5936c22aa43bd8193ff651ffa1ea1f45e1077e140",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8550
+   },
+   "check": "outputs rebuild (hashOutputs) of transfer",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L09",
+   "name": "transfer with the Box value not preserved (999 sats, the rest to change)",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": "outputs-transfer",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20632,
+   "txSha256": "67b96a561871176f2095eafc32f58ee8c3d25c966130ceb6f7b775a3f8ff486f",
+   "txid": "b6eb35ad9c07f8173db52d221eee2a1cc53252e69108c0ef991df46bbc3fe434",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10340
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8550
+   },
+   "check": "outputs rebuild (hashOutputs) of transfer",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L10",
+   "name": "open with the Box value not preserved",
+   "method": "open",
+   "selector": 1,
+   "sabotage": "outputs-open",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20596,
+   "txSha256": "853aa24e1daa6801aa529c68cc532dab8bdada7335764a82c50bf7d545dd9e5f",
+   "txid": "383b49d1e460326c5278b6a8fdef241ab818a2cc0ab64a261e22a266b8dc5f83",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10305
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8549
+   },
+   "check": "outputs rebuild (hashOutputs) of open",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L11",
+   "name": "open creating a second Classic output (fan-out)",
+   "method": "open",
+   "selector": 1,
+   "sabotage": "outputs-open",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 30653,
+   "txSha256": "7480c70f7848ccb83764c1d6295ddf5e07f414a1d846989c0d6af68aebb6e0d7",
+   "txid": "8ba9ed926966b667a896eb7ac9014c6fbfa9fefdc014b29b497425d6ef06c563",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10305
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 8543,
+    "opcode": "OP_RETURN",
+    "steps": 8549
+   },
+   "check": "outputs rebuild (hashOutputs) of open",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L12",
+   "name": "transfer of a box in unknown state 2 (constructed)",
+   "method": "transfer",
+   "selector": 0,
+   "sabotage": "transfer-boxstate",
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20630,
+   "txSha256": "569ab90ba40b8d75f25deac88f702bb531f3b957183f8de7e8e0b045047b7270",
+   "txid": "281e6c60a074f49b171e2b8faed07a960afb06d1ebf08d3a49ac7e8a06201f9f",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2223,
+    "opcode": "OP_VERIFY",
+    "steps": 2230
+   },
+   "check": "transfer: boxState is SEALED or OPENED",
+   "derived": true,
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "L13",
+   "name": "a transfer transaction presented through open (selector confusion: another argument order)",
+   "method": "open",
+   "selector": 1,
+   "sabotage": null,
+   "redundant": false,
+   "gate": null,
+   "txBytes": 20631,
+   "txSha256": "288d42d3b64baec571cf58b805bd4c0d0dd4fa4e7844c34657446e2fe69b238b",
+   "txid": "3c044e3a95e90cc0565b0aa0da22d4a8925cc164e547f4cd57c2897a15570f85",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10340
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "outputLockBytes": [
+    10046,
+    25
+   ],
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_SIG_DER_INVALID_FORMAT",
+    "pc": 4982,
+    "opcode": "OP_CHECKSIGVERIFY",
+    "steps": 4989
+   },
+   "check": "owner signature (OP_CHECKSIGVERIFY) of open",
+   "ok": true,
+   "why": null
+  }
+ ],
+ "builders": [
+  {
+   "id": "H1",
+   "name": "the generalized QPS2 builder equals vault/qps2/lib.js importGenesis byte for byte on the fixture identity",
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "H2",
+   "name": "a second QPS2 boxId does not occur twice in the code region of a negative's output (the template hash alone could not tell it)",
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "H3",
+   "name": "import with a mismatched boxId: vault/qps2/lib.js refuses",
+   "ok": true,
+   "error": "import: the Classic boxId does not match the template boxId"
+  },
+  {
+   "id": "H4",
+   "name": "import with sealNo 0: vault/qps2/lib.js refuses",
+   "ok": true,
+   "error": "import: a Classic box has sealNo >= 1 and a non-zero contentRef"
+  },
+  {
+   "id": "H5",
+   "name": "import of a Classic box in an unknown phase: vault/qps2/lib.js refuses",
+   "ok": true,
+   "error": "import: a Classic box is SEALED (or OPENED), not 3"
+  },
+  {
+   "id": "H6",
+   "name": "scryptlib writes the seal number as <length><little-endian> (minimal, sign byte when the top bit is set), the encoding the contract rebuilds",
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "H7",
+   "name": "the compiled lock has the dispatch shape the locator reads (three methods, gadget, signature check, body order)",
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "H8",
+   "name": "a valid transfer, open and upgrade executes no other method's body (the locator's body boundaries are the dispatch boundaries)",
+   "ok": true,
+   "error": null
+  }
+ ],
+ "checkPcs": {
+  "qps-template-hash": [
+   8098
+  ],
+  "qps-boxid": [
+   8061
+  ],
+  "qps-issuer": [
+   8035
+  ],
+  "qps-collection": [
+   8048
+  ],
+  "qps-genesis-zero": [
+   8073
+  ],
+  "qps-owner-nonzero": [
+   7779
+  ],
+  "qps-script-length": [
+   8022
+  ],
+  "qps-owner-phase": [
+   8136
+  ],
+  "qps-sealno": [
+   8150
+  ],
+  "qps-contentref": [
+   8183
+  ],
+  "qps-gen-zero": [
+   8164
+  ],
+  "qps-tail-canonical": [
+   8223
+  ],
+  "upgrade-sealno-min": [
+   7767
+  ],
+  "upgrade-contentref": [
+   7773
+  ],
+  "upgrade-boxstate": [
+   7762
+  ],
+  "sig-upgrade": [],
+  "outputs-upgrade": [],
+  "sig-transfer": [],
+  "sig-open": [],
+  "open-phase": [
+   4986
+  ],
+  "outputs-transfer": [],
+  "outputs-open": [],
+  "transfer-boxstate": [
+   2223
+  ]
+ },
+ "sabotage": [
+  {
+   "id": "qps-template-hash",
+   "kind": "rule",
+   "vectors": [
+    "U01",
+    "U02"
+   ],
+   "removedCheckPc": [
+    8098
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-template-hash OK U01,U02 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8098"
+  },
+  {
+   "id": "qps-boxid",
+   "kind": "rule",
+   "vectors": [
+    "U03"
+   ],
+   "removedCheckPc": [
+    8061
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-boxid OK U03 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8061"
+  },
+  {
+   "id": "qps-issuer",
+   "kind": "rule",
+   "vectors": [
+    "U04",
+    "U05"
+   ],
+   "removedCheckPc": [
+    8035
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-issuer OK U04,U05 located as expected; the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck 8035"
+  },
+  {
+   "id": "qps-collection",
+   "kind": "rule",
+   "vectors": [
+    "U06",
+    "U07"
+   ],
+   "removedCheckPc": [
+    8048
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-collection OK U06,U07 located as expected; the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck 8048"
+  },
+  {
+   "id": "qps-genesis-zero",
+   "kind": "rule",
+   "vectors": [
+    "U08",
+    "U09"
+   ],
+   "removedCheckPc": [
+    8073
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-genesis-zero OK U08,U09 located as expected; the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck 8073"
+  },
+  {
+   "id": "qps-owner-nonzero",
+   "kind": "rule",
+   "vectors": [
+    "U10"
+   ],
+   "removedCheckPc": [
+    7779
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-owner-nonzero OK U10 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7779"
+  },
+  {
+   "id": "qps-script-length",
+   "kind": "rule",
+   "vectors": [
+    "U11",
+    "U12",
+    "U13",
+    "U20"
+   ],
+   "removedCheckPc": [
+    8022
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-script-length OK U11,U12,U13,U20 located as expected; every vector is still rejected by its second guard; the valid chain still passes removedCheck 8022"
+  },
+  {
+   "id": "qps-owner-phase",
+   "kind": "rule",
+   "vectors": [
+    "U14",
+    "U15",
+    "U16"
+   ],
+   "removedCheckPc": [
+    8136
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-owner-phase OK U14,U15,U16 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8136"
+  },
+  {
+   "id": "qps-sealno",
+   "kind": "rule",
+   "vectors": [
+    "U17"
+   ],
+   "removedCheckPc": [
+    8150
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-sealno OK U17 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8150"
+  },
+  {
+   "id": "qps-contentref",
+   "kind": "rule",
+   "vectors": [
+    "U18"
+   ],
+   "removedCheckPc": [
+    8183
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-contentref OK U18 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8183"
+  },
+  {
+   "id": "qps-gen-zero",
+   "kind": "rule",
+   "vectors": [
+    "U19"
+   ],
+   "removedCheckPc": [
+    8164
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-gen-zero OK U19 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8164"
+  },
+  {
+   "id": "qps-tail-canonical",
+   "kind": "rule",
+   "vectors": [
+    "U21",
+    "U22",
+    "U23"
+   ],
+   "removedCheckPc": [
+    8223
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-tail-canonical OK U21,U22,U23 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8223"
+  },
+  {
+   "id": "upgrade-sealno-min",
+   "kind": "rule",
+   "vectors": [
+    "U24"
+   ],
+   "removedCheckPc": [
+    7767
+   ],
+   "ok": true,
+   "line": "SABOTAGE upgrade-sealno-min OK U24 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7767"
+  },
+  {
+   "id": "upgrade-contentref",
+   "kind": "rule",
+   "vectors": [
+    "U25"
+   ],
+   "removedCheckPc": [
+    7773
+   ],
+   "ok": true,
+   "line": "SABOTAGE upgrade-contentref OK U25 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7773"
+  },
+  {
+   "id": "upgrade-boxstate",
+   "kind": "rule",
+   "vectors": [
+    "U26"
+   ],
+   "removedCheckPc": [
+    7762
+   ],
+   "ok": true,
+   "line": "SABOTAGE upgrade-boxstate OK U26 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7762"
+  },
+  {
+   "id": "sig-upgrade",
+   "kind": "sig",
+   "vectors": [
+    "U27",
+    "U28",
+    "U29"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE sig-upgrade OK U27,U28,U29 the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "outputs-upgrade",
+   "kind": "outputs",
+   "vectors": [
+    "U30",
+    "U31",
+    "U32",
+    "U33"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE outputs-upgrade OK U30,U31,U32,U33 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "sig-transfer",
+   "kind": "sig",
+   "vectors": [
+    "L01",
+    "L03"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE sig-transfer OK L01,L03 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "sig-open",
+   "kind": "sig",
+   "vectors": [
+    "L02",
+    "L04"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE sig-open OK L02,L04 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "open-phase",
+   "kind": "rule",
+   "vectors": [
+    "L05"
+   ],
+   "removedCheckPc": [
+    4986
+   ],
+   "ok": true,
+   "line": "SABOTAGE open-phase OK L05 located as expected; the vectors are accepted; the valid chain still passes removedCheck 4986"
+  },
+  {
+   "id": "outputs-transfer",
+   "kind": "outputs",
+   "vectors": [
+    "L06",
+    "L07",
+    "L08",
+    "L09"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE outputs-transfer OK L06,L07,L08,L09 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "outputs-open",
+   "kind": "outputs",
+   "vectors": [
+    "L10",
+    "L11"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE outputs-open OK L10,L11 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "transfer-boxstate",
+   "kind": "rule",
+   "vectors": [
+    "L12"
+   ],
+   "removedCheckPc": [
+    2223
+   ],
+   "ok": true,
+   "line": "SABOTAGE transfer-boxstate OK L12 located as expected; the vectors are accepted; the valid chain still passes removedCheck 2223"
+  }
+ ],
+ "summary": {
+  "positives": "22/22",
+  "negatives": "54/54",
+  "ruleChecksLocated": "17/17",
+  "sabotage": "23/23",
+  "layout": "18/18",
+  "harness": "8/8"
+ }
+}

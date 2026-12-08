@@ -1,0 +1,390 @@
+{
+  "suite": "QPS-01 Gate1 QpsLock vectors (v4 consume-once registry: current+target consumption)",
+  "total": 43,
+  "ok": 43,
+  "allPass": true,
+  "ruleFlags": 853638,
+  "policyFlags": 870366,
+  "txVersion": 2,
+  "lockScriptBytes": 46073,
+  "unlockScriptBytes": 71744,
+  "txBytes": 117945,
+  "positiveVerifyMs": 276,
+  "results": [
+    {
+      "name": "P1 authorized PQ migration to fresh committed key K1",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": ""
+    },
+    {
+      "name": "P2 authorized migration to committed leaf K3",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": ""
+    },
+    {
+      "name": "P3 codePart identical (verifier+boxId+sealState immutable)",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "P3 boxId committed in codePart",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "P3 state carries rotated owner K1",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "P3 state carries rotated registry root",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "P3 prior owner K0 absent from successor state",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "P4 multi-hop K0->K1->K2 authorized (registry rotates, slot1 consumed)",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": ""
+    },
+    {
+      "name": "N1 successor owner outside committed registry (re-signed)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N2 value not preserved (re-signed)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+      "expectedCause": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+      "note": ""
+    },
+    {
+      "name": "N3 extra change output (re-signed)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+      "expectedCause": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+      "note": ""
+    },
+    {
+      "name": "N4 wrong coin / changed input (sig bound to other parent)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_VERIFY",
+      "expectedCause": "SCRIPT_ERR_VERIFY",
+      "note": ""
+    },
+    {
+      "name": "N5 wrong PQ key (pk commitment mismatch)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N6 altered sig element",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N7 zeroed registry slots (root mismatch)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N8 ordinary signature alone",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_INVALID_SPLIT_RANGE",
+      "expectedCause": "SCRIPT_ERR_INVALID_SPLIT_RANGE",
+      "note": ""
+    },
+    {
+      "name": "N9 wrong sighash scope (nHashType first byte 0x01, isolated)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_VERIFY",
+      "expectedCause": "SCRIPT_ERR_VERIFY",
+      "note": ""
+    },
+    {
+      "name": "N10 missing stack item (dropped last push)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_INVALID_SPLIT_RANGE",
+      "expectedCause": "SCRIPT_ERR_INVALID_SPLIT_RANGE",
+      "note": ""
+    },
+    {
+      "name": "N11 genuine surplus item ACCEPTED at rule era (disclosed CLEANSTACK residual)",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": "post-Chronicle CLEANSTACK is not consensus; authorization stays bound to decoded values"
+    },
+    {
+      "name": "N11-policy labeled wallet-policy gate REJECTS surplus (exact cause CLEANSTACK asserted)",
+      "expectPass": true,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_CLEANSTACK",
+      "expectedCause": "SCRIPT_ERR_CLEANSTACK",
+      "note": ""
+    },
+    {
+      "name": "N24 appended item breaks ABI decode (INVALID_SPLIT_RANGE, not surplus)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_INVALID_SPLIT_RANGE",
+      "expectedCause": "SCRIPT_ERR_INVALID_SPLIT_RANGE",
+      "note": ""
+    },
+    {
+      "name": "N12 non-minimal push ACCEPTED at rule era (disclosed residual)",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": "MINIMALDATA removed by Chronicle; value-level canonicality + sighash binding still hold"
+    },
+    {
+      "name": "N12-policy wallet-policy gate REJECTS non-minimal push (exact cause MINIMALDATA asserted)",
+      "expectPass": true,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_MINIMALDATA",
+      "expectedCause": "SCRIPT_ERR_MINIMALDATA",
+      "note": ""
+    },
+    {
+      "name": "N13 altered unlocking data (newOwnerPkHash byte flip)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N14 tx mutated after signing (extra output)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_VERIFY",
+      "expectedCause": "SCRIPT_ERR_VERIFY",
+      "note": ""
+    },
+    {
+      "name": "N15 duplicate slot (target occurs twice) rejected",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N16 sealState != 0 rejected",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N17 reactivation K2->K1 after K0->K1->K2 (consumed slot) rejected",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N18 empty target slot rejected",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_VERIFY",
+      "expectedCause": "SCRIPT_ERR_VERIFY",
+      "note": ""
+    },
+    {
+      "name": "N19 slot 31 bytes rejected (length check)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N20 prior owner K0 cannot spend rotated successor (K1)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N21 second spend of same box rejected by ledger (cause prefix asserted)",
+      "expectPass": true,
+      "actual": false,
+      "ok": true,
+      "cause": "ledger second-spend 7e9ac805fd2d78c736f1db878ff99bbfdb6e3d76b8a181b0fe1dd18063341ebf:0",
+      "expectedCause": "ledger second-spend (prefix)",
+      "note": ""
+    },
+    {
+      "name": "N22 rotation to same owner key rejected (fresh key required)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_VERIFY",
+      "expectedCause": "SCRIPT_ERR_VERIFY",
+      "note": ""
+    },
+    {
+      "name": "N23 registry root mismatch (reordered slots) rejected",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N25a genesis K0->K1 authorized (current K0 + target K1 both consumed)",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": ""
+    },
+    {
+      "name": "N25b reactivation K1->K0 rejected (genesis K0 slot consumed, occ==0)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N25c K0 reuse on second distinct message rejected (prior owner after rotation)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": ""
+    },
+    {
+      "name": "N25-distinct K0 authorizations bind distinct messages/txids",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "N26 legitimate no-current-entry migration K0->K1 authorized",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": ""
+    },
+    {
+      "name": "N27 version-1 spend with fresh matching Lamport rejected (in-Script version assert)",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": "Kimi R4 finding 1"
+    },
+    {
+      "name": "N28 wrong-network (MAINNET-domain) authorization rejected on TESTNET template",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": "Kimi R4 finding 1 / Draft 0.2 §2.1"
+    },
+    {
+      "name": "P5 continuous second valid spend K1->K2 of the ACTUAL P1 successor output",
+      "expectPass": true,
+      "actual": true,
+      "ok": true,
+      "cause": null,
+      "expectedCause": null,
+      "note": "Kimi R4 finding 3"
+    },
+    {
+      "name": "N29 prior-owner K0 cannot spend the continuous K1 successor",
+      "expectPass": false,
+      "actual": false,
+      "ok": true,
+      "cause": "SCRIPT_ERR_EQUALVERIFY",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY",
+      "note": "Kimi R4 finding 3"
+    }
+  ]
+}

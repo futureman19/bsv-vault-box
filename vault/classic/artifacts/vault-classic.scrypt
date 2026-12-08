@@ -1,0 +1,106 @@
+struct __scrypt_ts_Change {  int amount;  Ripemd160 address;}
+
+contract VaultClassic {
+  const Sha256 issuerId;
+  const Sha256 collectionId;
+  const Sha256 boxId;
+  const Sha256 contentRef;
+  @state int boxState;
+  @state int sealNo;
+  @state Sha256 qpsTemplateHash;
+  @state PubKey owner;
+  bytes __scrypt_ts_ctx_hashoutputs;
+  int __scrypt_ts_ctx_value;
+  __scrypt_ts_Change __scrypt_ts_change;
+  constructor(Sha256 issuerId, Sha256 collectionId, Sha256 boxId, Sha256 contentRef, int boxState, int sealNo, Sha256 qpsTemplateHash, PubKey owner) {
+    this.issuerId = issuerId;
+    this.collectionId = collectionId;
+    this.boxId = boxId;
+    this.contentRef = contentRef;
+    this.boxState = boxState;
+    this.sealNo = sealNo;
+    this.qpsTemplateHash = qpsTemplateHash;
+    this.owner = owner;
+  }
+  public function transfer(Sig sig, PubKey nextOwner, SigHashPreimage __scrypt_ts_txPreimage, int __scrypt_ts_changeAmount, Ripemd160 __scrypt_ts_changeAddress) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_hashoutputs = SigHash.hashOutputs(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_value = SigHash.value(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_change = {__scrypt_ts_changeAmount, __scrypt_ts_changeAddress};
+    require(checkSig(sig, this.owner));
+    require(this.boxState == 0 || this.boxState == 1);
+    this.owner = nextOwner;
+    int amount = this.__scrypt_ts_ctx_value;
+    bytes outputs = this.buildStateOutput(amount) + this.buildChangeOutput();
+    require(this.__scrypt_ts_ctx_hashoutputs == hash256(outputs));
+  }
+  public function open(Sig sig, SigHashPreimage __scrypt_ts_txPreimage, int __scrypt_ts_changeAmount, Ripemd160 __scrypt_ts_changeAddress) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_hashoutputs = SigHash.hashOutputs(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_value = SigHash.value(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_change = {__scrypt_ts_changeAmount, __scrypt_ts_changeAddress};
+    require(checkSig(sig, this.owner));
+    require(this.boxState == 0);
+    this.boxState = 1;
+    int amount = this.__scrypt_ts_ctx_value;
+    bytes outputs = this.buildStateOutput(amount) + this.buildChangeOutput();
+    require(this.__scrypt_ts_ctx_hashoutputs == hash256(outputs));
+  }
+  private function intToMinLE(int n) : bytes {
+    bytes out = b'';
+    if(n < 128) {
+        out = b'01' + Utils.toLEUnsigned(n, 1);
+      } else if(n < 32768) {
+        out = b'02' + Utils.toLEUnsigned(n, 2);
+      } else if(n < 8388608) {
+        out = b'03' + Utils.toLEUnsigned(n, 3);
+      } else if(n < 2147483648) {
+        out = b'04' + Utils.toLEUnsigned(n, 4);
+      } else if(n < 549755813888) {
+        out = b'05' + Utils.toLEUnsigned(n, 5);
+      } else if(n < 140737488355328) {
+        out = b'06' + Utils.toLEUnsigned(n, 6);
+      } else if(n < 36028797018963968) {
+        out = b'07' + Utils.toLEUnsigned(n, 7);
+      } else {
+        out = b'08' + Utils.toLEUnsigned(n, 8);
+      }
+    return out;
+  }
+  public function upgrade(Sig sig, bytes qpsScript, Sha256 qpsOwner, SigHashPreimage __scrypt_ts_txPreimage, int __scrypt_ts_changeAmount, Ripemd160 __scrypt_ts_changeAddress) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_hashoutputs = SigHash.hashOutputs(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_value = SigHash.value(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_change = {__scrypt_ts_changeAmount, __scrypt_ts_changeAddress};
+    require(checkSig(sig, this.owner));
+    require(this.boxState == 0 || this.boxState == 1);
+    require(this.sealNo >= 1);
+    require(this.contentRef != b'0000000000000000000000000000000000000000000000000000000000000000');
+    require(qpsOwner != b'0000000000000000000000000000000000000000000000000000000000000000');
+    
+    
+    
+    
+    
+    
+    bytes sealNoBytes = this.intToMinLE(this.sealNo);
+    int afterSealNo = 36984 + 36 + len(sealNoBytes);
+    int stateLen = afterSealNo - 36984 + 58;
+    require(len(qpsScript) == afterSealNo + 63);
+    require(qpsScript[119 : 119 + 32] == this.issuerId);
+    require(qpsScript[152 : 152 + 32] == this.collectionId);
+    require(qpsScript[185 : 185 + 32] == this.boxId);
+    require(qpsScript[217 : 217 + 91] == b'20000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000');
+    require(sha256(qpsScript[0 : 185] + b'0000000000000000000000000000000000000000000000000000000000000000' + qpsScript[185 + 32 : 36984]) == this.qpsTemplateHash);
+    require(qpsScript[36984 : 36984 + 36] == b'0020' + qpsOwner + b'01' + Utils.toLEUnsigned(this.boxState + 1, 1));
+    require(qpsScript[36984 + 36 : afterSealNo] == sealNoBytes);
+    require(qpsScript[afterSealNo : afterSealNo + 2] == b'0100');
+    require(qpsScript[afterSealNo + 2 : afterSealNo + 35] == b'20' + this.contentRef);
+    require(qpsScript[afterSealNo + 35 : len(qpsScript)] == b'010014' + b'0000000000000000000000000000000000000000' + Utils.toLEUnsigned(stateLen, 4) + b'00');
+    int amount = this.__scrypt_ts_ctx_value;
+    bytes outputs = Utils.buildOutput(qpsScript, amount) + this.buildChangeOutput();
+    require(this.__scrypt_ts_ctx_hashoutputs == hash256(outputs));
+  }
+  function buildStateOutput(int amount) : bytes {  return Utils.buildOutput(this.getStateScript(), amount);}
+  function buildChangeOutput() : bytes {  return this.__scrypt_ts_change.amount > 0 ? Utils.buildOutput(Utils.buildPublicKeyHashScript(this.__scrypt_ts_change.address), this.__scrypt_ts_change.amount) : b'';}
+}

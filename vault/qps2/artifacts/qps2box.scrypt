@@ -1,0 +1,187 @@
+
+contract Qps2Box {
+  const int network;
+  const Sha256 issuerId;
+  const Sha256 collectionId;
+  const Sha256 boxId;
+  @state Sha256 owner;
+  @state int phase;
+  @state int sealNo;
+  @state int gen;
+  @state Sha256 contentRef;
+  @state int price;
+  @state bytes sellerHash;
+  bytes __scrypt_ts_ctx_version;
+  bytes __scrypt_ts_ctx_hashoutputs;
+  SigHashType __scrypt_ts_ctx_sighashtype;
+  int __scrypt_ts_ctx_value;
+  SigHashPreimage __scrypt_ts_ctx_preimage;
+  constructor(int network, Sha256 issuerId, Sha256 collectionId, Sha256 boxId, Sha256 owner, int phase, int sealNo, int gen, Sha256 contentRef, int price, bytes sellerHash) {
+    this.network = network;
+    this.issuerId = issuerId;
+    this.collectionId = collectionId;
+    this.boxId = boxId;
+    this.owner = owner;
+    this.phase = phase;
+    this.sealNo = sealNo;
+    this.gen = gen;
+    this.contentRef = contentRef;
+    this.price = price;
+    this.sellerHash = sellerHash;
+  }
+  public function move(int action, bytes[256] pqSig, bytes[512] pqPk, Sha256 target, Sha256 manifest, int newValue, int amount, bytes payHash160, int changeAmount, bytes changeHash160, SigHashPreimage __scrypt_ts_txPreimage) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_version = SigHash.nVersion(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashoutputs = SigHash.hashOutputs(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_sighashtype = SigHash.sigHashType(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_value = SigHash.value(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_preimage = __scrypt_ts_txPreimage;
+    require(this.__scrypt_ts_ctx_sighashtype == b'41');
+    require(this.__scrypt_ts_ctx_version == b'02000000');
+    bytes ZERO32 = b'0000000000000000000000000000000000000000000000000000000000000000';
+    require(len(this.owner) == 32 && len(this.contentRef) == 32 && len(this.sellerHash) == 20);
+    require(this.phase <= 2);
+    require(action >= 1 && action <= 8);
+    require(len(target) == 32);
+    require(target != ZERO32);
+    require(target != this.owner);
+    require(len(manifest) == 32);
+    require(len(payHash160) == 20);
+    require(changeAmount >= 0);
+    require(len(changeHash160) == 20);
+    bytes tag = b'426f7853562f51505332';
+    Sha256 M = sha256(tag + b'00' + Utils.toLEUnsigned(this.network, 1) + this.boxId + Utils.toLEUnsigned(this.gen, 8) + Utils.toLEUnsigned(action, 1) + b'00' + target + sha256(sha256(this.__scrypt_ts_ctx_preimage)));
+    bytes pkConcat = b'';
+    loop (512) : i {
+        require(len(pqPk[i]) == 32);
+        pkConcat = pkConcat + pqPk[i];
+      }
+    require(sha256(pkConcat) == this.owner);
+    loop (32) : b {
+        int v = Utils.fromLEUnsigned(M[(b) : (b) + 1]);
+        int b7 = v / 128 % 2;
+        int b6 = v / 64 % 2;
+        int b5 = v / 32 % 2;
+        int b4 = v / 16 % 2;
+        int b3 = v / 8 % 2;
+        int b2 = v / 4 % 2;
+        int b1 = v / 2 % 2;
+        int b0 = v % 2;
+        bytes s7 = pqSig[b * 8];
+        require(len(s7) == 32);
+        require(sha256(s7) == (b7 == 0 ? pqPk[16 * b] : pqPk[16 * b + 1]));
+        bytes s6 = pqSig[b * 8 + 1];
+        require(len(s6) == 32);
+        require(sha256(s6) == (b6 == 0 ? pqPk[16 * b + 2] : pqPk[16 * b + 3]));
+        bytes s5 = pqSig[b * 8 + 2];
+        require(len(s5) == 32);
+        require(sha256(s5) == (b5 == 0 ? pqPk[16 * b + 4] : pqPk[16 * b + 5]));
+        bytes s4 = pqSig[b * 8 + 3];
+        require(len(s4) == 32);
+        require(sha256(s4) == (b4 == 0 ? pqPk[16 * b + 6] : pqPk[16 * b + 7]));
+        bytes s3 = pqSig[b * 8 + 4];
+        require(len(s3) == 32);
+        require(sha256(s3) == (b3 == 0 ? pqPk[16 * b + 8] : pqPk[16 * b + 9]));
+        bytes s2 = pqSig[b * 8 + 5];
+        require(len(s2) == 32);
+        require(sha256(s2) == (b2 == 0 ? pqPk[16 * b + 10] : pqPk[16 * b + 11]));
+        bytes s1 = pqSig[b * 8 + 6];
+        require(len(s1) == 32);
+        require(sha256(s1) == (b1 == 0 ? pqPk[16 * b + 12] : pqPk[16 * b + 13]));
+        bytes s0 = pqSig[b * 8 + 7];
+        require(len(s0) == 32);
+        require(sha256(s0) == (b0 == 0 ? pqPk[16 * b + 14] : pqPk[16 * b + 15]));
+      }
+    int value = this.__scrypt_ts_ctx_value;
+    require(value >= 1 && newValue >= 1);
+    int boxValue = value;
+    bytes payout = b'';
+    if(action == 4) {
+        require(this.phase == 2);
+        require(amount >= 1);
+        require(newValue == value - amount);
+        boxValue = newValue;
+        payout = Utils.buildOutput(b'76a914' + payHash160 + b'88ac', amount);
+      } else if(action == 6) {
+        require(amount >= 1);
+        require(newValue == value + amount);
+        boxValue = newValue;
+      } else {
+        require(newValue == value);
+      }
+    if(action == 7 || action == 8) {
+        require(this.phase == 1 || this.phase == 2);
+      }
+    if(action == 1) {
+        require(this.phase == 0);
+        require(this.sealNo == 0);
+        require(this.contentRef == ZERO32);
+        require(manifest != ZERO32);
+        this.sealNo = 1;
+        this.contentRef = manifest;
+        this.phase = 1;
+      } else if(action == 3) {
+        require(this.phase == 1);
+        this.phase = 2;
+      } else if(action == 5) {
+        require(this.phase == 2);
+        require(manifest != ZERO32);
+        this.sealNo = this.sealNo + 1;
+        this.contentRef = manifest;
+        this.phase = 1;
+      } else if(action == 7) {
+        require(amount > 0);
+        this.price = amount;
+        this.sellerHash = payHash160;
+      } else if(action == 8) {
+        this.price = 0;
+        this.sellerHash = b'0000000000000000000000000000000000000000';
+      } else if(action == 2) {
+        require(this.phase == 1 || this.phase == 2);
+      }
+    require(this.gen < 0xffffffffffffffff);
+    this.owner = target;
+    this.gen = this.gen + 1;
+    bytes outputs = Utils.buildOutput(this.getStateScript(), boxValue) + payout;
+    bytes change = b'';
+    if(changeAmount > 0) {
+        change = Utils.buildOutput(b'76a914' + changeHash160 + b'88ac', changeAmount);
+      }
+    require(this.__scrypt_ts_ctx_hashoutputs == hash256(outputs + change));
+  }
+  public function claim(int action, Sha256 target, int changeAmount, bytes changeHash160, SigHashPreimage __scrypt_ts_txPreimage) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_version = SigHash.nVersion(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashoutputs = SigHash.hashOutputs(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_sighashtype = SigHash.sigHashType(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_value = SigHash.value(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_preimage = __scrypt_ts_txPreimage;
+    require(action == 9);
+    require(this.__scrypt_ts_ctx_sighashtype == b'41');
+    require(this.__scrypt_ts_ctx_version == b'02000000');
+    require(this.price > 0);
+    require(this.phase == 1 || this.phase == 2);
+    bytes ZERO32 = b'0000000000000000000000000000000000000000000000000000000000000000';
+    require(len(target) == 32);
+    require(target != ZERO32);
+    require(target != this.owner);
+    require(changeAmount >= 0);
+    require(len(changeHash160) == 20);
+    int salePrice = this.price;
+    bytes seller = this.sellerHash;
+    require(this.gen < 0xffffffffffffffff);
+    this.owner = target;
+    this.gen = this.gen + 1;
+    this.price = 0;
+    this.sellerHash = b'0000000000000000000000000000000000000000';
+    int value = this.__scrypt_ts_ctx_value;
+    require(value >= 1);
+    bytes outputs = Utils.buildOutput(this.getStateScript(), value) + Utils.buildOutput(b'76a914' + seller + b'88ac', salePrice);
+    bytes change = b'';
+    if(changeAmount > 0) {
+        change = Utils.buildOutput(b'76a914' + changeHash160 + b'88ac', changeAmount);
+      }
+    require(this.__scrypt_ts_ctx_hashoutputs == hash256(outputs + change));
+  }
+  function buildStateOutput(int amount) : bytes {  return Utils.buildOutput(this.getStateScript(), amount);}
+}

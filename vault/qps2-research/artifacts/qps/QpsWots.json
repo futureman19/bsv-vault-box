@@ -1,0 +1,48 @@
+{
+    "version": 9,
+    "compilerVersion": "1.20.0+commit.693498a",
+    "contract": "QpsWots",
+    "md5": "bc6e108877ec048043e48dc695008162",
+    "structs": [],
+    "library": [],
+    "alias": [],
+    "abi": [
+        {
+            "type": "function",
+            "name": "verifyChain",
+            "index": 0,
+            "params": [
+                {
+                    "name": "sigStart",
+                    "type": "bytes"
+                },
+                {
+                    "name": "pkEnd",
+                    "type": "bytes"
+                },
+                {
+                    "name": "msgDigest",
+                    "type": "bytes"
+                },
+                {
+                    "name": "__scrypt_ts_txPreimage",
+                    "type": "SigHashPreimage"
+                }
+            ]
+        },
+        {
+            "type": "constructor",
+            "params": [
+                {
+                    "name": "pkCommit",
+                    "type": "bytes"
+                }
+            ]
+        }
+    ],
+    "stateProps": [],
+    "buildType": "debug",
+    "file": "..\\QpsWots.scrypt",
+    "hex": "2097dfd76851bf465e8f715593b217714858bbe9570ff3bd5e33840a34e20ff0262102ba79df5f8ae7604a9830f03c7933028186aede0675a16f025dc4f8be8eec0382201008ce7480da41702918d1ec8e6849ba32b4d65b1e40dc669c31a1e6306b266c0000<pkCommit>76537a75777c557901417857795779210ac407f0e4bd44bfc207355a778b046225a7068fc59ee7eda43ad905aadbffc800206c266b30e6a1319c66dc401e5bd6b432ba49688eecd118297041da8074ce0810597956795679aa7676517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e01007e817757795679567956795679537956795479577995939521414136d08c5ed2bf3ba048afe6dcaebafeffffffffffffffffffffffffffffff006e6e9776009f636e936776687777777b757c6e5296a0636e7c947b757c6853798277527982775379012080517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f517f7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e7c7e01205279947f77545379935279930130787e527e54797e58797e527e53797e52797e57797e6b6d6d6d6d6d6d6c765779ac6b6d6d6d6d6d6c776955797682776e53947f757854947f7777777d770141885879827701209d5779827701209d5679827701209d78827701209d5679517f75007f777601007e8177609759790052799f6376a877685152799f6376a877685252799f6376a877685352799f6376a877685452799f6376a877685552799f6376a877685652799f6376a877685752799f6376a877685852799f6376a877685952799f6376a877685a52799f6376a877685b52799f6376a877685c52799f6376a877685d52799f6376a877685e52799f6376a87768765a79885979a85479876b6d6d6d6d6d6c77",
+    "sourceMapFile": ""
+}

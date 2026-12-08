@@ -1,0 +1,4756 @@
+{
+ "suite": "VAULT-0004 (BoxSV #42 / G2 slice 5, the Classic upgrade) peak-stack measurement — LOCAL Script VM only; no relay/miner-policy or node result",
+ "artifactMd5": "a3dc1bba73b155825ac3362b32baa939",
+ "deterministic": true,
+ "matchesEvidence": true,
+ "limits": {
+  "stackItems": 1000,
+  "goThreshold": 950,
+  "maxScriptElementSize": 9007199254740991,
+  "maxScriptSize": 9007199254740991
+ },
+ "sizes": {
+  "lock": {
+   "deploy": 9983,
+   "continuation": 10046,
+   "codePart": 9969,
+   "stateTail": 77,
+   "chunks": 8550,
+   "deployChunks": 8550
+  },
+  "unlock": {
+   "transfer": 10340,
+   "transferOpened": 10339,
+   "open": 10305,
+   "upgrade": 47426,
+   "upgradeOpened": 47426,
+   "upgradePushes": 7,
+   "transferPushes": 6,
+   "openPushes": 5
+  },
+  "classicInput": {
+   "transfer": 20386,
+   "open": 20351,
+   "upgrade": 57472
+  },
+  "tx": {
+   "P2": 20632,
+   "P4": 20631,
+   "P12": 20569,
+   "P3": 20597,
+   "P5": 84757,
+   "P7": 84756,
+   "B1": 84757,
+   "B2": 84756,
+   "B3": 84760,
+   "B4": 84761,
+   "B5": 84760,
+   "B6": 84759,
+   "B7": 84764,
+   "B8": 84770,
+   "B9": 84769,
+   "B10": 84779,
+   "P6": 100038,
+   "P8": 100038,
+   "P9": 100039,
+   "P10": 100039
+  },
+  "mintTx": 10214,
+  "mintTxDeployForm": 10151,
+  "qpsOutputLock": 37085
+ },
+ "runs": [
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P2",
+   "contract": "classic",
+   "method": "transfer",
+   "txBytes": 20632,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10340,
+     "unlockChunks": 6,
+     "ok": true,
+     "error": null,
+     "ops": 8550,
+     "execOps": 1761,
+     "sha256Ops": 0,
+     "unlockPeak": 6,
+     "peakStackItems": 83,
+     "peakStackBytes": 61501,
+     "truePeakStackItems": 83,
+     "truePeakStackBytes": 70984,
+     "intraOpTransientBytes": 9483,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 1984,
+      "opcode": "OP_1",
+      "executedOps": 1160,
+      "witnessItems": 6,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 1728,
+      "opcode": "OP_PICK",
+      "executedOps": 914,
+      "items": 41,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77,
+       72
+      ]
+     },
+     "checksig": {
+      "pc": 2094,
+      "depth": 43
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P4",
+   "contract": "classic",
+   "method": "transfer",
+   "txBytes": 20631,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339,
+     "unlockChunks": 6,
+     "ok": true,
+     "error": null,
+     "ops": 8550,
+     "execOps": 1764,
+     "sha256Ops": 0,
+     "unlockPeak": 6,
+     "peakStackItems": 83,
+     "peakStackBytes": 61501,
+     "truePeakStackItems": 83,
+     "truePeakStackBytes": 70984,
+     "intraOpTransientBytes": 9483,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 1984,
+      "opcode": "OP_1",
+      "executedOps": 1160,
+      "witnessItems": 6,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 1728,
+      "opcode": "OP_PICK",
+      "executedOps": 914,
+      "items": 41,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77,
+       71
+      ]
+     },
+     "checksig": {
+      "pc": 2094,
+      "depth": 43
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P12",
+   "contract": "classic",
+   "method": "transfer",
+   "txBytes": 20569,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 9983,
+     "unlockBytes": 10277,
+     "unlockChunks": 6,
+     "ok": true,
+     "error": null,
+     "ops": 8550,
+     "execOps": 1334,
+     "sha256Ops": 0,
+     "unlockPeak": 6,
+     "peakStackItems": 83,
+     "peakStackBytes": 61124,
+     "truePeakStackItems": 83,
+     "truePeakStackBytes": 70796,
+     "intraOpTransientBytes": 9672,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 1984,
+      "opcode": "OP_1",
+      "executedOps": 733,
+      "witnessItems": 6,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10142,
+       10142,
+       10142,
+       9983,
+       9969,
+       72
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 1728,
+      "opcode": "OP_PICK",
+      "executedOps": 487,
+      "items": 41,
+      "largestItems": [
+       10142,
+       10142,
+       10142,
+       10142,
+       9983,
+       9969,
+       72,
+       33
+      ]
+     },
+     "checksig": {
+      "pc": 2094,
+      "depth": 43
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P3",
+   "contract": "classic",
+   "method": "open",
+   "txBytes": 20597,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10305,
+     "unlockChunks": 5,
+     "ok": true,
+     "error": null,
+     "ops": 8549,
+     "execOps": 1773,
+     "sha256Ops": 0,
+     "unlockPeak": 5,
+     "peakStackItems": 82,
+     "peakStackBytes": 61468,
+     "truePeakStackItems": 82,
+     "truePeakStackBytes": 70952,
+     "intraOpTransientBytes": 9484,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 4756,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 5,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 4500,
+      "opcode": "OP_PICK",
+      "executedOps": 918,
+      "items": 40,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77,
+       71
+      ]
+     },
+     "checksig": {
+      "pc": 4866,
+      "depth": 42
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P5",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84757,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1831,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179144,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216229,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1724,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P7",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84756,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1834,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179145,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216230,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1727,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B1",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84757,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1838,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179144,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216229,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1731,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B2",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84756,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1831,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179144,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216229,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1724,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B3",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84760,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47428,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1836,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179153,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216239,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1729,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B4",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84761,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47429,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1836,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179154,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216240,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1729,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B5",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84760,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47429,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1836,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179154,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216240,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1729,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B6",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84759,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47428,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1843,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179153,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216239,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1736,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B7",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84764,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10048,
+     "unlockBytes": 47431,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1848,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179163,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216250,
+     "intraOpTransientBytes": 37087,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37087,
+       10207,
+       10207,
+       10207,
+       10048,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1741,
+      "items": 44,
+      "largestItems": [
+       37087,
+       37087,
+       37087,
+       37087,
+       10207,
+       10048,
+       9969,
+       79
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B8",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84770,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10050,
+     "unlockBytes": 47435,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1858,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179181,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216270,
+     "intraOpTransientBytes": 37089,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37089,
+       10209,
+       10209,
+       10209,
+       10050,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1751,
+      "items": 44,
+      "largestItems": [
+       37089,
+       37089,
+       37089,
+       37089,
+       10209,
+       10050,
+       9969,
+       81
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B9",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84769,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10050,
+     "unlockBytes": 47434,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1851,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179180,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216269,
+     "intraOpTransientBytes": 37089,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37089,
+       10209,
+       10209,
+       10209,
+       10050,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1744,
+      "items": 44,
+      "largestItems": [
+       37089,
+       37089,
+       37089,
+       37089,
+       10209,
+       10050,
+       9969,
+       81
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "B10",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84779,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10053,
+     "unlockBytes": 47441,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1868,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179208,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216300,
+     "intraOpTransientBytes": 37092,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37092,
+       10212,
+       10212,
+       10212,
+       10053,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1761,
+      "items": 44,
+      "largestItems": [
+       37092,
+       37092,
+       37092,
+       37092,
+       10212,
+       10053,
+       9969,
+       84
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P6",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100038,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22510,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2534,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22025,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P8",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100038,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22506,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2527,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22021,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P9",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100039,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22525,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2527,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22040,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "rule",
+   "flagValue": 853638,
+   "case": "P10",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100039,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22640,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2534,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22155,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P2",
+   "contract": "classic",
+   "method": "transfer",
+   "txBytes": 20632,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10340,
+     "unlockChunks": 6,
+     "ok": true,
+     "error": null,
+     "ops": 8550,
+     "execOps": 1761,
+     "sha256Ops": 0,
+     "unlockPeak": 6,
+     "peakStackItems": 83,
+     "peakStackBytes": 61501,
+     "truePeakStackItems": 83,
+     "truePeakStackBytes": 70984,
+     "intraOpTransientBytes": 9483,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 1984,
+      "opcode": "OP_1",
+      "executedOps": 1160,
+      "witnessItems": 6,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 1728,
+      "opcode": "OP_PICK",
+      "executedOps": 914,
+      "items": 41,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77,
+       72
+      ]
+     },
+     "checksig": {
+      "pc": 2094,
+      "depth": 43
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P4",
+   "contract": "classic",
+   "method": "transfer",
+   "txBytes": 20631,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10339,
+     "unlockChunks": 6,
+     "ok": true,
+     "error": null,
+     "ops": 8550,
+     "execOps": 1764,
+     "sha256Ops": 0,
+     "unlockPeak": 6,
+     "peakStackItems": 83,
+     "peakStackBytes": 61501,
+     "truePeakStackItems": 83,
+     "truePeakStackBytes": 70984,
+     "intraOpTransientBytes": 9483,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 1984,
+      "opcode": "OP_1",
+      "executedOps": 1160,
+      "witnessItems": 6,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 1728,
+      "opcode": "OP_PICK",
+      "executedOps": 914,
+      "items": 41,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77,
+       71
+      ]
+     },
+     "checksig": {
+      "pc": 2094,
+      "depth": 43
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P12",
+   "contract": "classic",
+   "method": "transfer",
+   "txBytes": 20569,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 9983,
+     "unlockBytes": 10277,
+     "unlockChunks": 6,
+     "ok": true,
+     "error": null,
+     "ops": 8550,
+     "execOps": 1334,
+     "sha256Ops": 0,
+     "unlockPeak": 6,
+     "peakStackItems": 83,
+     "peakStackBytes": 61124,
+     "truePeakStackItems": 83,
+     "truePeakStackBytes": 70796,
+     "intraOpTransientBytes": 9672,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 1984,
+      "opcode": "OP_1",
+      "executedOps": 733,
+      "witnessItems": 6,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10142,
+       10142,
+       10142,
+       9983,
+       9969,
+       72
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 1728,
+      "opcode": "OP_PICK",
+      "executedOps": 487,
+      "items": 41,
+      "largestItems": [
+       10142,
+       10142,
+       10142,
+       10142,
+       9983,
+       9969,
+       72,
+       33
+      ]
+     },
+     "checksig": {
+      "pc": 2094,
+      "depth": 43
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P3",
+   "contract": "classic",
+   "method": "open",
+   "txBytes": 20597,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 10305,
+     "unlockChunks": 5,
+     "ok": true,
+     "error": null,
+     "ops": 8549,
+     "execOps": 1773,
+     "sha256Ops": 0,
+     "unlockPeak": 5,
+     "peakStackItems": 82,
+     "peakStackBytes": 61468,
+     "truePeakStackItems": 82,
+     "truePeakStackBytes": 70952,
+     "intraOpTransientBytes": 9484,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 4756,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 5,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 4500,
+      "opcode": "OP_PICK",
+      "executedOps": 918,
+      "items": 40,
+      "largestItems": [
+       10205,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969,
+       77,
+       71
+      ]
+     },
+     "checksig": {
+      "pc": 4866,
+      "depth": 42
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P5",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84757,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1831,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179144,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216229,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1724,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P7",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84756,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1834,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179145,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216230,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1727,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B1",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84757,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1838,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179144,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216229,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1731,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B2",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84756,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10046,
+     "unlockBytes": 47426,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1831,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179144,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216229,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37085,
+       10205,
+       10205,
+       10205,
+       10046,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1724,
+      "items": 44,
+      "largestItems": [
+       37085,
+       37085,
+       37085,
+       37085,
+       10205,
+       10046,
+       9969,
+       77
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B3",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84760,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47428,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1836,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179153,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216239,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1729,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B4",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84761,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47429,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1836,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179154,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216240,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1729,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B5",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84760,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47429,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1836,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179154,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216240,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1729,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B6",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84759,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10047,
+     "unlockBytes": 47428,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1843,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179153,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216239,
+     "intraOpTransientBytes": 37086,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37086,
+       10206,
+       10206,
+       10206,
+       10047,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1736,
+      "items": 44,
+      "largestItems": [
+       37086,
+       37086,
+       37086,
+       37086,
+       10206,
+       10047,
+       9969,
+       78
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B7",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84764,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10048,
+     "unlockBytes": 47431,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1848,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179163,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216250,
+     "intraOpTransientBytes": 37087,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37087,
+       10207,
+       10207,
+       10207,
+       10048,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1741,
+      "items": 44,
+      "largestItems": [
+       37087,
+       37087,
+       37087,
+       37087,
+       10207,
+       10048,
+       9969,
+       79
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B8",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84770,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10050,
+     "unlockBytes": 47435,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1858,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179181,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216270,
+     "intraOpTransientBytes": 37089,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37089,
+       10209,
+       10209,
+       10209,
+       10050,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1751,
+      "items": 44,
+      "largestItems": [
+       37089,
+       37089,
+       37089,
+       37089,
+       10209,
+       10050,
+       9969,
+       81
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B9",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84769,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10050,
+     "unlockBytes": 47434,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1851,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179180,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216269,
+     "intraOpTransientBytes": 37089,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1171,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37089,
+       10209,
+       10209,
+       10209,
+       10050,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1744,
+      "items": 44,
+      "largestItems": [
+       37089,
+       37089,
+       37089,
+       37089,
+       10209,
+       10050,
+       9969,
+       81
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "B10",
+   "contract": "classic",
+   "method": "upgrade",
+   "txBytes": 84779,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 10053,
+     "unlockBytes": 47441,
+     "unlockChunks": 7,
+     "ok": true,
+     "error": null,
+     "ops": 8551,
+     "execOps": 1868,
+     "sha256Ops": 1,
+     "unlockPeak": 7,
+     "peakStackItems": 84,
+     "peakStackBytes": 179208,
+     "truePeakStackItems": 84,
+     "truePeakStackBytes": 216300,
+     "intraOpTransientBytes": 37092,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 7523,
+      "opcode": "OP_1",
+      "executedOps": 1178,
+      "witnessItems": 7,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37092,
+       10212,
+       10212,
+       10212,
+       10053,
+       9969
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 8348,
+      "opcode": "OP_PICK",
+      "executedOps": 1761,
+      "items": 44,
+      "largestItems": [
+       37092,
+       37092,
+       37092,
+       37092,
+       10212,
+       10053,
+       9969,
+       84
+      ]
+     },
+     "checksig": {
+      "pc": 7633,
+      "depth": 44
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P6",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100038,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22510,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2534,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22025,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P8",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100038,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22506,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2527,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22021,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 144,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 144,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       71,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P9",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100039,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22525,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2527,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22040,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  },
+  {
+   "flags": "policy",
+   "flagValue": 870366,
+   "case": "P10",
+   "contract": "qps2",
+   "method": "move",
+   "txBytes": 100039,
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 37085,
+     "unlockBytes": 62708,
+     "unlockChunks": 778,
+     "ok": true,
+     "error": null,
+     "ops": 31619,
+     "execOps": 22640,
+     "sha256Ops": 260,
+     "unlockPeak": 778,
+     "peakStackItems": 855,
+     "peakStackBytes": 301402,
+     "truePeakStackItems": 855,
+     "truePeakStackBytes": 338487,
+     "intraOpTransientBytes": 37085,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 3113,
+      "opcode": "OP_1",
+      "executedOps": 2534,
+      "witnessItems": 778,
+      "workingItems": 77,
+      "altstackItems": 0,
+      "largestItems": [
+       37244,
+       37244,
+       37244,
+       37085,
+       36984,
+       101
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 25847,
+      "opcode": "OP_PICK",
+      "executedOps": 22155,
+      "items": 818,
+      "largestItems": [
+       37244,
+       37244,
+       37085,
+       37085,
+       37085,
+       37085,
+       36984,
+       16384
+      ]
+     },
+     "checksig": {
+      "pc": 3223,
+      "depth": 815
+     }
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107,
+     "unlockChunks": 2,
+     "ok": true,
+     "error": null,
+     "ops": 7,
+     "execOps": 7,
+     "sha256Ops": 0,
+     "unlockPeak": 2,
+     "peakStackItems": 4,
+     "peakStackBytes": 145,
+     "truePeakStackItems": 4,
+     "truePeakStackBytes": 145,
+     "intraOpTransientBytes": 0,
+     "peakAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "witnessItems": 2,
+      "workingItems": 2,
+      "altstackItems": 0,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "peakBytesAt": {
+      "phase": "lock",
+      "pc": 2,
+      "opcode": "OP_20",
+      "executedOps": 5,
+      "items": 4,
+      "largestItems": [
+       72,
+       33,
+       20,
+       20
+      ]
+     },
+     "checksig": {
+      "pc": 4,
+      "depth": 1
+     }
+    }
+   ]
+  }
+ ],
+ "peaks": {
+  "transfer": {
+   "rule": {
+    "flagValue": 853638,
+    "vectors": 3,
+    "peakCase": "P2",
+    "peakStackItems": 83,
+    "peakStackBytes": 61501,
+    "truePeakStackBytes": 70984,
+    "headroomToThreshold": 867,
+    "headroomToLimit": 917
+   },
+   "policy": {
+    "flagValue": 870366,
+    "vectors": 3,
+    "peakCase": "P2",
+    "peakStackItems": 83,
+    "peakStackBytes": 61501,
+    "truePeakStackBytes": 70984,
+    "headroomToThreshold": 867,
+    "headroomToLimit": 917
+   }
+  },
+  "open": {
+   "rule": {
+    "flagValue": 853638,
+    "vectors": 1,
+    "peakCase": "P3",
+    "peakStackItems": 82,
+    "peakStackBytes": 61468,
+    "truePeakStackBytes": 70952,
+    "headroomToThreshold": 868,
+    "headroomToLimit": 918
+   },
+   "policy": {
+    "flagValue": 870366,
+    "vectors": 1,
+    "peakCase": "P3",
+    "peakStackItems": 82,
+    "peakStackBytes": 61468,
+    "truePeakStackBytes": 70952,
+    "headroomToThreshold": 868,
+    "headroomToLimit": 918
+   }
+  },
+  "upgrade": {
+   "rule": {
+    "flagValue": 853638,
+    "vectors": 12,
+    "peakCase": "P5",
+    "peakStackItems": 84,
+    "peakStackBytes": 179208,
+    "truePeakStackBytes": 216300,
+    "headroomToThreshold": 866,
+    "headroomToLimit": 916
+   },
+   "policy": {
+    "flagValue": 870366,
+    "vectors": 12,
+    "peakCase": "P5",
+    "peakStackItems": 84,
+    "peakStackBytes": 179208,
+    "truePeakStackBytes": 216300,
+    "headroomToThreshold": 866,
+    "headroomToLimit": 916
+   }
+  },
+  "qps2MoveOnAnUpgradedBox": {
+   "rule": {
+    "flagValue": 853638,
+    "vectors": 4,
+    "peakCase": "P6",
+    "peakStackItems": 855,
+    "peakStackBytes": 301402,
+    "truePeakStackBytes": 338487,
+    "headroomToThreshold": 95,
+    "headroomToLimit": 145
+   },
+   "policy": {
+    "flagValue": 870366,
+    "vectors": 4,
+    "peakCase": "P6",
+    "peakStackItems": 855,
+    "peakStackBytes": 301402,
+    "truePeakStackBytes": 338487,
+    "headroomToThreshold": 95,
+    "headroomToLimit": 145
+   }
+  }
+ },
+ "verdict": {
+  "transfer": {
+   "rule": "GO",
+   "policy": "GO"
+  },
+  "open": {
+   "rule": "GO",
+   "policy": "GO"
+  },
+  "upgrade": {
+   "rule": "GO",
+   "policy": "GO"
+  }
+ },
+ "vmLimitProbe": [
+  {
+   "label": "995 pushes then 1 (final stack 996 items, never above 1000)",
+   "lockOps": 996,
+   "observedPeakItems": 996,
+   "finalItems": 996,
+   "acceptedAtRuleFlags": true,
+   "error": null
+  },
+  {
+   "label": "1100 pushes then 105 drops (peak 1100 > 1000, final stack 996)",
+   "lockOps": 1206,
+   "observedPeakItems": 1100,
+   "finalItems": 996,
+   "acceptedAtRuleFlags": true,
+   "error": null
+  },
+  {
+   "label": "1100 pushes, no drop (final stack 1101 > 1000)",
+   "lockOps": 1101,
+   "observedPeakItems": 1101,
+   "finalItems": 1101,
+   "acceptedAtRuleFlags": false,
+   "error": "SCRIPT_ERR_STACK_SIZE"
+  }
+ ],
+ "note": "The item peaks are identical at rule and policy flags: policy flags only add CLEANSTACK/MINIMALDATA/LOW_S/NULLFAIL style checks that reject or accept, they do not change the execution path of an accepted vector.",
+ "pass": true
+}
