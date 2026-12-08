@@ -1,0 +1,11 @@
+# reproducible with `node vectors.js`: one reverted rule per directory
+artifacts/sabotage/
+# reproducible with `node compile.js --alt bit-order-le`: an alternative encoding, not the release contract
+artifacts/alt/
+# build by-products
+.variants/
+.sabotage/
+tsconfig.scryptTS.json
+scrypt.index.json
+artifacts/*.scrypt.map
+artifacts/*.transformer.json

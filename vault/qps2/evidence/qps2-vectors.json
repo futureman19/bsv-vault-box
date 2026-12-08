@@ -1,0 +1,1529 @@
+{
+ "artifact": "artifacts/qps2box.json",
+ "flags": {
+  "rule": 853638,
+  "policy": 870366
+ },
+ "template": {
+  "deployLockBytes": 29890,
+  "continuationLockBytes": 29952,
+  "chunks": 24744,
+  "codeParts": 1,
+  "codePartSha256": "5bd76d5ddd97516cbc32f5ee8cca7e2d5e95dfe50970df988a142a52d30d8e27",
+  "constantsInCodePart": true,
+  "artifactMd5": "22803d23929fb0629dfdccd1928f2504"
+ },
+ "positives": [
+  {
+   "id": "P0",
+   "name": "deposit (genesis): plain P2PKH-funded tx creating the PACKED Box, deploy form",
+   "ok": true,
+   "state": {
+    "owner": "90c15779a3716e33a0589147dc4c72bf5483917a901948a40418bffdbfdc0c2d",
+    "phase": "0",
+    "sealNo": "0",
+    "gen": "0",
+    "contentRef": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "successorLockBytes": 29890,
+   "txBytes": 30058,
+   "txSha256": "2c4fed09bd85ae8b4d34045e3f685ff806074a4d9ccab7c2dc8069224715eedf",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "4f31baa5592a1aff138c4b183a759e90904d76f769f75944a61eea9c59d23890",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 7,
+   "verifyMs": 6
+  },
+  {
+   "id": "P1",
+   "name": "seal: PACKED -> SEALED, sealNo 1, contentRef := manifest, owner A0 -> A1",
+   "ok": true,
+   "state": {
+    "owner": "3208ff94a07b69001e2ee3375c3a46d98b59550e7565e405191032c368cf7c38",
+    "phase": "1",
+    "sealNo": "1",
+    "gen": "1",
+    "contentRef": "290aa1bbc35494998e055dced2ef2acf4855787ba587a468f591e8884fa0720b"
+   },
+   "successorLockBytes": 29952,
+   "txBytes": 85685,
+   "txSha256": "719113eee2fe17c06f36ccdeebb06b4218602d357aff0ea46962d96407eed128",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "73969ad6dfba15f515d6f100907683dfb4e334bd5d7112699f247cba2c517bf3",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 25511,
+   "verifyMs": 153
+  },
+  {
+   "id": "P2",
+   "name": "transfer sealed: A1 -> B0, state otherwise unchanged",
+   "ok": true,
+   "state": {
+    "owner": "8c3cb3ea84b96c14d9fa74fdb66aaa83b4d013eb86eb782487d0917e579217a4",
+    "phase": "1",
+    "sealNo": "1",
+    "gen": "2",
+    "contentRef": "290aa1bbc35494998e055dced2ef2acf4855787ba587a468f591e8884fa0720b"
+   },
+   "successorLockBytes": 29952,
+   "txBytes": 85747,
+   "txSha256": "469833c4e6bdade3b7422d56cadfea26e6693d6b17abfac9f089e8e1236d1a75",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "5c5aed6e24266d9a75ab0e4ef0056ce900cfa41b7228a8c84a3d7527bcf07a56",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 25511,
+   "verifyMs": 159
+  },
+  {
+   "id": "P3",
+   "name": "open: SEALED -> OPENED, B0 -> B1",
+   "ok": true,
+   "state": {
+    "owner": "2e4330ef39905560cae740c43c2168c7d51b98f22c586afd7ef46fe5aa8e4b4b",
+    "phase": "2",
+    "sealNo": "1",
+    "gen": "3",
+    "contentRef": "290aa1bbc35494998e055dced2ef2acf4855787ba587a468f591e8884fa0720b"
+   },
+   "successorLockBytes": 29952,
+   "txBytes": 85746,
+   "txSha256": "8f5cfab2d32031962e84c54dd09910c297a001dd0c22af565ca89fffabb68391",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "3336f12605b97d8b6641ff615ba10921a8220565f276cc0ea46b004d1cfe93e8",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 25511,
+   "verifyMs": 163
+  },
+  {
+   "id": "P4",
+   "name": "transfer opened: B1 -> C",
+   "ok": true,
+   "state": {
+    "owner": "babfc4379253b28774cdf8266dc673dff2b4ac7f66dea26ab128251899122a33",
+    "phase": "2",
+    "sealNo": "1",
+    "gen": "4",
+    "contentRef": "290aa1bbc35494998e055dced2ef2acf4855787ba587a468f591e8884fa0720b"
+   },
+   "successorLockBytes": 29952,
+   "txBytes": 85746,
+   "txSha256": "06155d0c00bb1a5e4df5c5494ce3945e5c0cdc37ba409bf7f876dcac7ebccc7c",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "5acb326b304af9c6b19821f3239d04d557bc8bac1865b022d14fc209a95ac845",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 25511,
+   "verifyMs": 161
+  },
+  {
+   "id": "P6",
+   "name": "deposit in continuation form: the initial state is in the suffix from genesis",
+   "ok": true,
+   "state": {
+    "owner": "90c15779a3716e33a0589147dc4c72bf5483917a901948a40418bffdbfdc0c2d",
+    "phase": "0",
+    "sealNo": "0",
+    "gen": "0",
+    "contentRef": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "successorLockBytes": 29952,
+   "txBytes": 30120,
+   "txSha256": "aa816269c7a705ff6650003f6df0fef18619316b60ab544750a0e5e2a75ef661",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "46ed5d44d7dd629373a56083041e6ab36673239c3ac5575cc63d893ff9b1760a",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 7,
+   "verifyMs": 3
+  },
+  {
+   "id": "P7",
+   "name": "seal of the continuation-form deposit",
+   "ok": true,
+   "state": {
+    "owner": "3208ff94a07b69001e2ee3375c3a46d98b59550e7565e405191032c368cf7c38",
+    "phase": "1",
+    "sealNo": "1",
+    "gen": "1",
+    "contentRef": "290aa1bbc35494998e055dced2ef2acf4855787ba587a468f591e8884fa0720b"
+   },
+   "successorLockBytes": 29952,
+   "txBytes": 85746,
+   "txSha256": "23a2bfcb2585f31981b8b8649a51b86d37cfa850a18417935a954542912363b4",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "3a0892072ec622aa515324ad0d3a6a968eeb16a0faaab698b897a1be329fa955",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 25511,
+   "verifyMs": 167
+  },
+  {
+   "id": "P5",
+   "name": "seal of a Box funded at 2^31 sats (above the 2^31-1 launch limit the design assumes): accepted",
+   "ok": true,
+   "state": {
+    "owner": "3208ff94a07b69001e2ee3375c3a46d98b59550e7565e405191032c368cf7c38",
+    "phase": "1",
+    "sealNo": "1",
+    "gen": "1",
+    "contentRef": "290aa1bbc35494998e055dced2ef2acf4855787ba587a468f591e8884fa0720b"
+   },
+   "successorLockBytes": 29952,
+   "txBytes": 85685,
+   "txSha256": "5f8414712d4fcb518c64890780a34a30fda1db98f03fc3879bb0c769b1af7b4d",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "50a722e1cb3b1ab98d00f77bcc2cdee5533a10b1e8af776a78f0ea55e8da3b64",
+   "rule": "OK",
+   "check": null,
+   "policy": "OK",
+   "steps": 25511,
+   "verifyMs": 151
+  }
+ ],
+ "negatives": [
+  {
+   "id": "N01",
+   "name": "LSB-first Lamport signature (research bit order, not G1)",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "c5d27a32d1ee3cb824120f7c7b1772f6272244a11df0ffd892664a2dd56c6cad",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "616bfdf498a3af3c5bdc692fb8c33a4d821aff14c587662621cee6cb75393788",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N02",
+   "name": "wrong domain: signature over the research tag QPS-01-BOXSV-V1-TESTNET",
+   "gate": null,
+   "txBytes": 85684,
+   "txSha256": "ffee596bcca7be65253e4b96626ef96e0bed5ef5064942366a5035c51b64888b",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "fc2bcdf1241e819b498c09d4676fc1b799306abf410ca116e34ea2cd5e443fa6",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N03",
+   "name": "stale generation: signature over gen 0 on a gen-1 Box",
+   "gate": null,
+   "txBytes": 85746,
+   "txSha256": "15730eb748a0632dc200a25d68cd402609974091bcc66fac9fe5f88c98aff5fa",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "9fc9f5bc65cda606dce7b257196eb691473812807a35a5da773a39e01fb330d7",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N04",
+   "name": "skipped generation: signature over gen 2 on a gen-1 Box",
+   "gate": null,
+   "txBytes": 85746,
+   "txSha256": "fef68a723b1d9036d7779214ce69e9518455347bdfbd569e99c08a95bf84d8c7",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "c409e15e600844668d81056efd872cdef077b1fa025371b23049ff68e8a3a7de",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N05",
+   "name": "target32 equals the current owner (reusing the key)",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "0884c31bcf720c4adbb0729ed9c8e6ff2dc42c77212f55fe2cfd5b7ce919634a",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "3a899b4f9210a615b3fc1bd50dc173070380f573c1d4ec0b8fb64763979ca944",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2706,
+    "opcode": "OP_VERIFY",
+    "steps": 3481
+   },
+   "check": "target32 != owner",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N06",
+   "name": "former owner (A1) signs after transferring to B",
+   "gate": null,
+   "txBytes": 85746,
+   "txSha256": "01ee31590066720c27211700f3f3a3ea392424ffddedcc239fb9399f978653cd",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "311790940e6b5de348acd10104e925f6ea8a074dcb0932656ff66944763746b7",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12535,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13310
+   },
+   "check": "Lamport key id",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N07",
+   "name": "genesis owner (A0) signs two moves later",
+   "gate": null,
+   "txBytes": 85747,
+   "txSha256": "97b0d2956e1f89e7daec23dcb335299547f352fce4062becee6fc74876293db9",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "1853ce53d9b58a90e3470c218babdf17b3d14c1da2fb1d5c70b9030eb0f1d2e8",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12535,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13310
+   },
+   "check": "Lamport key id",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N08",
+   "name": "open twice",
+   "gate": null,
+   "txBytes": 85746,
+   "txSha256": "1a68927c12146e83427e965735de6cd3226b788e6e65e3ee4521eb0bce226e9c",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "30733b23c2a893ed2ba13093e80775b397c4e6b85952bd994e20b7724bb928d4",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+    "pc": 23241,
+    "opcode": "OP_NUMEQUALVERIFY",
+    "steps": 24016
+   },
+   "check": "open: phase == SEALED",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N09",
+   "name": "preimage tampered: input value rewritten",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "5bb6efa27c4644daabe1b4d1ccae2399e92ccc7fb0a64d806cf934e3f60843c1",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "a41361a71faab2527a7edf68288205939790102e95970f6aa2ac127c509de5ae",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2481,
+    "opcode": "OP_VERIFY",
+    "steps": 3256
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N10",
+   "name": "preimage tampered: sighash type 01 instead of 41",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "c936e36107e0e941d1d26d23993648d784dafd06bac029103171da3e4d6fcadf",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "9a1e4b09547911640f2275653e2d8b6801b27f125d9bc41dbd77dffc270408e9",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2481,
+    "opcode": "OP_VERIFY",
+    "steps": 3256
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N11",
+   "name": "preimage tampered: nVersion 1 inside the preimage",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "85722b7f974fb3475e187a501f80133443d6a288b3861e401453bbac1f1dc8f9",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "2f3788cdcf395aa010833bb5e0044e09d2f3d3e6fad2ef2f8ef477de2d1ff062",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2481,
+    "opcode": "OP_VERIFY",
+    "steps": 3256
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N12",
+   "name": "preimage tampered: sequence rewritten",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "03c043c8a2f1b82262893f462ad80cb703ddc61d40fdb07616550570d9e41142",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "91ead7f22ef48dd73ba3e9639d226311d1e947db32a845defca0e5376886f4f4",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2481,
+    "opcode": "OP_VERIFY",
+    "steps": 3256
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N13",
+   "name": "network mismatch: signature over network 01",
+   "gate": null,
+   "txBytes": 85684,
+   "txSha256": "02b378920f78c91db2f5fc82f456b635c45420fddce1cdee8bd8171a6b2394a0",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "cd953ca206b2b5a937a9d081dd6cf4612093576d03bca6e65af82da47e47506b",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12657,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13432
+   },
+   "check": "Lamport bit 1",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N14",
+   "name": "zero target32",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "3d46c5424455f5f36871fe2e4f7237a9d44edf86f622d99c499116bc25569103",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "4f6b307bdc6b914269f5f2092ee7093040963e9935208d6adf261c5c8319868f",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2699,
+    "opcode": "OP_VERIFY",
+    "steps": 3474
+   },
+   "check": "target32 != 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N15",
+   "name": "transaction version 1 with a valid signature",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "f5b561963b05331977b8817a9d4c21c8cfdde51cd1d37e66ff645ffc886c28b8",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "5db89de7e95ba8a7f188d5f0db57fda8821e39e3b78e65e53ec1050fa037a47a",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 2651,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 3426
+   },
+   "check": "tx version 02000000",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N16",
+   "name": "signature issued for different outputs, presented with the true preimage",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "47db7306c53fc6a67deb21c5aefb7a3303843f8bbbe67370773dd12d441cfe0e",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "1973f2185220c5df7a592b3862fee467a57194f96ed9c622c269d20201a23593",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N17",
+   "name": "Box value not preserved (1000 -> 999 sats), properly re-signed",
+   "gate": null,
+   "txBytes": 85684,
+   "txSha256": "f3a9d1a453c91663da64cd6575c95541cc51836df65f29edeb8b8764c7d057fa",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "a085ef25e5e35a6d9a1b3942a239c0d8adc1c21b9fd3104d64c9697a4b1604d9",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 24736,
+    "opcode": "OP_RETURN",
+    "steps": 25511
+   },
+   "check": "outputs rebuild (hashOutputs)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N18",
+   "name": "successor built by a fresh constructor (deploy-form suffix)",
+   "gate": null,
+   "txBytes": 85623,
+   "txSha256": "8e9603a734c81d3f5773389bfcc1d747bb89f814f5e773934ec6591287000758",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "8c67bc388fcae36f68d6f67a8c92f7783bb1731255ea080e12660a6203b54a9a",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 24736,
+    "opcode": "OP_RETURN",
+    "steps": 25511
+   },
+   "check": "outputs rebuild (hashOutputs)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N19",
+   "name": "seal twice (the Box is already SEALED)",
+   "gate": null,
+   "txBytes": 85746,
+   "txSha256": "c1c283167058e7a78735497a8e34875b52fd471386717910cfa354e0175e0d27",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "54bca99207d07eebd738ef8b88c14407a64369d4035ee37967d450fc84421867",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+    "pc": 23088,
+    "opcode": "OP_NUMEQUALVERIFY",
+    "steps": 23863
+   },
+   "check": "seal: requires a fresh Box (sealNo == 0)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N20",
+   "name": "transfer while PACKED",
+   "gate": null,
+   "txBytes": 85684,
+   "txSha256": "fcf048a17f1011b9fccdd4f05352b0a2f20abd7996031864ea6da6d498453b04",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "1dea452bdefe9c1687b67eebb6110608f53c1d14ae195efdad169a0553ab7f22",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 23236,
+    "opcode": "OP_VERIFY",
+    "steps": 24011
+   },
+   "check": "transfer: phase is SEALED or OPENED",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N21",
+   "name": "action not bound: signature over \"seal\" used to call \"transfer\"",
+   "gate": null,
+   "txBytes": 85746,
+   "txSha256": "e339da5a68aadc60f70f84053d0a5e8ccfeb3135185ef0667ef8345b8be65610",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "c3a48d55a5b4e97c8781e7ad12a11292dde7f89a52b8252c0a3b4972276fb471",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N22",
+   "name": "target32 not bound: signature over a different target32 than the one supplied",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "a866961386e7ff1ef628c19f1a3cd31a2e0ccf372cd6721fe88acc0fa93f0352",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "5c5f46597c4b8035d6b90e1d88327710eb45c77e6251a02e751459d2862f2f2e",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N23",
+   "name": "role not bound: signature over role 01",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "68c2b1ec0986e6b8c6423ea9048c261f09c10d564686b20d960ebe64e24a4b3e",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "8256f40fe64f198cc6202e49a60c9097f1579324a0c27c880e24cd2c2b16c4a0",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12624,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13399
+   },
+   "check": "Lamport bit 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N24",
+   "name": "seal that leaves contentRef empty (manifest not recorded in the successor)",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "0127f2acabc285fe4f4be079434d2328c3b159fd0dbf19ba02fb38bca3c55a56",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "7e7ebc92a563c27dc1c802319cdeb02c373490bd525635b65325f5a7e05d81ae",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 24736,
+    "opcode": "OP_RETURN",
+    "steps": 25511
+   },
+   "check": "outputs rebuild (hashOutputs)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N25",
+   "name": "successor state differs from the transition (gen + 2)",
+   "gate": null,
+   "txBytes": 85684,
+   "txSha256": "58d12f79169757248f3a2e0527037a0aa7d25386a08eb5b3a257716e0b39efb2",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "c03fc36fb680f6c5ccf19403ea1c56e36d9189976297f7e782ea7b353a089645",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+    "pc": 24736,
+    "opcode": "OP_RETURN",
+    "steps": 25511
+   },
+   "check": "outputs rebuild (hashOutputs)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N26",
+   "name": "one corrupted signature element (bit 7)",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "8896c4c6733d81e945c566024f855fab2bcaad053d7e1023dc6611f495fee799",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "cbfd34ccae390eb494ca29a41cdc783688727bda529fb22edcb83969cdc5e918",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12855,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13630
+   },
+   "check": "Lamport bit 7",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N27",
+   "name": "a non-owner Lamport key signs",
+   "gate": null,
+   "txBytes": 85684,
+   "txSha256": "fadde98a3402551c4dafb3dee7e9569228416685495e46b0a922cc90aabf52fa",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "de0922436fc91870273b160b438fe39e5a86a3da41e359c3229deec20e192536",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_EQUALVERIFY",
+    "pc": 12535,
+    "opcode": "OP_EQUALVERIFY",
+    "steps": 13310
+   },
+   "check": "Lamport key id",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N28",
+   "name": "surplus stack item prepended: accepted at rule flags, rejected by CLEANSTACK",
+   "gate": "SCRIPT_ERR_CLEANSTACK",
+   "txBytes": 85686,
+   "txSha256": "7068aee6c92df8df8f5340fd2e66317af84afc63bc76b61694dd34911238e72f",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55488
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "e93fe3b15f4aa4db8575da9078f193640cf3dd1decbd2221e6703111a7ade2c9",
+   "rule": {
+    "success": true,
+    "error": null,
+    "pc": null,
+    "opcode": null,
+    "steps": null
+   },
+   "policy": {
+    "success": false,
+    "error": "SCRIPT_ERR_CLEANSTACK"
+   },
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N29",
+   "name": "non-minimal push: accepted at rule flags, rejected by MINIMALDATA",
+   "gate": "SCRIPT_ERR_MINIMALDATA",
+   "txBytes": 85686,
+   "txSha256": "56277bd1c6d533dc5d11974b26449a0070baa2f9b13f6d0a77e38a840de575ac",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55489
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "9d737bdb729717a1f8ed743896f3dbf763f44a74e4406d6ab2298724a0d07d95",
+   "rule": {
+    "success": true,
+    "error": null,
+    "pc": null,
+    "opcode": null,
+    "steps": null
+   },
+   "policy": {
+    "success": false,
+    "error": "SCRIPT_ERR_MINIMALDATA"
+   },
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N30",
+   "name": "unknown action byte 0x00",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "9cc862f49f1a22b5b21f45ebbee9d432ef86f0b8753f4a5121183633165f4133",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "32dea0b331a43b2cb4f26798a03f3ce6361d46a23c0ac8b5f5cb34b4209d9491",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2687,
+    "opcode": "OP_VERIFY",
+    "steps": 3462
+   },
+   "check": "action in 1..3",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N31",
+   "name": "unknown action byte 0x04",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "a6e448ef3d8cf8aea1083cb507081ee98d46efdb550aa4ea364a2e957ff8a1f0",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "18d65012e5ca0cbd6856cb0574a0b6ed2087d30efbb83b8939be32ba434a5a27",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2687,
+    "opcode": "OP_VERIFY",
+    "steps": 3462
+   },
+   "check": "action in 1..3",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N32",
+   "name": "seal with an empty manifest",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "9c6cdb18dd4d8990bb030d04a80f777bb2499c01e07f4dc00e45bd71a0f3e6cd",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "0d3e8d82268dca57442463863506e8c8419fa56d3ed3a39dc324c7a8636f0f07",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 23104,
+    "opcode": "OP_VERIFY",
+    "steps": 23879
+   },
+   "check": "seal: manifest != 0",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N33",
+   "name": "spent Box in unknown phase 3 (constructed state)",
+   "gate": null,
+   "txBytes": 85747,
+   "txSha256": "1fe4a6fd204443af52c2a578fc8a35c3054633ca6077231457783afab44727a1",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29952,
+     "unlockBytes": 55549
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "3592dd06b2f4de7433b6b0da76f2564a50597ab386276fefd6d95e63c2518c22",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2674,
+    "opcode": "OP_VERIFY",
+    "steps": 3449
+   },
+   "check": "state shape: phase <= 2",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N34",
+   "name": "generation at 2^64-1 cannot advance (constructed state)",
+   "gate": null,
+   "txBytes": 85763,
+   "txSha256": "eec4943c78a70d3b433873a530639473250f800ef70078097f503fdf1ea599be",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29960,
+     "unlockBytes": 55557
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "4dd85ce5960db86257d5b81c0ef8b2450f68080665a25fbc23036d1e5db605f6",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 23288,
+    "opcode": "OP_VERIFY",
+    "steps": 24063
+   },
+   "check": "generation overflow",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N35",
+   "name": "preimage hash-type field 41000100 (low byte still 0x41), owner-signed over that preimage",
+   "gate": null,
+   "txBytes": 85685,
+   "txSha256": "26e574ffea4c3bb38d3339d617eacfaa7553728d0608ec51169fdb4fef6e91ee",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 107
+    }
+   ],
+   "txid": "27a6e3fc2e11167a2b8cdff591c52aaab57f6c37e9ed596065df879fa58b299f",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 2481,
+    "opcode": "OP_VERIFY",
+    "steps": 3256
+   },
+   "check": "OP_PUSH_TX gadget (preimage binding)",
+   "ok": true,
+   "why": null
+  },
+  {
+   "id": "N36",
+   "name": "zero-value Box output (constructed with 0 sats)",
+   "gate": null,
+   "txBytes": 85684,
+   "txSha256": "29f3ee9ed4cff05d31fae1193b90c028a1a21074b5ef519e169c3c9ab5d0eeb4",
+   "inputs": [
+    {
+     "input": 0,
+     "lockBytes": 29890,
+     "unlockBytes": 55487
+    },
+    {
+     "input": 1,
+     "lockBytes": 25,
+     "unlockBytes": 106
+    }
+   ],
+   "txid": "4b1b473d382f17856e47d3aee635266f64cc4b16cd0fa7d4849fadc1161c3dc6",
+   "rule": {
+    "success": false,
+    "error": "SCRIPT_ERR_VERIFY",
+    "pc": 23375,
+    "opcode": "OP_VERIFY",
+    "steps": 24150
+   },
+   "check": "Box value >= 1",
+   "ok": true,
+   "why": null
+  }
+ ],
+ "sabotage": [
+  {
+   "id": "bit-order",
+   "vectors": [
+    "N01"
+   ],
+   "ok": true,
+   "line": "SABOTAGE bit-order OK N01 accepted as expected; valid moves are now rejected at the Lamport loop",
+   "ms": 4547
+  },
+  {
+   "id": "domain",
+   "vectors": [
+    "N02"
+   ],
+   "ok": true,
+   "line": "SABOTAGE domain OK N02 accepted as expected; valid moves are now rejected at the Lamport loop",
+   "ms": 4504
+  },
+  {
+   "id": "gen-binding",
+   "vectors": [
+    "N03"
+   ],
+   "ok": true,
+   "line": "SABOTAGE gen-binding OK N03 accepted as expected; valid moves are now rejected at the Lamport loop",
+   "ms": 5234
+  },
+  {
+   "id": "target-not-owner",
+   "vectors": [
+    "N05"
+   ],
+   "ok": true,
+   "line": "SABOTAGE target-not-owner OK N05 accepted as expected; the valid chain still passes",
+   "ms": 5709
+  },
+  {
+   "id": "owner-binding",
+   "vectors": [
+    "N06"
+   ],
+   "ok": true,
+   "line": "SABOTAGE owner-binding OK N06 accepted as expected; the valid chain still passes",
+   "ms": 5794
+  },
+  {
+   "id": "phase-open",
+   "vectors": [
+    "N08"
+   ],
+   "ok": true,
+   "line": "SABOTAGE phase-open OK N08 accepted as expected; the valid chain still passes",
+   "ms": 5741
+  },
+  {
+   "id": "network-binding",
+   "vectors": [
+    "N13"
+   ],
+   "ok": true,
+   "line": "SABOTAGE network-binding OK N13 accepted as expected; valid moves are now rejected at the Lamport loop",
+   "ms": 4435
+  },
+  {
+   "id": "target-nonzero",
+   "vectors": [
+    "N14"
+   ],
+   "ok": true,
+   "line": "SABOTAGE target-nonzero OK N14 accepted as expected; the valid chain still passes",
+   "ms": 5829
+  },
+  {
+   "id": "tx-version",
+   "vectors": [
+    "N15"
+   ],
+   "ok": true,
+   "line": "SABOTAGE tx-version OK N15 accepted as expected; the valid chain still passes",
+   "ms": 5710
+  },
+  {
+   "id": "outputs",
+   "vectors": [
+    "N17"
+   ],
+   "ok": true,
+   "line": "SABOTAGE outputs OK N17 accepted as expected; the valid chain still passes",
+   "ms": 7571
+  },
+  {
+   "id": "seal-fresh",
+   "vectors": [
+    "N19"
+   ],
+   "ok": true,
+   "line": "SABOTAGE seal-fresh OK N19 accepted as expected; the valid chain still passes",
+   "ms": 7637
+  },
+  {
+   "id": "phase-transfer",
+   "vectors": [
+    "N20"
+   ],
+   "ok": true,
+   "line": "SABOTAGE phase-transfer OK N20 accepted as expected; the valid chain still passes",
+   "ms": 6706
+  },
+  {
+   "id": "action-binding",
+   "vectors": [
+    "N21"
+   ],
+   "ok": true,
+   "line": "SABOTAGE action-binding OK N21 accepted as expected; valid moves are now rejected at the Lamport loop",
+   "ms": 5757
+  },
+  {
+   "id": "target-binding",
+   "vectors": [
+    "N22"
+   ],
+   "ok": true,
+   "line": "SABOTAGE target-binding OK N22 accepted as expected; valid moves are now rejected at the Lamport loop",
+   "ms": 5138
+  },
+  {
+   "id": "role-binding",
+   "vectors": [
+    "N23"
+   ],
+   "ok": true,
+   "line": "SABOTAGE role-binding OK N23 accepted as expected; valid moves are now rejected at the Lamport loop",
+   "ms": 4899
+  },
+  {
+   "id": "contentref-seal",
+   "vectors": [
+    "N24"
+   ],
+   "ok": true,
+   "line": "SABOTAGE contentref-seal OK N24 accepted as expected; the valid chain no longer passes either",
+   "ms": 5549
+  },
+  {
+   "id": "manifest-nonzero",
+   "vectors": [
+    "N32"
+   ],
+   "ok": true,
+   "line": "SABOTAGE manifest-nonzero OK N32 accepted as expected; the valid chain still passes",
+   "ms": 5888
+  }
+ ],
+ "alternatives": [
+  {
+   "id": "bit-order-le",
+   "ok": true,
+   "line": "ALT bit-order-le OK positives 8/8 (rule and policy flags), negatives 36/36 with their release causes, release-order signature rejected [Lamport bit 2]",
+   "ms": 11500
+  }
+ ],
+ "summary": {
+  "positives": "8/8",
+  "negatives": "36/36",
+  "sabotage": "17/17",
+  "alternatives": "1/1"
+ }
+}
