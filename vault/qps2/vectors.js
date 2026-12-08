@@ -93,6 +93,14 @@ const suite = L.buildSuite(C, { bitOrder })
 const dep = suite.dep0 // the deploy-form lock: same codePart layout as every continuation script
 const loc = L.makeLocator(dep.tx.outputs[0].script) // the deploy-form lock has the same codePart as every continuation
 const POS = []
+// Raw fixtures for an independent (non-scryptlib) Script engine: `QPS2_DUMP=<file> node vectors.js` in a
+// release run writes every positive and negative as raw bytes - the signed tx, its parent txs and the
+// expected verdict. The vectors trust nothing here; it is only an export of exactly what they ran.
+const DUMP = process.env.QPS2_DUMP && !sabotage && !alt ? [] : null
+function dump(expect, r, extra) {
+  if (!DUMP) return
+  DUMP.push({ expect, id: extra.id, name: extra.name, txid: r.tx.id, tx: r.tx.uncheckedSerialize(), parents: r.parents.map(p => p.uncheckedSerialize()), inputs: r.tx.inputs.map((i, n) => ({ input: n, outputIndex: i.outputIndex, lockBytes: r.parents[n].outputs[i.outputIndex].script.toBuffer().length })) })
+}
 function stateOf(script) { return L.readState(C.fromHex(script.toHex())) }
 function sizes(r) {
   const hex = r.tx.uncheckedSerialize()
@@ -116,6 +124,7 @@ function positive(id, name, r, successor, state, opts = {}) {
     policy: policy.success ? 'OK' : policy.error, steps: rule.inputs[0].steps, verifyMs: Math.round(verifyMs),
     protected: !!prot, unlockChunks: prot ? prot.unlockChunks : null, exec: prot ? prot.exec : null, ops,
   })
+  dump('accept', r, { id, name })
   return r
 }
 
@@ -422,6 +431,7 @@ function build(n) {
 }
 function runNegative(n) {
   const r = build(n)
+  dump(n.gate ? 'reject-policy' : 'reject', r, { id: n.id, name: n.name })
   const rule = L.verifyTraced(r.tx, r.parents, L.RULE_FLAGS)
   const at = rule.at || {}
   const rec = { id: n.id, name: n.name, kind: n.kind === 'claim' ? 'claim' : 'move', sabotage: n.sabotage || null, gate: n.gate || null, ...sizes(r), txid: r.tx.id, rule: { success: rule.success, error: rule.error || null, pc: at.pc != null ? at.pc : null, opcode: at.opcode || null, steps: at.steps != null ? at.steps : null } }
@@ -573,6 +583,12 @@ out.summary = {
 }
 fs.mkdirSync(path.join(__dirname, 'evidence'), { recursive: true })
 fs.writeFileSync(path.join(__dirname, 'evidence', 'qps2-vectors.json'), JSON.stringify(toStr(out), null, 1) + '\n')
+if (DUMP) {
+  const target = path.resolve(process.env.QPS2_DUMP)
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, JSON.stringify({ format: 'boxsv-qps2-raw-vectors', version: 1, artifactMd5: artMd5, flags: { rule: L.RULE_FLAGS, policy: L.POLICY_FLAGS }, note: 'Raw bytes of what this run verified. expect: accept | reject (at the rule flags) | reject-policy (accepted at the rule flags, rejected at the policy flags). Each vector: tx (signed, hex), parents (hex, one per input), inputs (per-input outputIndex and lock size).', vectors: DUMP }) + '\n')
+  console.log(`DUMP ${DUMP.length} vectors -> ${target}`)
+}
 
 for (const n of negs) console.log(`${n.id} ${n.ok ? 'OK  ' : 'FAIL'} ${n.name} | ${n.kind} | tx ${n.txBytes} B | ${n.gate ? `rule ${n.rule.success ? 'accepted' : n.rule.error}, policy ${n.policy.error}` : `${n.rule.error} at pc ${n.rule.pc} (${n.rule.opcode}) [${n.check}]${n.derived === true ? ' (located)' : n.derived === false ? ' (error class only)' : ''}`}${n.why ? ` | ${n.why}` : ''}`)
 for (const b of BUILDERS) console.log(`${b.id} ${b.ok ? 'OK  ' : 'FAIL'} ${b.name} | builder refused: ${b.error}`)

@@ -144,6 +144,14 @@ const suite = L.buildSuite(C, QC)
 const lockOf = r => r.tx.outputs[0].script
 const loc = makeLocator(suite.M.tx.outputs[0].script)
 const POS = []
+// Raw fixtures for an independent (non-scryptlib) Script engine: `CLASSIC_DUMP=<file> node vectors.js` in a
+// release run writes every positive and negative as raw bytes - the signed tx, its parent txs and the
+// expected verdict. The vectors trust nothing here; it is only an export of exactly what they ran.
+const DUMP = process.env.CLASSIC_DUMP && !sabotage ? [] : null
+function dump(expect, r, extra) {
+  if (!DUMP) return
+  DUMP.push({ expect, id: extra.id, name: extra.name, txid: r.tx.id, tx: r.tx.uncheckedSerialize(), parents: r.parents.map(p => p.uncheckedSerialize()), inputs: r.tx.inputs.map((i, n) => ({ input: n, outputIndex: i.outputIndex, lockBytes: r.parents[n].outputs[i.outputIndex].script.toBuffer().length })) })
+}
 function stateOf(script, contract) {
   return contract === 'qps2' ? Q.readState(QC.fromHex(script.toHex())) : L.readClassic(C, script)
 }
@@ -168,6 +176,7 @@ function positive(id, name, r, expect, opts = {}) {
     ...sizes(r), rule: rule.success ? 'OK' : `${rule.error} @${rule.at ? rule.at.pc : '-'} [${rule.success ? '' : loc.label(rule.at.pc, rule.error)}]`,
     policy: policy.success ? 'OK' : policy.error, protected: !!prot, unlockChunks: prot ? prot.unlockChunks : null, steps: rule.inputs[0].steps,
   })
+  dump('accept', r, { id, name })
   return r
 }
 const sealed = owner => ({ issuerId: ID.issuerId, collectionId: ID.collectionId, boxId: ID.boxId, contentRef: ID.contentRef, boxState: 0n, sealNo: L.FIX.SEAL_NO, qpsTemplateHash: PIN, owner })
@@ -348,6 +357,7 @@ for (const [id, pcs] of Object.entries(pcOf)) for (const pc of pcs) if (RULE[id]
 
 function runNegative(n) {
   const r = n.build()
+  dump(n.gate ? 'reject-policy' : 'reject', r, { id: n.id, name: n.name })
   const rule = Q.verifyTraced(r.tx, r.parents, RULE_FLAGS)
   const at = rule.at || {}
   const sel = r.tx.inputs[0].script.chunks.slice(-1)[0].opcodenum // the public-method selector: the last unlock item
@@ -514,6 +524,12 @@ out.summary = {
 const EV_FILE = fast && !sabotage ? 'vault-classic-vectors.fast.json' : 'vault-classic-vectors.json'
 fs.mkdirSync(path.join(__dirname, 'evidence'), { recursive: true })
 fs.writeFileSync(path.join(__dirname, 'evidence', EV_FILE), JSON.stringify(toStr(out), null, 1) + '\n')
+if (DUMP) {
+  const target = path.resolve(process.env.CLASSIC_DUMP)
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, JSON.stringify({ format: 'boxsv-vault-0004-raw-vectors', version: 1, artifactMd5: artMd5, flags: { rule: RULE_FLAGS, policy: POLICY_FLAGS }, note: 'Raw bytes of what this run verified. expect: accept | reject (at the rule flags) | reject-policy (accepted at the rule flags, rejected at the policy flags). Each vector: tx (signed, hex), parents (hex, one per input), inputs (per-input outputIndex and lock size).', vectors: DUMP }) + '\n')
+  console.log(`DUMP ${DUMP.length} vectors -> ${target}`)
+}
 
 for (const n of negs) console.log(`${n.id} ${n.ok ? 'OK  ' : 'FAIL'} ${n.name} | ${n.method} | tx ${n.txBytes} B | ${n.gate ? `rule ${n.rule.success ? 'accepted' : n.rule.error}, policy ${n.policy.error}` : `${n.rule.error} at pc ${n.rule.pc} (${n.rule.opcode}) [${n.check}]${n.derived === true ? ' (located)' : n.derived === false ? ' (error class only)' : ''}`}${n.why ? ` | ${n.why}` : ''}`)
 for (const b of BUILDERS) console.log(`${b.id} ${b.ok ? 'OK  ' : 'FAIL'} ${b.name}${b.error ? ` | refused: ${b.error}` : ''}`)
