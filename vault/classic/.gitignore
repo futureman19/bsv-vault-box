@@ -1,5 +1,7 @@
 # reproducible with `node vectors.js`: one reverted rule per directory
 artifacts/sabotage/
+# written by `node vectors.js --fast` only; the committed evidence comes from a full run
+evidence/vault-classic-vectors.fast.json
 # build by-products
 .variants/
 tsconfig.scryptTS.json

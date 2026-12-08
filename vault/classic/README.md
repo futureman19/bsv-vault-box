@@ -14,7 +14,7 @@ node vectors.js    # SUMMARY positives 22/22 negatives 54/54 ruleChecksLocated 1
 node measure.js    # ...VaultClassic.transfer peak stack 83/1000 -> GO; open 82/1000 -> GO; upgrade 84/1000 -> GO -> VAULT-0004 MEASUREMENT PASS
 ```
 
-- `node vectors.js --fast` skips the 23 variant compiles (positives, negatives, layout facts, harness guards; ~10 s). A rule check is then located from the last full run's evidence when the artifact is unchanged.
+- `node vectors.js --fast` skips the 23 variant compiles (positives, negatives, layout facts, harness guards; ~10 s) and writes `evidence/vault-classic-vectors.fast.json` (git-ignored): the committed evidence is always from a full run. A rule check is then located from the last full run's evidence when the artifact is unchanged.
 - `node compile.js --sabotage <id>` writes `artifacts/sabotage/<id>/vault-classic.json`: exactly one named assert reverted (list: the `SABOTAGE` table in `compile.js`).
 - Evidence: `evidence/vault-classic-vectors.json` (every vector with its transaction hash, size, failing opcode and located check), `evidence/vault-classic-stack.json`. `artifacts/sabotage/` and `.variants/` are git-ignored and rebuilt by every full `vectors.js` run.
 

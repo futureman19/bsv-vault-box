@@ -3252,12 +3252,299 @@
    2223
   ]
  },
- "sabotage": [],
+ "sabotage": [
+  {
+   "id": "qps-template-hash",
+   "kind": "rule",
+   "vectors": [
+    "U01",
+    "U02"
+   ],
+   "removedCheckPc": [
+    8098
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-template-hash OK U01,U02 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8098"
+  },
+  {
+   "id": "qps-boxid",
+   "kind": "rule",
+   "vectors": [
+    "U03"
+   ],
+   "removedCheckPc": [
+    8061
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-boxid OK U03 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8061"
+  },
+  {
+   "id": "qps-issuer",
+   "kind": "rule",
+   "vectors": [
+    "U04",
+    "U05"
+   ],
+   "removedCheckPc": [
+    8035
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-issuer OK U04,U05 located as expected; the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck 8035"
+  },
+  {
+   "id": "qps-collection",
+   "kind": "rule",
+   "vectors": [
+    "U06",
+    "U07"
+   ],
+   "removedCheckPc": [
+    8048
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-collection OK U06,U07 located as expected; the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck 8048"
+  },
+  {
+   "id": "qps-genesis-zero",
+   "kind": "rule",
+   "vectors": [
+    "U08",
+    "U09"
+   ],
+   "removedCheckPc": [
+    8073
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-genesis-zero OK U08,U09 located as expected; the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck 8073"
+  },
+  {
+   "id": "qps-owner-nonzero",
+   "kind": "rule",
+   "vectors": [
+    "U10"
+   ],
+   "removedCheckPc": [
+    7779
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-owner-nonzero OK U10 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7779"
+  },
+  {
+   "id": "qps-script-length",
+   "kind": "rule",
+   "vectors": [
+    "U11",
+    "U12",
+    "U13",
+    "U20"
+   ],
+   "removedCheckPc": [
+    8022
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-script-length OK U11,U12,U13,U20 located as expected; every vector is still rejected by its second guard; the valid chain still passes removedCheck 8022"
+  },
+  {
+   "id": "qps-owner-phase",
+   "kind": "rule",
+   "vectors": [
+    "U14",
+    "U15",
+    "U16"
+   ],
+   "removedCheckPc": [
+    8136
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-owner-phase OK U14,U15,U16 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8136"
+  },
+  {
+   "id": "qps-sealno",
+   "kind": "rule",
+   "vectors": [
+    "U17"
+   ],
+   "removedCheckPc": [
+    8150
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-sealno OK U17 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8150"
+  },
+  {
+   "id": "qps-contentref",
+   "kind": "rule",
+   "vectors": [
+    "U18"
+   ],
+   "removedCheckPc": [
+    8183
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-contentref OK U18 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8183"
+  },
+  {
+   "id": "qps-gen-zero",
+   "kind": "rule",
+   "vectors": [
+    "U19"
+   ],
+   "removedCheckPc": [
+    8164
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-gen-zero OK U19 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8164"
+  },
+  {
+   "id": "qps-tail-canonical",
+   "kind": "rule",
+   "vectors": [
+    "U21",
+    "U22",
+    "U23"
+   ],
+   "removedCheckPc": [
+    8223
+   ],
+   "ok": true,
+   "line": "SABOTAGE qps-tail-canonical OK U21,U22,U23 located as expected; the vectors are accepted; the valid chain still passes removedCheck 8223"
+  },
+  {
+   "id": "upgrade-sealno-min",
+   "kind": "rule",
+   "vectors": [
+    "U24"
+   ],
+   "removedCheckPc": [
+    7767
+   ],
+   "ok": true,
+   "line": "SABOTAGE upgrade-sealno-min OK U24 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7767"
+  },
+  {
+   "id": "upgrade-contentref",
+   "kind": "rule",
+   "vectors": [
+    "U25"
+   ],
+   "removedCheckPc": [
+    7773
+   ],
+   "ok": true,
+   "line": "SABOTAGE upgrade-contentref OK U25 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7773"
+  },
+  {
+   "id": "upgrade-boxstate",
+   "kind": "rule",
+   "vectors": [
+    "U26"
+   ],
+   "removedCheckPc": [
+    7762
+   ],
+   "ok": true,
+   "line": "SABOTAGE upgrade-boxstate OK U26 located as expected; the vectors are accepted; the valid chain still passes removedCheck 7762"
+  },
+  {
+   "id": "sig-upgrade",
+   "kind": "sig",
+   "vectors": [
+    "U27",
+    "U28",
+    "U29"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE sig-upgrade OK U27,U28,U29 the non-redundant vectors are accepted, the redundant ones still rejected; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "outputs-upgrade",
+   "kind": "outputs",
+   "vectors": [
+    "U30",
+    "U31",
+    "U32",
+    "U33"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE outputs-upgrade OK U30,U31,U32,U33 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "sig-transfer",
+   "kind": "sig",
+   "vectors": [
+    "L01",
+    "L03"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE sig-transfer OK L01,L03 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "sig-open",
+   "kind": "sig",
+   "vectors": [
+    "L02",
+    "L04"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE sig-open OK L02,L04 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "open-phase",
+   "kind": "rule",
+   "vectors": [
+    "L05"
+   ],
+   "removedCheckPc": [
+    4986
+   ],
+   "ok": true,
+   "line": "SABOTAGE open-phase OK L05 located as expected; the vectors are accepted; the valid chain still passes removedCheck 4986"
+  },
+  {
+   "id": "outputs-transfer",
+   "kind": "outputs",
+   "vectors": [
+    "L06",
+    "L07",
+    "L08",
+    "L09"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE outputs-transfer OK L06,L07,L08,L09 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "outputs-open",
+   "kind": "outputs",
+   "vectors": [
+    "L10",
+    "L11"
+   ],
+   "removedCheckPc": null,
+   "ok": true,
+   "line": "SABOTAGE outputs-open OK L10,L11 the vectors are accepted; the valid chain still passes removedCheck -"
+  },
+  {
+   "id": "transfer-boxstate",
+   "kind": "rule",
+   "vectors": [
+    "L12"
+   ],
+   "removedCheckPc": [
+    2223
+   ],
+   "ok": true,
+   "line": "SABOTAGE transfer-boxstate OK L12 located as expected; the vectors are accepted; the valid chain still passes removedCheck 2223"
+  }
+ ],
  "summary": {
   "positives": "22/22",
   "negatives": "54/54",
   "ruleChecksLocated": "17/17",
-  "sabotage": "skipped (--fast)",
+  "sabotage": "23/23",
   "layout": "18/18",
   "harness": "8/8"
  }

@@ -7,7 +7,9 @@
 //                                   (recompiles each variant; one child run per rule)
 //   node vectors.js --fast          positives + negatives + the layout facts (no variant compile; a rule
 //                                   check is then located from the last full run's evidence when the artifact
-//                                   is unchanged, otherwise only the error class is asserted)
+//                                   is unchanged, otherwise only the error class is asserted). Writes
+//                                   evidence/vault-classic-vectors.fast.json (git-ignored), never the
+//                                   committed evidence
 //   node vectors.js --sabotage X    internal: child run against artifacts/sabotage/X (one named check reverted)
 //
 // A negative passes when the Script VM rejects it with the expected error AT the expected on-chain check.
@@ -203,7 +205,6 @@ for (const x of LIFECYCLE) console.log(`LIFECYCLE ${x.ok ? 'ACCEPTED' : 'BROKEN'
 const Vn = BigInt(L.FIX.V)
 const boxOf = r => L.readClassic(C, lockOf(r))
 const SEALED_BOX = boxOf(suite.M) // owner OWNER
-const XFER_BOX = boxOf(suite.T1) // owner BUYER (transferred)
 const OPEN_BOX = boxOf(suite.T2) // OPENED, owner OWNER
 const OTHER = {
   boxId: sha256Hex(Buffer.from('boxsv42-classic-another-box', 'utf8')),
@@ -235,7 +236,6 @@ const withState = (parentTx, patch) => {
   return tx
 }
 const deployForm = (id, state) => new QC(Q.NETWORK, id.issuerId, id.collectionId, id.boxId, state.owner, state.phase, state.sealNo, state.gen, state.contentRef, state.price, state.sellerHash).lockingScript
-const tailStart = s => s.toBuffer().length - 5 - s.toBuffer().readUInt32LE(s.toBuffer().length - 5) // start of the state tail, read from its own length field
 const setVersionByte = s => { const b = Buffer.from(s.toBuffer()); b[b.length - 1] = 0x01; return L.bsv.Script.fromBuffer(b) }
 const bumpStateLen = s => { const b = Buffer.from(s.toBuffer()); b.writeUInt32LE(b.readUInt32LE(b.length - 5) + 1, b.length - 5); return L.bsv.Script.fromBuffer(b) }
 const truncate = s => L.bsv.Script.fromBuffer(s.toBuffer().slice(0, -1))
@@ -442,7 +442,8 @@ if (!fast) {
     const m = line ? /\bremovedCheck ([\d,]+|-)\s*$/.exec(line) : null
     const pcs = m && m[1] !== '-' ? m[1].split(',').map(Number) : []
     if (c1.status === 0 && c2.status === 0 && (KIND[id] !== 'rule' || pcs.length)) pcOf[id] = pcs
-    sab.push({ id, kind: KIND[id], vectors: SAB_IDS(id), removedCheckPc: pcs.length ? pcs : null, ok: c1.status === 0 && c2.status === 0, line, ms: Date.now() - t0 })
+    // timings stay in the console line only: the committed evidence is reproducible byte for byte
+    sab.push({ id, kind: KIND[id], vectors: SAB_IDS(id), removedCheckPc: pcs.length ? pcs : null, ok: c1.status === 0 && c2.status === 0, line })
     console.log(line ? `${line} (${Date.now() - t0} ms)` : `SABOTAGE ${id} FAILED\n${c1.stderr}${c2.stderr}`)
     const detail = c2.stdout.split('\n').filter(l => l.startsWith('   ')).slice(0, 12).join('\n')
     if (detail) console.log(detail)
@@ -509,8 +510,10 @@ out.summary = {
   ruleChecksLocated: `${located.length}/${ruleIds.length}`, sabotage: fast ? 'skipped (--fast)' : `${sab.filter(s => s.ok).length}/${sab.length}`,
   layout: `${facts.rows.filter(r => r.ok).length}/${facts.rows.length}`, harness: `${BUILDERS.filter(b => b.ok).length}/${BUILDERS.length}`,
 }
+// the committed evidence is always from a full run: a --fast run (no variant compiles) writes its own file
+const EV_FILE = fast && !sabotage ? 'vault-classic-vectors.fast.json' : 'vault-classic-vectors.json'
 fs.mkdirSync(path.join(__dirname, 'evidence'), { recursive: true })
-fs.writeFileSync(path.join(__dirname, 'evidence', 'vault-classic-vectors.json'), JSON.stringify(toStr(out), null, 1) + '\n')
+fs.writeFileSync(path.join(__dirname, 'evidence', EV_FILE), JSON.stringify(toStr(out), null, 1) + '\n')
 
 for (const n of negs) console.log(`${n.id} ${n.ok ? 'OK  ' : 'FAIL'} ${n.name} | ${n.method} | tx ${n.txBytes} B | ${n.gate ? `rule ${n.rule.success ? 'accepted' : n.rule.error}, policy ${n.policy.error}` : `${n.rule.error} at pc ${n.rule.pc} (${n.rule.opcode}) [${n.check}]${n.derived === true ? ' (located)' : n.derived === false ? ' (error class only)' : ''}`}${n.why ? ` | ${n.why}` : ''}`)
 for (const b of BUILDERS) console.log(`${b.id} ${b.ok ? 'OK  ' : 'FAIL'} ${b.name}${b.error ? ` | refused: ${b.error}` : ''}`)
