@@ -1,5 +1,5 @@
 'use strict'
-// QPS2 — BoxSV #42, design/issue42/G2.md slice 2b: COMPILER for the one-output launch template.
+// QPS2 — BoxSV #42, design/issue42/G2.md slices 2b + 2c: COMPILER for the one-output launch template.
 // LOCAL ONLY. Same route as the research compile.js (qps-research/compile.js): drive
 // scrypt-ts-transpiler.transformProgram programmatically (plain tsc here is not ts-patch'ed and
 // would ignore the plugin), then scryptlib.compileContract on the emitted .scrypt with the
@@ -31,7 +31,12 @@ const transformProgram = require(path.join(NM, 'scrypt-ts-transpiler')).default
 
 // ---- sabotage variants: each removes exactly one on-chain rule (see README "sabotage runs") ------
 // `find` must occur exactly once in src/qps2box.ts; that line (or, with `end`, the whole block up to the
-// marker line) is replaced by `replacement`.
+// marker line) is replaced by `replacement`. Slice 2c rule sabotages are PURE DELETIONS of one assert: the
+// compiled script of the variant is then the release script minus one run of chunks, which is how
+// vectors.js locates the check (lib.js removedChecks). The valid chain must still pass every rule variant;
+// for a binding variant (a message field replaced by a constant) the valid chain is rejected at the Lamport
+// loop and the negative signed with that constant is accepted instead; for a transition variant (a state
+// write changed) the valid chain no longer passes either.
 const SABOTAGE = {
   'owner-binding': {
     why: 'drop sha256(pkConcat) == this.owner: any Lamport key would be accepted as the owner',
@@ -102,8 +107,120 @@ const SABOTAGE = {
   },
   'contentref-seal': {
     why: 'keep the old contentRef on seal instead of the witnessed manifest hash',
-    find: '            this.contentRef = manifest',
+    find: '            this.contentRef = manifest // seal',
     replacement: '            this.contentRef = this.contentRef',
+  },
+  // ---- slice 2c: every rule of G2.md sections 4 and 5 that a vector fails on. Rule sabotages are PURE
+  // DELETIONS of one assert, so vectors.js can locate the opcode the variant lacks (lib.js removedChecks). ----
+  'value-min': {
+    why: 'drop value >= 1 and newValue >= 1 (a zero-value Box, a withdraw of the whole Box value)',
+    find: "        assert(value >= 1n && newValue >= 1n, 'Box value must be positive')",
+    replacement: '        // sabotaged: positive value rule removed',
+  },
+  'value-preserved': {
+    why: "drop V' == V on seal/transfer/open/reseal/list/delist (value could leave the Box while SEALED)",
+    find: "            assert(newValue == value, 'value must be preserved')",
+    replacement: '            // sabotaged: value preservation removed',
+  },
+  'withdraw-min': {
+    why: 'drop R >= 1 on withdraw',
+    find: "            assert(amount >= 1n, 'withdraw: R must be at least 1')",
+    replacement: '            // sabotaged: withdraw minimum removed',
+  },
+  'withdraw-value': {
+    why: "drop V' == V - R on withdraw",
+    find: '            assert(newValue == value - amount, "withdraw: V\' must equal V - R")',
+    replacement: '            // sabotaged: withdraw value rule removed',
+  },
+  'phase-withdraw': {
+    why: 'drop phase == OPENED on withdraw (withdraw while SEALED)',
+    find: "            assert(this.phase == 2n, 'withdraw requires OPENED')",
+    replacement: '            // sabotaged: withdraw phase rule removed',
+  },
+  'addvalue-min': {
+    why: 'drop delta >= 1 on addValue',
+    find: "            assert(amount >= 1n, 'addValue: delta must be at least 1')",
+    replacement: '            // sabotaged: addValue minimum removed',
+  },
+  'addvalue-value': {
+    why: "drop V' == V + delta on addValue",
+    find: '            assert(newValue == value + amount, "addValue: V\' must equal V + delta")',
+    replacement: '            // sabotaged: addValue value rule removed',
+  },
+  'phase-list': {
+    why: 'drop phase in {SEALED, OPENED} on list and delist (list or delist while PACKED)',
+    find: "            assert(this.phase == 1n || this.phase == 2n, 'list and delist require SEALED or OPENED')",
+    replacement: '            // sabotaged: list/delist phase rule removed',
+  },
+  'phase-reseal': {
+    why: 'drop phase == OPENED on reseal (reseal while SEALED)',
+    find: "            assert(this.phase == 2n, 'reseal requires OPENED')",
+    replacement: '            // sabotaged: reseal phase rule removed',
+  },
+  'manifest-reseal': {
+    why: 'drop manifest != 0 on reseal (reseal with an empty manifest)',
+    find: "            assert(manifest != ZERO32, 'reseal manifest must be non-zero')",
+    replacement: '            // sabotaged: non-zero reseal manifest rule removed',
+  },
+  'price-positive': {
+    why: 'drop amount > 0 on list (list with price 0)',
+    find: "            assert(amount > 0n, 'list requires a price above zero')",
+    replacement: '            // sabotaged: list price rule removed',
+  },
+  'move-selector': {
+    why: 'drop the action range 01..08 of the owner path (the claim selector 09 is then accepted as an owner action)',
+    find: "        assert(action >= 1n && action <= 8n, 'unknown action')",
+    replacement: '        // sabotaged: owner-path selector rule removed',
+  },
+  'claim-selector': {
+    why: 'drop action == 09 on the claim path (an owner action byte is then accepted through claim)',
+    find: "        assert(action == 9n, 'claim selector must be 09')",
+    replacement: '        // sabotaged: claim selector rule removed',
+  },
+  'claim-price': {
+    why: 'drop price > 0 on claim (an unlisted Box could be taken for free)',
+    find: "        assert(this.price > 0n, 'claim requires price > 0')",
+    replacement: '        // sabotaged: claim price rule removed',
+  },
+  'claim-phase': {
+    why: 'drop phase in {SEALED, OPENED} on the claim path',
+    find: "        assert(this.phase == 1n || this.phase == 2n, 'claim requires SEALED or OPENED')",
+    replacement: '        // sabotaged: claim phase rule removed',
+  },
+  'claim-price-reset': {
+    why: 'claim keeps the listing (price and sellerHash) instead of resetting it',
+    find: "        this.price = 0n // claim",
+    replacement: '        this.price = salePrice // sabotaged',
+  },
+  'sealno-reseal': {
+    why: 'reseal does not increment sealNo',
+    find: '            this.sealNo = this.sealNo + 1n',
+    replacement: '            this.sealNo = this.sealNo',
+  },
+  'phase-max': {
+    why: 'drop phase <= 2 in the state-shape check (a constructed unknown phase is then spendable by addValue)',
+    find: "        assert(this.phase <= 2n, 'unknown phase')",
+    replacement: '        // sabotaged: phase range removed',
+  },
+  'claim-target-nonzero': {
+    why: 'drop target != 0 on the claim path',
+    find: "        assert(target != ZERO32, 'claim: target must be non-zero')",
+    replacement: '        // sabotaged: claim zero-target rule removed',
+  },
+  'claim-target-not-owner': {
+    why: 'drop target != owner on the claim path (the buyer could keep the seller key)',
+    find: "        assert(target != this.owner, 'claim: target must differ from the seller key')",
+    replacement: '        // sabotaged: claim key rotation removed',
+  },
+  'claim-tx-version': {
+    why: 'drop the nVersion == 02000000 assert of the claim path',
+    find: "        assert(this.ctx.version == toByteString('02000000'), 'claim: tx version must be 02000000')",
+    replacement: '        // sabotaged: claim tx version rule removed',
+  },
+  'gen-overflow': {
+    why: 'drop the generation overflow assert (a gen 2^64-1 Box then advances: the successor carries gen 2^64, which the 8-byte genLE8 of the G1 message cannot encode)',
+    find: "        assert(this.gen < 0xffffffffffffffffn, 'generation overflow')",
+    replacement: '        // sabotaged: generation overflow rule removed',
   },
   'manifest-nonzero': {
     why: 'drop manifest != 0 on seal (a seal could record an empty manifest)',
@@ -112,13 +229,18 @@ const SABOTAGE = {
   },
   'outputs': {
     why: 'drop the hashOutputs rebuild (outputs no longer constrained)',
-    find: "        assert(this.ctx.hashOutputs == hash256(outputs + change), 'outputs must be exactly the Box output plus the declared change')",
+    find: "        assert(this.ctx.hashOutputs == hash256(outputs + change), 'outputs must be exactly the Box output plus the declared payout and change')",
     replacement: "        assert(this.ctx.sigHashType == toByteString('41'), 'sabotaged: outputs rebuild removed')",
   },
   'tx-version': {
     why: 'drop the nVersion == 02000000 assert',
     find: "        assert(this.ctx.version == toByteString('02000000'), 'tx version must be 02000000')",
     replacement: '        // sabotaged: tx version rule removed',
+  },
+  'claim-outputs': {
+    why: 'drop the hashOutputs rebuild of the claim path (payout to sellerHash no longer constrained)',
+    find: "        assert(this.ctx.hashOutputs == hash256(outputs + change), 'claim outputs must be exactly the Box output, the payout and the change')",
+    replacement: "        assert(action == 9n, 'sabotaged: claim outputs rebuild removed')",
   },
 }
 

@@ -1,5 +1,5 @@
 'use strict'
-// QPS2 PEAK-STACK MEASUREMENT — BoxSV #42, design/issue42/G2.md slice 2b (one-output launch template).
+// QPS2 PEAK-STACK MEASUREMENT — BoxSV #42, design/issue42/G2.md slices 2b + 2c (one-output launch template).
 // LOCAL Script VM only: synthetic UTXOs, the suite's own disposable fixtures (NEVER FUND), no network.
 //
 //   node measure.js     (run vectors.js first: the measured transactions must be byte-identical to its evidence)
@@ -13,7 +13,11 @@
 //    growth inside an opcode cannot be missed. The ITEM peaks must be equal; the BYTE trace is >= the
 //    step-callback figure because this bsv build's OP_CAT overwrites the lower operand before popping the
 //    upper one (a transient buffer a post-opcode sample never sees): reported as intraOpTransientBytes.
-//  * P1-P4 are byte-identical rebuilds of the vectors.js chain, asserted against evidence/qps2-vectors.json.
+//  * Every method of the contract is measured, one vector per action (seal, transfer sealed/opened, open,
+//    reseal, list, delist, withdraw, addValue, claim) plus the deposit forms and the imported Box: the cases
+//    are byte-identical rebuilds of the vectors.js suite, asserted against evidence/qps2-vectors.json.
+//  * The verdict is per public method: every owner action shares the `move` body (one Lamport verifier), so
+//    the move peak is the max over all owner-action vectors; `claim` has no verifier and is reported alone.
 const fs = require('fs')
 const path = require('path')
 const L = require('./lib')
@@ -134,13 +138,30 @@ const evPath = path.join(__dirname, 'evidence', 'qps2-vectors.json')
 if (!fs.existsSync(evPath)) { console.error('run vectors.js first: evidence/qps2-vectors.json is missing'); process.exit(1) }
 const ev = JSON.parse(fs.readFileSync(evPath, 'utf8'))
 const C = L.loadContract()
-const ch = L.buildChain(C)
+const suite = L.buildSuite(C)
+// one vector per action of the contract, plus the deposit forms and the imported Box
 const CASES = [
-  ['P1', 'seal', ch.P1],
-  ['P2', 'transfer sealed', ch.P2],
-  ['P3', 'open', ch.P3],
-  ['P4', 'transfer opened', ch.P4],
+  ['P1', 'seal', suite.P1],
+  ['P2', 'transfer sealed', suite.P2],
+  ['P3', 'open', suite.P3],
+  ['P4', 'transfer opened', suite.P4],
+  ['P8', 'reseal', suite.P8],
+  ['P9', 'transfer the resealed Box', suite.P9],
+  ['P10', 'list', suite.P10],
+  ['P11', 'claim (no owner signature)', suite.P11],
+  ['P12', 'open after the claim', suite.P12],
+  ['P13', 'withdraw', suite.P13],
+  ['P14', 'addValue', suite.P14],
+  ['P18', 'addValue while PACKED', suite.P18],
+  ['P15', 'delist', suite.P15],
+  ['P7', 'seal of the continuation-form deposit', suite.P7],
+  ['P0S', 'seal of the deploy-form Box', suite.P0S],
+  ['P5', 'seal at 2^31 sats', suite.P5],
+  ['P17', 'transfer of the imported Box', suite.P17],
+  ['P7L', 'seal of the owner-literal continuation shape', suite.P7L],
 ]
+const CLAIM = 'P11' // the only vector that runs the claim body
+const MOVE_IDS = CASES.map(c => c[0]).filter(id => id !== CLAIM)
 // the measured transactions are the vectors' transactions, byte for byte
 for (const [id, , r] of CASES) {
   const p = ev.positives.find(x => x.id === id)
@@ -171,31 +192,43 @@ for (const [setName, flags] of [['rule', L.RULE_FLAGS], ['policy', L.POLICY_FLAG
   }
 }
 const protectedInputs = runs.map(c => ({ ...c, box: c.inputs.find(i => i.lockBytes > 1000) }))
-const maxItems = set => Math.max(...protectedInputs.filter(c => c.flags === set).map(c => c.box.peakStackItems))
-const maxBytes = set => Math.max(...protectedInputs.filter(c => c.flags === set).map(c => c.box.peakStackBytes))
-const maxTrueBytes = set => Math.max(...protectedInputs.filter(c => c.flags === set).map(c => c.box.truePeakStackBytes))
 const verdict = n => (n <= GO_THRESHOLD ? 'GO' : 'NO-GO')
+// the peak of one public method at one flag set: the max item peak over its vectors, and the max byte figures
+const peakOf = (set, ids) => {
+  const rows = protectedInputs.filter(c => c.flags === set && ids.includes(c.case))
+  const top = rows.reduce((a, c) => (c.box.peakStackItems > a.box.peakStackItems ? c : a), rows[0])
+  return {
+    flagValue: set === 'rule' ? L.RULE_FLAGS : L.POLICY_FLAGS, vectors: rows.length, peakCase: top.case,
+    peakStackItems: top.box.peakStackItems, peakStackBytes: Math.max(...rows.map(c => c.box.peakStackBytes)),
+    truePeakStackBytes: Math.max(...rows.map(c => c.box.truePeakStackBytes)),
+    headroomToThreshold: GO_THRESHOLD - top.box.peakStackItems, headroomToLimit: STACK_LIMIT - top.box.peakStackItems,
+  }
+}
 const probes = [
   limitProbe('995 pushes then 1 (final stack 996 items, never above 1000)', 995, 0),
   limitProbe('1100 pushes then 105 drops (peak 1100 > 1000, final stack 996)', 1100, 105),
   limitProbe('1100 pushes, no drop (final stack 1101 > 1000)', 1100, 0),
 ]
-const lockBytes = { deploy: ch.dep.tx.outputs[0].script.toBuffer().length, continuation: ch.P1.tx.outputs[0].script.toBuffer().length }
+const lockBytes = { deploy: suite.dep0.tx.outputs[0].script.toBuffer().length, continuation: suite.P1.tx.outputs[0].script.toBuffer().length }
 const out = {
-  suite: 'QPS2 (BoxSV #42 / G2 slice 2b) peak-stack measurement — LOCAL Script VM only; no relay/miner-policy or node result',
+  suite: 'QPS2 (BoxSV #42 / G2 slices 2b + 2c) peak-stack measurement — LOCAL Script VM only; no relay/miner-policy or node result',
   artifactMd5: ev.template.artifactMd5,
   limits: { stackItems: STACK_LIMIT, goThreshold: GO_THRESHOLD, maxScriptElementSize: bsv.Script.Interpreter.MAX_SCRIPT_ELEMENT_SIZE, maxScriptSize: bsv.Script.Interpreter.MAX_SCRIPT_SIZE },
-  lock: { ...lockBytes, chunks: ch.dep.tx.outputs[0].script.chunks.length },
-  runs: protectedInputs.map(c => ({ flags: c.flags, flagValue: c.flagValue, case: c.case, name: c.name, txBytes: c.txBytes, inputs: c.inputs })),
+  lock: { ...lockBytes, chunks: suite.dep0.tx.outputs[0].script.chunks.length },
+  runs: protectedInputs.map(c => ({ flags: c.flags, flagValue: c.flagValue, case: c.case, name: c.name, method: c.case === CLAIM ? 'claim' : 'move', txBytes: c.txBytes, inputs: c.inputs })),
   peaks: {
-    rule: { flagValue: L.RULE_FLAGS, peakStackItems: maxItems('rule'), peakStackBytes: maxBytes('rule'), truePeakStackBytes: maxTrueBytes('rule'), headroomToThreshold: GO_THRESHOLD - maxItems('rule'), headroomToLimit: STACK_LIMIT - maxItems('rule') },
-    policy: { flagValue: L.POLICY_FLAGS, peakStackItems: maxItems('policy'), peakStackBytes: maxBytes('policy'), truePeakStackBytes: maxTrueBytes('policy'), headroomToThreshold: GO_THRESHOLD - maxItems('policy'), headroomToLimit: STACK_LIMIT - maxItems('policy') },
+    move: { rule: peakOf('rule', MOVE_IDS), policy: peakOf('policy', MOVE_IDS) },
+    claim: { rule: peakOf('rule', [CLAIM]), policy: peakOf('policy', [CLAIM]) },
   },
-  verdict: { rule: verdict(maxItems('rule')), policy: verdict(maxItems('policy')) },
+  verdict: {
+    move: { rule: verdict(peakOf('rule', MOVE_IDS).peakStackItems), policy: verdict(peakOf('policy', MOVE_IDS).peakStackItems) },
+    claim: { rule: verdict(peakOf('rule', [CLAIM]).peakStackItems), policy: verdict(peakOf('policy', [CLAIM]).peakStackItems) },
+  },
   vmLimitProbe: probes,
-  note: 'The item peaks are identical at rule and policy flags: policy flags only add CLEANSTACK/MINIMALDATA/LOW-S/NULLFAIL style checks that reject or accept, they do not change the execution path of an accepted vector.',
+  note: 'The item peaks are identical at rule and policy flags: policy flags only add CLEANSTACK/MINIMALDATA/LOW_S/NULLFAIL style checks that reject or accept, they do not change the execution path of an accepted vector.',
 }
-check(out.peaks.rule.peakStackItems === out.peaks.policy.peakStackItems, 'item peak differs between rule and policy flags')
+check(out.peaks.move.rule.peakStackItems === out.peaks.move.policy.peakStackItems, 'move item peak differs between rule and policy flags')
+check(out.peaks.claim.rule.peakStackItems === out.peaks.claim.policy.peakStackItems, 'claim item peak differs between rule and policy flags')
 fs.mkdirSync(path.join(__dirname, 'evidence'), { recursive: true })
 fs.writeFileSync(path.join(__dirname, 'evidence', 'qps2-stack-measurement.json'), JSON.stringify(toStr(out), null, 1) + '\n')
 
@@ -206,8 +239,12 @@ for (const c of protectedInputs) {
 }
 for (const p of probes) console.log(`VM limit probe: ${p.label} -> observed peak ${p.observedPeakItems}, final ${p.finalItems}, ${p.acceptedAtRuleFlags ? 'ACCEPTED' : p.error}`)
 console.log(`QPS2 lock: deploy ${lockBytes.deploy} B, continuation ${lockBytes.continuation} B, ${out.lock.chunks} chunks`)
-console.log(`GO/NO-GO one-output Qps2Box.move peak stack ${out.peaks.rule.peakStackItems}/${STACK_LIMIT} items per protected input (max over P1-P4, rule flags ${L.RULE_FLAGS}) vs G2.md section 8 threshold ${GO_THRESHOLD} -> ${out.verdict.rule} (headroom ${out.peaks.rule.headroomToThreshold} items to the threshold, ${out.peaks.rule.headroomToLimit} to the limit); peak bytes ${out.peaks.rule.peakStackBytes} B (+${out.peaks.rule.truePeakStackBytes - out.peaks.rule.peakStackBytes} B intra-op)`)
-console.log(`GO/NO-GO one-output Qps2Box.move peak stack ${out.peaks.policy.peakStackItems}/${STACK_LIMIT} items per protected input (max over P1-P4, policy flags ${L.POLICY_FLAGS}) vs G2.md section 8 threshold ${GO_THRESHOLD} -> ${out.verdict.policy} (headroom ${out.peaks.policy.headroomToThreshold} items to the threshold, ${out.peaks.policy.headroomToLimit} to the limit); peak bytes ${out.peaks.policy.peakStackBytes} B`)
+const gonogo = (method, set, what) => `GO/NO-GO one-output Qps2Box.${method} peak stack ${out.peaks[method][set].peakStackItems}/${STACK_LIMIT} items per protected input (${what}, ${set} flags ${out.peaks[method][set].flagValue}) vs G2.md section 8 threshold ${GO_THRESHOLD} -> ${out.verdict[method][set]} (headroom ${out.peaks[method][set].headroomToThreshold} items to the threshold, ${out.peaks[method][set].headroomToLimit} to the limit); peak ${out.peaks[method][set].peakStackItems} items at case ${out.peaks[method][set].peakCase}, peak bytes ${out.peaks[method][set].peakStackBytes} B (+${out.peaks[method][set].truePeakStackBytes - out.peaks[method][set].peakStackBytes} B intra-op)`
+console.log(gonogo('move', 'rule', `max over ${out.peaks.move.rule.vectors} owner-action vectors`))
+console.log(gonogo('move', 'policy', `max over ${out.peaks.move.policy.vectors} owner-action vectors`))
+console.log(gonogo('claim', 'rule', 'the claim vector'))
+console.log(gonogo('claim', 'policy', 'the claim vector'))
 if (failures.length) { for (const f of failures) console.error('FAIL ' + f); console.log('QPS2 MEASUREMENT FAIL'); process.exit(1) }
-console.log(`QPS2 MEASUREMENT ${out.verdict.rule === 'GO' && out.verdict.policy === 'GO' ? 'PASS' : 'COMPLETE (NO-GO recorded)'}`)
-process.exit(out.verdict.rule === 'GO' && out.verdict.policy === 'GO' ? 0 : 2)
+const allGo = ['move', 'claim'].every(m => ['rule', 'policy'].every(s => out.verdict[m][s] === 'GO'))
+console.log(`QPS2 MEASUREMENT ${allGo ? 'PASS' : 'COMPLETE (NO-GO recorded)'}`)
+process.exit(allGo ? 0 : 2)
