@@ -1,12 +1,12 @@
 # #42 · Collection identity — issuerId, collectionId, boxId, the network byte and the template rule (G3 prep)
 
-Status: **design slice of G3 prep**, written by the glm lane on 2026-12-08. Extends `G2.md` §2 (codePart), §7 (official identity, CoA) and D4; byte contract as reproduced in G2 §3 (`G1.md` is on `design/42-g1-buyer-keys`, commit `73ce6ec`; it is not on master). Tool: `vault/qps2/collection.js`; descriptors: `vault/qps2/artifacts/collections/`. **Nothing here is funded, deployed, minted or sold, and nothing here creates the issuer identity**: that is an owner-approved key action (§2.1). The derivation rules were **approved by the owner on 2026-12-08 (D7)** and launch collections are **named by theme (D8)**; the launch collection of §5 still awaits its exact name. The only templates derived today are the local fixture and a testnet rehearsal.
+Status: **design slice of G3 prep**, written by the glm lane on 2026-12-08. Extends `G2.md` §2 (codePart), §7 (official identity, CoA) and D4; byte contract as reproduced in G2 §3 (`G1.md` is on `design/42-g1-buyer-keys`, commit `73ce6ec`; it is not on master). Tool: `vault/qps2/collection.js`; descriptors: `vault/qps2/artifacts/collections/`. **Nothing here is funded, deployed, minted or sold, and nothing here creates the issuer identity**: that is an owner-approved key action (§2.1). The derivation rules were **approved by the owner on 2026-12-08 (D7)** and launch collections are **named by theme (D8)**; the launch collection of §5 is named `BoxSV Country` (D8). The only templates derived today are the local fixture and a testnet rehearsal.
 
 ## 0. What this fixes, and what it leaves open
 
 Fixed, byte-exactly: how `issuerId`, `collectionId` and `boxId(n)` are derived; which identities may exist on which network; what "the template hash of a collection" is and that the Classic pin equals it; the two collections that exist now (the `lib.js` fixture and the G3 testnet rehearsal) with their masked template hashes.
 
-Open: the BoxSV issuer identity key (does not exist), the launch collection's ids and pin (cannot exist before the key), the owner's confirmation of the collection's exact name, and every wallet / checker / `check.html` wiring of the pins (§8).
+Open: the BoxSV issuer identity key (does not exist), the launch collection's ids and pin (cannot exist before the key), the owner's creation of the issuer identity key, and every wallet / checker / `check.html` wiring of the pins (§8).
 
 ## 1. Notation
 
@@ -92,12 +92,12 @@ What the tool asserts before it writes a descriptor: the artifact is the release
 
 ## 5. Collections
 
-| | `fixture` | `g3-testnet` | launch collection — **rules approved, named by theme, exact name pending** |
+| | `fixture` | `g3-testnet` | launch collection — **rules approved, named by theme (D7, D8)** |
 |---|---|---|---|
-| Status | the `lib.js` constants (§2.6), local vectors only | the **G3 rehearsal collection** | **D7 approved, D8 named by theme; exact name being confirmed** |
+| Status | the `lib.js` constants (§2.6), local vectors only | the **G3 rehearsal collection** | **D7 approved; D8 named by theme - `BoxSV Country`** |
 | `network` | `00` | `01` testnet | `02` mainnet |
 | Issuer | `--issuer-id` / `--collection-id` overrides | test identity, label `g3-test` | the BoxSV issuer identity key — **not created** |
-| `name` | `fixture` (metadata only; not hashed) | `Genesis (testnet rehearsal)` | `BoxSV Countries` (proposed, D8) |
+| `name` | `fixture` (metadata only; not hashed) | `Genesis (testnet rehearsal)` | `BoxSV Country` (D8) |
 | `size` | 1 (the suite's Box 0001) | 201 | 201 |
 | `issuerId` | `1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570` | `c588e9c3efbea7445e8a72908670506aeb7d3c4f35a409ce9396f17e1c93980a` | pending the key |
 | `collectionId` | `48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5` | `47981964fd629511d9bec0b66dcaf6b80ae57119455e75526e778c8007c0f64b` | pending the key |
@@ -106,13 +106,13 @@ What the tool asserts before it writes a descriptor: the artifact is the release
 
 `g3-testnet`: Box #1 `a569bb06ccfad7c08d34ff84edc690ba187524c41226ad491d037fe179315550`, Box #201 `f22de376d9e3902405c390ef25a5b46083de3c9c25e88ae6494f591cce3727b2`. Its pin is for testnet Classic mints of the rehearsal only.
 
-**The launch collection.** Decided on #42: the rules (D7), and that launch collections are **named by theme**, so that later launches each carry their own theme name (D8). The first theme is countries - which is what the 201 Boxes are. Proposed exact name: `BoxSV Countries`; size 201; network 02. Not fixed, because they derive from a key that does not exist: `issuerId`, `collectionId`, every `boxId`, the masked template hash and the Classic pin. When the owner has created the issuer identity (§2.1), the descriptor is produced — and reviewed — with:
+**The launch collection.** Decided on #42: the rules (D7), and that launch collections are **named by theme**, so that later launches each carry their own theme name (D8). The first theme is countries - which is what the 201 Boxes are. Exact name (owner, 2026-12-08): `BoxSV Country`; size 201; network 02. Not fixed, because they derive from a key that does not exist: `issuerId`, `collectionId`, every `boxId`, the masked template hash and the Classic pin. When the owner has created the issuer identity (§2.1), the descriptor is produced — and reviewed — with:
 
 ```
-node collection.js --network 02 --issuer-key <33-byte compressed public key of the issuer identity> --name "BoxSV Countries" --size 201 --label boxsv-countries
+node collection.js --network 02 --issuer-key <33-byte compressed public key of the issuer identity> --name "BoxSV Country" --size 201 --label boxsv-country
 ```
 
-and its `collectionId` and `classicPin` published (boxsv.com, `check.html`, G2 §7) before the first Classic mint. Approved so far: (1) the rules (D7). Still to confirm or approve: (2) the exact name (`BoxSV Countries`) and the size; (3) the creation of the issuer identity key; (4) the resulting ids and pin.
+and its `collectionId` and `classicPin` published (boxsv.com, `check.html`, G2 §7) before the first Classic mint. Approved so far: (1) the rules (D7); (2) the name `BoxSV Country` (D8) and the size, 201. Still to approve: (3) the creation of the issuer identity key; (4) the resulting ids and pin.
 
 ## 6. The tool — `vault/qps2/collection.js`
 
@@ -171,7 +171,7 @@ The key of the last three rows is the curve generator, whose private key (1) is 
 ## 8. Not done · not verified · open
 
 - **Issuer identity**: not created. Owner-approved key action before G5; until it exists the launch collection has no ids, no template hash and no pin.
-- **Launch collection**: rules approved and named by theme (D7, D8); exact name being confirmed (§5). No mainnet descriptor is generated or committed; the tool's network-02 path takes `--issuer-key` only and is exercised in memory (self-test `b2`, `c3`), never written.
+- **Launch collection**: rules approved, named by theme - `BoxSV Country`, 201 (D7, D8; §5). No mainnet descriptor is generated or committed; the tool's network-02 path takes `--issuer-key` only and is exercised in memory (self-test `b2`, `c3`), never written.
 - **Not wired**: the wallet's and `check.html`'s pins (G2 §7, §10 — the desktop shell ships a network-0 fixture pin), the CoA builder and verifier, the Classic mint that writes `classicPin`, and a recogniser that maps an on-chain lock script to its descriptor. `template-core.js` has the locator such a checker needs.
 - **Test-issuer collections cannot sign certificates** (§2.2); the rehearsal collection rehearses identity, template and pin.
 - **Not verified**: nothing on this page was run against a node or a network — the template hashes are properties of the compiled artifact under the local build; the artifact itself carries the G2 caveats (local JS interpreter, relay policy unverified).
