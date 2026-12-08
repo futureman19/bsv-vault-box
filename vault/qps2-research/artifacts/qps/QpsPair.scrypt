@@ -1,0 +1,190 @@
+
+contract QpsPair {
+  bytes origin;
+  @state int phase;
+  @state bytes ownerCommit;
+  @state bytes commitSetRoot;
+  bytes __scrypt_ts_ctx_version;
+  bytes __scrypt_ts_ctx_hashprevouts;
+  bytes __scrypt_ts_ctx_hashsequence;
+  bytes __scrypt_ts_ctx_hashoutputs;
+  int __scrypt_ts_ctx_locktime;
+  int __scrypt_ts_ctx_sequence;
+  SigHashType __scrypt_ts_ctx_sighashtype;
+  bytes __scrypt_ts_ctx_outpoint_txid;
+  int __scrypt_ts_ctx_outpoint_outputindex;
+  bytes __scrypt_ts_ctx_scriptcode;
+  int __scrypt_ts_ctx_value;
+  bytes __scrypt_ts_prevouts;
+  constructor(bytes origin, int phase, bytes ownerCommit, bytes commitSetRoot) {
+    this.origin = origin;
+    this.phase = phase;
+    this.ownerCommit = ownerCommit;
+    this.commitSetRoot = commitSetRoot;
+  }
+  public function move(bytes[256] pqSig, bytes[512] pqPk, int action, bytes recipientCommit, bytes[4] slots, bytes exitHash, bytes parent, PubKey sponsor, Sig sponsorSig, bytes fundingPrefix, bytes fundingLocktime, int fundingValue, int change, SigHashPreimage __scrypt_ts_txPreimage, bytes __scrypt_ts_prevouts) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_version = SigHash.nVersion(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashprevouts = SigHash.hashPrevouts(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashsequence = SigHash.hashSequence(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashoutputs = SigHash.hashOutputs(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_locktime = SigHash.nLocktime(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_sequence = SigHash.nSequence(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_sighashtype = SigHash.sigHashType(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_outpoint_outputindex = unpack(SigHash.outpoint(__scrypt_ts_txPreimage)[32 :]);
+    this.__scrypt_ts_ctx_outpoint_txid = SigHash.outpoint(__scrypt_ts_txPreimage)[0:32];
+    this.__scrypt_ts_ctx_scriptcode = SigHash.scriptCode(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_value = SigHash.value(__scrypt_ts_txPreimage);
+    require(hash256(__scrypt_ts_prevouts) == this.__scrypt_ts_ctx_hashprevouts);
+    this.__scrypt_ts_prevouts = __scrypt_ts_prevouts;
+    require(this.__scrypt_ts_ctx_sighashtype == b'41');
+    require(this.__scrypt_ts_ctx_version == b'02000000');
+    require(len(this.origin) == 36);
+    require(len(recipientCommit) == 64);
+    require(len(exitHash) == 20);
+    require(len(this.__scrypt_ts_prevouts) == 72 || len(this.__scrypt_ts_prevouts) == 108);
+    require(this.__scrypt_ts_ctx_value == 1);
+    require(len(parent) == 32);
+    require(sha256(parent) == this.__scrypt_ts_ctx_outpoint_txid);
+    require(len(this.ownerCommit) == 64);
+    bytes c0 = this.ownerCommit[0 : 32];
+    bytes c1 = this.ownerCommit[32 : 64];
+    require(c0 != c1);
+    int role = this.__scrypt_ts_ctx_outpoint_outputindex;
+    require(role <= 1);
+    bytes myPkHash = this.ownerCommit[role * 32 : role * 32 + 32];
+    bytes DOMAIN = b'5150532d30312d424f5853562d504149522d56312d544553544e4554';
+    Sha256 M = sha256(DOMAIN + this.__scrypt_ts_ctx_version + this.__scrypt_ts_ctx_hashprevouts + this.__scrypt_ts_ctx_hashsequence + this.__scrypt_ts_ctx_outpoint_txid + Utils.toLEUnsigned(role, 4) + sha256(this.__scrypt_ts_ctx_scriptcode) + Utils.toLEUnsigned(this.__scrypt_ts_ctx_value, 8) + Utils.toLEUnsigned(this.__scrypt_ts_ctx_sequence, 4) + this.__scrypt_ts_ctx_hashoutputs + Utils.toLEUnsigned(this.__scrypt_ts_ctx_locktime, 4) + this.__scrypt_ts_ctx_sighashtype);
+    bytes pkConcat = b'';
+    loop (512) : i {
+        require(len(pqPk[i]) == 32);
+        pkConcat = pkConcat + pqPk[i];
+      }
+    require(sha256(pkConcat) == myPkHash);
+    int cur = Utils.fromLEUnsigned(M);
+    loop (256) : i {
+        require(len(pqSig[i]) == 32);
+        int bit = cur % 2;
+        cur = (cur >> 1);
+        bytes expected = bit == 0 ? pqPk[2 * i] : pqPk[2 * i + 1];
+        require(sha256(pqSig[i]) == expected);
+      }
+    if(action != 4) {
+        bytes empty64 = b'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
+        bytes empty32 = b'0000000000000000000000000000000000000000000000000000000000000000';
+        require(len(slots[0]) == 64);
+        require(len(slots[1]) == 64);
+        require(len(slots[2]) == 64);
+        require(len(slots[3]) == 64);
+        require(sha256(slots[0] + slots[1] + slots[2] + slots[3]) == this.commitSetRoot);
+        require(recipientCommit != empty64);
+        bytes r0 = recipientCommit[0 : 32];
+        bytes r1 = recipientCommit[32 : 64];
+        require(r0 != empty32);
+        require(r1 != empty32);
+        require(r0 != r1);
+        require(r0 != c0);
+        require(r0 != c1);
+        require(r1 != c0);
+        require(r1 != c1);
+        int occurrences = 0;
+        bytes newConcat = b'';
+        loop (4) : i {
+          bool isTarget = slots[i] == recipientCommit;
+          occurrences = occurrences + (isTarget ? 1 : 0);
+          bytes base = isTarget ? empty64 : slots[i];
+          bytes h0 = base[0 : 32];
+          bytes h1 = base[32 : 64];
+          bool kill0 = h0 == r0 || h0 == r1 || h0 == c0 || h0 == c1;
+          bool kill1 = h1 == r0 || h1 == r1 || h1 == c0 || h1 == c1;
+          newConcat = newConcat + (kill0 ? empty32 : h0) + (kill1 ? empty32 : h1);
+        }
+        require(occurrences == 1);
+        this.commitSetRoot = sha256(newConcat);
+        if(action == 2) {
+          bytes s0 = newConcat[0 : 64];
+          bytes s1 = newConcat[64 : 128];
+          bytes s2 = newConcat[128 : 192];
+          bytes s3 = newConcat[192 : 256];
+          bytes s0a = s0[0 : 32];
+          bytes s0b = s0[32 : 64];
+          bytes s1a = s1[0 : 32];
+          bytes s1b = s1[32 : 64];
+          bytes s2a = s2[0 : 32];
+          bytes s2b = s2[32 : 64];
+          bytes s3a = s3[0 : 32];
+          bytes s3b = s3[32 : 64];
+          bool u0 = s0 != empty64 && s0a != empty32 && s0b != empty32 && s0a != s0b && s0a != r0 && s0a != r1 && s0b != r0 && s0b != r1 && s1 != s0 && s2 != s0 && s3 != s0;
+          bool u1 = s1 != empty64 && s1a != empty32 && s1b != empty32 && s1a != s1b && s1a != r0 && s1a != r1 && s1b != r0 && s1b != r1 && s0 != s1 && s2 != s1 && s3 != s1;
+          bool u2 = s2 != empty64 && s2a != empty32 && s2b != empty32 && s2a != s2b && s2a != r0 && s2a != r1 && s2b != r0 && s2b != r1 && s0 != s2 && s1 != s2 && s3 != s2;
+          bool u3 = s3 != empty64 && s3a != empty32 && s3b != empty32 && s3a != s3b && s3a != r0 && s3a != r1 && s3b != r0 && s3b != r1 && s0 != s3 && s1 != s3 && s2 != s3;
+          require(u0 || u1 || u2 || u3);
+        }
+      }
+    bytes changeOutput = b'';
+    if(len(this.__scrypt_ts_prevouts) == 108) {
+        require(len(sponsor) == 33);
+        require(sponsorSig[len(sponsorSig) - 1 : len(sponsorSig)] == b'41');
+        require(checkSig(sponsorSig, sponsor));
+        require(len(fundingPrefix) >= 47 && len(fundingPrefix) <= 155);
+        require(fundingPrefix[4 : 5] == b'01');
+        int unlockSize = Utils.fromLEUnsigned(fundingPrefix[41 : 42]);
+        require(unlockSize <= 108);
+        require(len(fundingPrefix) == 47 + unlockSize);
+        require(fundingPrefix[46 + unlockSize : len(fundingPrefix)] == b'01');
+        require(len(fundingLocktime) == 4);
+        require(fundingValue > 0 && fundingValue <= 2100000000000000);
+        require(change >= 0 && change < fundingValue);
+        require(fundingValue - change <= 10000);
+        bytes fundingOutput = Utils.buildOutput(Utils.buildPublicKeyHashScript(hash160(sponsor)), fundingValue);
+        Sha256 fundingTxid = hash256(fundingPrefix + fundingOutput + fundingLocktime);
+        require(this.__scrypt_ts_prevouts[72 : len(this.__scrypt_ts_prevouts)] == fundingTxid + b'00000000');
+        if(change > 0) {
+          changeOutput = Utils.buildOutput(Utils.buildPublicKeyHashScript(hash160(sponsor)), change);
+        }
+      } else {
+        require(fundingValue == 0 && change == 0);
+        require(len(fundingPrefix) == 0 && len(fundingLocktime) == 0);
+        require(len(sponsor) == 0 && len(sponsorSig) == 0);
+      }
+    bytes pair = this.__scrypt_ts_ctx_outpoint_txid + b'00000000' + this.__scrypt_ts_ctx_outpoint_txid + b'01000000';
+    if(this.phase == 0) {
+        require(action == 0);
+        require(role == 0);
+        require(this.__scrypt_ts_prevouts[0 : 36] == this.origin);
+        require(this.__scrypt_ts_prevouts[36 : 72] == this.__scrypt_ts_ctx_outpoint_txid + b'00000000');
+        require(recipientCommit != this.ownerCommit);
+        this.ownerCommit = recipientCommit;
+        this.phase = 1;
+      } else {
+        require(this.__scrypt_ts_prevouts[0 : 72] == pair);
+        if(action == 1) {
+          require(this.phase == 1);
+          require(recipientCommit != this.ownerCommit);
+          this.ownerCommit = recipientCommit;
+          this.phase = 2;
+        } else if(action == 2) {
+          require(this.phase == 2);
+          require(recipientCommit != this.ownerCommit);
+          this.ownerCommit = recipientCommit;
+        } else if(action == 3) {
+          require(this.phase == 2);
+          require(recipientCommit != this.ownerCommit);
+          this.ownerCommit = recipientCommit;
+          this.phase = 3;
+        } else {
+          require(action == 4 && this.phase == 3);
+        }
+      }
+    bytes outputs = b'';
+    if(action == 4) {
+        bytes pay = Utils.buildOutput(b'76a914' + exitHash + b'88ac', 1);
+        outputs = pay + pay;
+      } else {
+        bytes continuation = this.buildStateOutput(1);
+        outputs = continuation + continuation;
+      }
+    require(this.__scrypt_ts_ctx_hashoutputs == hash256(outputs + changeOutput));
+  }
+  function buildStateOutput(int amount) : bytes {  return Utils.buildOutput(this.getStateScript(), amount);}
+}

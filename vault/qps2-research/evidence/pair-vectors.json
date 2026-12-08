@@ -1,0 +1,577 @@
+{
+  "suite": "QPS-01 QpsPair v6 consume-once sponsored-shape vectors (current+target consumption, per-half hygiene, current-half distinctness, last-slot liveness)",
+  "artifact": "vault/artifacts/qps/QpsPair.json",
+  "compiler": "scryptc 1.20.0+commit.693498a",
+  "ruleFlags": 853638,
+  "policyFlags": 870366,
+  "txVersion": 2,
+  "vectors": [
+    {
+      "id": "P1",
+      "label": "deposit sponsored 3-in/3-out fee=500 rotate K0->K1 (consume slot0)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txBytes": 173883,
+      "fee": 500
+    },
+    {
+      "id": "P2",
+      "label": "seal sponsored rotate K1->K2 (consume slot1)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txBytes": 249243
+    },
+    {
+      "id": "P3",
+      "label": "transfer sponsored rotate K2->K3 (phase stays 2, consume slot2)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txBytes": 249243
+    },
+    {
+      "id": "P4",
+      "label": "open sponsored rotate K3->K4 (phase 2->3, consume slot3)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txBytes": 249242
+    },
+    {
+      "id": "P5",
+      "label": "withdraw sponsored -> 2x P2PKH(exitHash) disclosed exit (registry exempt)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txBytes": 151089
+    },
+    {
+      "id": "C1",
+      "label": "template codePart + origin immutable across rotation; state rotates to fresh commit + consumed root",
+      "ok": true,
+      "sameTemplate": true,
+      "sameOrigin": true,
+      "rotated": true
+    },
+    {
+      "id": "P6",
+      "label": "deposit UNSPONSORED 2-in/2-out zero fee (consume slot0)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 0,
+      "txBytes": 173395,
+      "fee": 0
+    },
+    {
+      "id": "P7",
+      "label": "seal UNSPONSORED 2-in/2-out zero fee (consume slot1)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 0,
+      "txBytes": 248452
+    },
+    {
+      "id": "N1",
+      "label": "legacy ECDSA owner sig alone cannot move pair",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_INVALID_SPLIT_RANGE",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_INVALID_SPLIT_RANGE"
+    },
+    {
+      "id": "N2",
+      "label": "role-key swap (companion key on origin role)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N3",
+      "label": "transfer with NO rotation (recipientCommit==current, consumed slot)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N4",
+      "label": "sponsor fee > 10000 (fee=10001)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 10001,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N5",
+      "label": "sponsor change diverted to attacker",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+    },
+    {
+      "id": "N6",
+      "label": "funding value witness mismatch (fundingTxid)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N7",
+      "label": "non-canonical funding scriptSig (109B) -> prefix bounds",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N8",
+      "label": "pair input order swapped -> ordered provenance",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N9",
+      "label": "wrong-phase action (withdraw at phase 2)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N10",
+      "label": "post-sign extra output -> binding SCRIPT_ERR_VERIFY (Kimi R5 finding 3: label corrected from NULLFAIL)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 499,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N11",
+      "label": "non-minimal push ACCEPTED at rule era (disclosed residual)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500
+    },
+    {
+      "id": "N11-policy",
+      "label": "LABELED wallet-policy gate REJECTS non-minimal push (NOT consensus)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_MINIMALDATA",
+      "ok": true,
+      "expectedCause": "SCRIPT_ERR_MINIMALDATA"
+    },
+    {
+      "id": "N12",
+      "label": "sighash scope FIRST-byte 41->01 (re-signed PQ) -> rejected at Push-TX preimage binding (scope assert downstream)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N13",
+      "label": "covenant sponsorSig ARGUMENT byte flipped -> sponsor checkSig assert fails (direct)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_CHECKSIGVERIFY"
+    },
+    {
+      "id": "N14",
+      "label": "sponsor substituted but change still to original sponsor",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N15",
+      "label": "prior-owner K2 cannot spend K3-rotated successor",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N16",
+      "label": "ledger second-spend of sealed pair rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "ledger second-spend 1c3efdbaf74bbc63483ff70bd9dade73550ae3f75c9423fd7b11c4649d4be7b2:0",
+      "ok": true,
+      "expectedCause": "ledger second-spend (prefix)"
+    },
+    {
+      "id": "N17",
+      "label": "principal value != 1 sat rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 1499,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N18",
+      "label": "reactivation to consumed commit K1 (slot emptied) rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY"
+    },
+    {
+      "id": "N19",
+      "label": "duplicate slot (target commit occurs twice) rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY"
+    },
+    {
+      "id": "N20",
+      "label": "empty target commit (64 zero bytes) rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N21",
+      "label": "partial-role rotation (mixed origin/companion halves) rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N22",
+      "label": "slot 63 bytes rejected (length check)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY"
+    },
+    {
+      "id": "N23",
+      "label": "registry root mismatch (reordered slots) rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N24",
+      "label": "funding input P2PKH scriptSig byte flipped -> funding input validation fails",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+    },
+    {
+      "id": "N25",
+      "label": "genuine surplus item PREPENDED accepted at rule era (disclosed CLEANSTACK residual)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500
+    },
+    {
+      "id": "N25-policy",
+      "label": "LABELED wallet-policy gate REJECTS surplus (CLEANSTACK, NOT consensus)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_CLEANSTACK",
+      "ok": true,
+      "expectedCause": "SCRIPT_ERR_CLEANSTACK"
+    },
+    {
+      "id": "N26a",
+      "label": "genesis K0->K1 deposit authorized (current K0 + target K1 both consumed)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500
+    },
+    {
+      "id": "N26b",
+      "label": "reactivation K1->K0 rejected (genesis K0 slot consumed, occ==0)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_NUMEQUALVERIFY"
+    },
+    {
+      "id": "N26c",
+      "label": "K0 reuse on second distinct message rejected (prior owner after rotation)",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 600,
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N26-distinct",
+      "label": "K0 authorizations bind distinct messages/txids",
+      "ok": true
+    },
+    {
+      "id": "N27",
+      "label": "cross-half reuse (recipient origin half == current companion half) rejected",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N28",
+      "label": "legitimate no-current-entry deposit authorized (current owner absent from registry)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500
+    },
+    {
+      "id": "N29-ctrl",
+      "label": "same-shape version-2 correct-TESTNET-domain deposit ACCEPTED (positive control)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "preimageVersion": "02000000"
+    },
+    {
+      "id": "N29",
+      "label": "otherwise-valid VERSION-1 deposit (P1 shape, fresh matching Lamport) rejected by in-Script version assert",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "preimageVersion": "01000000",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N30",
+      "label": "otherwise-valid version-2 deposit with wrong-network (MAINNET-domain) Lamport rejected on TESTNET template",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_EQUALVERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "preimageVersion": "02000000",
+      "expectedCause": "SCRIPT_ERR_EQUALVERIFY"
+    },
+    {
+      "id": "N29-isolation",
+      "label": "version/network controls are otherwise-valid P1-shape deposits differing ONLY in version/domain (distinct txids; preimage versions asserted)",
+      "ok": true
+    },
+    {
+      "id": "N31",
+      "label": "identical CURRENT role halves (ownerCommit=K||K) direct phase-1 seal -> rejected by in-Script c0!=c1",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "txid": "805d4140ecf16945d0e85771756862d8aebe4154df7617e4ef730a3adc7d7ea2",
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N31-isolation",
+      "label": "both role signatures used the SAME Lamport secret array on DISTINCT messages (reviewer R6 attack shape reproduced); identical-current-halves state rejected in-Script",
+      "ok": true,
+      "observations": [
+        {
+          "role": "00000000",
+          "message": "5e0b52bbc3f397afe8b382743e184ea040cf44ad607bb4b8e7a990f0b6ea2747",
+          "usedSharedSecrets": true
+        },
+        {
+          "role": "01000000",
+          "message": "06e4ee9546361a8deef0e1855696859a85737284fd68608765df2e45fcc613a3",
+          "usedSharedSecrets": true
+        }
+      ],
+      "distinctMessages": true,
+      "bothSharedSecrets": true,
+      "rejected": true
+    },
+    {
+      "id": "N31-ctrl",
+      "label": "same-shape direct phase-1 seal with DISTINCT current halves (c0!=c1) -> ACCEPTED (positive control)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txid": "0a8ac57e229c9ff54ea66c8f629b9611635b157b3bafab7ce9eb93dec3dcd015"
+    },
+    {
+      "id": "N32",
+      "label": "LAST sealed transfer consuming the FINAL successor (exact manager-probe shape) rejected by v6 survivor rule",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "txid": "6de6672ae9059dcad42d5411c1c143646f5cba6da964b49c6e2645695dc3588c",
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N32-open",
+      "label": "same-state action-3 OPEN into the LAST successor ACCEPTED (positive control; fee 600 => distinct tx from P4)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 600,
+      "txid": "24408ae0961758e326a979395b32d96e81f8238e85f87359fddd27d0820fdf15"
+    },
+    {
+      "id": "N32-withdraw",
+      "label": "withdraw after the last-successor open remains VALID (disclosed phase-3 P2PKH exit)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txid": "c079f08578a5cfb2b1ecea4a66cc55ebac6689efe0108c34a8cdce4bb49e57f1"
+    },
+    {
+      "id": "N32-isolation",
+      "label": "N32 terminal registry would be ALL-EMPTY (manager stranding state); same-state open control accepted with a distinct txid; withdrawal after open valid",
+      "ok": true,
+      "terminalSlotsAllEmpty": true,
+      "n32Txid": "6de6672ae9059dcad42d5411c1c143646f5cba6da964b49c6e2645695dc3588c",
+      "openTxid": "24408ae0961758e326a979395b32d96e81f8238e85f87359fddd27d0820fdf15",
+      "withdrawTxid": "c079f08578a5cfb2b1ecea4a66cc55ebac6689efe0108c34a8cdce4bb49e57f1"
+    },
+    {
+      "id": "N33",
+      "label": "transfer whose per-half cleanup disables the only remaining raw slot (nonzero Z||empty residual) rejected by v6 survivor rule",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "txid": "76d518d0ebc6062fbe49eb1cc508580b42b8535446a659b2a3a54772620585ec",
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N33-isolation",
+      "label": "post-cleanup registry STILL holds a NONZERO 32-byte residual (Z||empty) — the rejection is not a nonzero-slot count",
+      "ok": true,
+      "residualSlot": "0094529e86c091bcbc10067557f8908bfe5068f9d2730f8c09d16d705ccb3f270000000000000000000000000000000000000000000000000000000000000000",
+      "residualNonZero": true
+    },
+    {
+      "id": "N33-ctrl",
+      "label": "same shape WITH one fully usable survivor slot -> ACCEPTED (isolates the survivor rule)",
+      "expect": "accept",
+      "success": true,
+      "error": null,
+      "ok": true,
+      "actualFeeSats": 500,
+      "txid": "d37871700863b7c6ad67b3faa1b7bf8ed6f8a49728ffc3af9e34c38c8404afe1"
+    },
+    {
+      "id": "N34",
+      "label": "transfer leaving DUPLICATE remaining whole commits (S twice, occ==2 at open) rejected by v6 survivor rule",
+      "expect": "reject",
+      "success": false,
+      "error": "SCRIPT_ERR_VERIFY",
+      "ok": true,
+      "actualFeeSats": 500,
+      "txid": "e308154d8f70741ee347275f75f949063313e14f85c76639c2546695ed104696",
+      "expectedCause": "SCRIPT_ERR_VERIFY"
+    },
+    {
+      "id": "N34-isolation",
+      "label": "cleaned registry keeps TWO nonzero identical whole commits — surviving bytes alone are not openness",
+      "ok": true,
+      "duplicateSurvivors": true
+    }
+  ],
+  "pass": 57,
+  "total": 57,
+  "allPass": true,
+  "sponsoredTxBytes": 173883,
+  "lockBytes": 49006,
+  "note": "LOCAL serialized real Script VM only (post-Chronicle rule era 853638); not native-node consensus, not relay, not mined, not a quantum-security claim. v5 consume-once WHOLE-commit registry: occ==1 on the target PLUS per-half hygiene emptying every registry half matching a target/current half (no reactivation incl. genesis-owner N26, no partial-role/cross-half reuse N19/N27); PLUS UNCONDITIONAL in-Script current-half distinctness c0!=c1 (Kimi R6 finding 1 — closes an accepted K||K phase-1 state whose seal would sign two distinct role messages with the SAME Lamport key; N31 reproduces the attack shape and is rejected SCRIPT_ERR_VERIFY, N31-isolation confirms same-secret/distinct-message, N31-ctrl distinct-current control accepted). v6 LAST-SLOT LIVENESS (Codex R7 finding 1 / manager probe last-slot-manager-probe.js reproduced:true on parent 1282a7b): every action-2 sealed transfer must preserve at least one GENUINELY USABLE opening successor AFTER per-half cleanup (whole non-empty slot, both halves non-empty and distinct, disjoint from the new current halves, occurring exactly once) — N32 exact manager-probe boundary rejected SCRIPT_ERR_VERIFY, N32-open same-state open into the last successor ACCEPTED, N32-withdraw disclosed exit after open VALID, N32-isolation all-empty terminal registry asserted; N33 nonzero-but-partially-cleaned residual rejected (not a nonzero-slot count) + N33-ctrl accepted with one usable survivor; N34 duplicate remaining whole commits rejected + N34-isolation. Deposit/seal/open/withdraw semantics UNCHANGED; opening may consume the last slot. Legitimate no-current-entry path preserved (P1/N28). Sponsor grammar UNCHANGED (ECDSA fee-payer, not custody). Push-level malleability residual DISCLOSED (N11 non-minimal push + N25 genuine PREPEND surplus accepted at rule era; labeled wallet-policy gate rejects; N24 appended item is ABI-shape failure, NOT surplus). Withdrawal action4 is a disclosed P2PKH exit."
+}

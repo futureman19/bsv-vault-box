@@ -1,0 +1,4557 @@
+{
+  "suite": "QPS2 (BoxSV #42 / G2 contract task 2a) peak-stack measurement — LOCAL Script VM only",
+  "generatedBy": "node measure-stack.js (offline)",
+  "environment": {
+    "node": "v24.13.0",
+    "bsv": "1.0.5",
+    "scryptlib": "2.2.6",
+    "scrypt-ts": "1.4.5",
+    "vmFileMd5": "60c25d47c30f4b1e1f44270e69654ef2"
+  },
+  "vmLimits": {
+    "stackPlusAltstackItems": 1000,
+    "MAX_SCRIPT_SIZE": 9007199254740991,
+    "MAX_OPCODE_COUNT": 9007199254740991,
+    "MAX_SCRIPT_ELEMENT_SIZE": 9007199254740991,
+    "note": "This JS interpreter checks stack+altstack > 1000 only on the stack left AFTER each script (unlock, then lock) has fully run (dist/main.js L8204), not after every opcode. See vmLimitProbe: a lock that transiently holds 1100 items and ends with one is ACCEPTED locally. \"Pass at rule flags\" therefore does not prove consensus stack compliance; the measured peak is the only local evidence."
+  },
+  "vmLimitProbe": [
+    {
+      "label": "transient 1100 items then back to one item",
+      "lockOps": 2201,
+      "observedPeakItems": 1100,
+      "finalItems": 1,
+      "acceptedAtRuleFlags": true,
+      "error": null
+    },
+    {
+      "label": "final stack exactly 1000 items",
+      "lockOps": 1000,
+      "observedPeakItems": 1000,
+      "finalItems": 1000,
+      "acceptedAtRuleFlags": true,
+      "error": null
+    },
+    {
+      "label": "final stack 1001 items",
+      "lockOps": 1001,
+      "observedPeakItems": 1001,
+      "finalItems": 1001,
+      "acceptedAtRuleFlags": false,
+      "error": "SCRIPT_ERR_STACK_SIZE"
+    }
+  ],
+  "flags": {
+    "rule": 853638,
+    "policy": 870366
+  },
+  "method": "bench.js instrumentedVerify step callback sampled after every opcode (peakStackItems / peakStackBytes), cross-checked by wrapping the Stack prototype push/splice/write for the same verify (tracePeak*): item peaks must be equal; the byte trace is >= because of the intra-OP_CAT transient",
+  "thresholds": {
+    "goNoGo": 950,
+    "stackLimit": 1000
+  },
+  "cases": [
+    {
+      "case": "QpsLock.migrate.P1",
+      "contract": "QpsLock",
+      "method": "migrate",
+      "vector": "P1",
+      "variant": null,
+      "label": "authorized PQ migration to fresh committed key K1",
+      "shape": "1 protected input (single owner role) / 1 output, 1000 sats in and out, zero fee",
+      "txBytes": 117945,
+      "inputs": 1,
+      "outputs": 1,
+      "protectedInputs": [
+        0
+      ],
+      "lockBytes": [
+        46073
+      ],
+      "unlockBytes": [
+        71744
+      ],
+      "unlockChunks": [
+        774
+      ],
+      "ops": [
+        41061
+      ],
+      "execOps": [
+        35088
+      ],
+      "sha256Ops": [
+        261
+      ],
+      "txOpsAllInputs": 41061,
+      "peakStackItems": [
+        850
+      ],
+      "peakStackBytes": [
+        410718
+      ],
+      "tracePeakStackItems": [
+        850
+      ],
+      "tracePeakStackBytes": [
+        456853
+      ],
+      "intraOpTransientBytes": [
+        46135
+      ],
+      "txPeakStackItems": 850,
+      "txPeakStackBytes": 410718,
+      "postGadgetPeakItems": 821,
+      "headroomToThreshold": 100,
+      "headroomToLimit": 150,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1286,
+          "opcode": "OP_1",
+          "executedOps": 1345,
+          "witnessItems": 774,
+          "workingItems": 76,
+          "altstackItems": 0,
+          "largestItems": [
+            46232,
+            46232,
+            46232,
+            46073,
+            46063,
+            33
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 39870,
+          "opcode": "OP_PICK",
+          "executedOps": 34672,
+          "items": 816,
+          "largestItems": [
+            46232,
+            46135,
+            46135,
+            46135,
+            46135,
+            46073,
+            46073,
+            46063
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1396,
+            "depth": 810,
+            "exec": 1455
+          },
+          "peakAfterGadget": 821,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 117945,
+      "opDepth": [
+        {
+          "OP_32": {
+            "count": 7,
+            "first": {
+              "pc": 0,
+              "depth": 775,
+              "exec": 775
+            },
+            "last": {
+              "pc": 39110,
+              "depth": 804,
+              "exec": 34196
+            },
+            "maxDepth": 805
+          },
+          "OP_33": {
+            "count": 3,
+            "first": {
+              "pc": 1,
+              "depth": 776,
+              "exec": 776
+            },
+            "last": {
+              "pc": 1183,
+              "depth": 816,
+              "exec": 1252
+            },
+            "maxDepth": 816
+          },
+          "OP_0": {
+            "count": 1583,
+            "first": {
+              "pc": 3,
+              "depth": 778,
+              "exec": 778
+            },
+            "last": {
+              "pc": 39802,
+              "depth": 820,
+              "exec": 34660
+            },
+            "maxDepth": 821
+          },
+          "OP_3": {
+            "count": 38,
+            "first": {
+              "pc": 23,
+              "depth": 798,
+              "exec": 798
+            },
+            "last": {
+              "pc": 39869,
+              "depth": 816,
+              "exec": 34671
+            },
+            "maxDepth": 822
+          },
+          "OP_PICK": {
+            "count": 2680,
+            "first": {
+              "pc": 24,
+              "depth": 798,
+              "exec": 799
+            },
+            "last": {
+              "pc": 39870,
+              "depth": 816,
+              "exec": 34672
+            },
+            "maxDepth": 822
+          },
+          "OP_1": {
+            "count": 1546,
+            "first": {
+              "pc": 25,
+              "depth": 799,
+              "exec": 800
+            },
+            "last": {
+              "pc": 39788,
+              "depth": 815,
+              "exec": 34646
+            },
+            "maxDepth": 850
+          },
+          "OP_ROLL": {
+            "count": 278,
+            "first": {
+              "pc": 26,
+              "depth": 798,
+              "exec": 801
+            },
+            "last": {
+              "pc": 39469,
+              "depth": 806,
+              "exec": 34523
+            },
+            "maxDepth": 809
+          },
+          "OP_DROP": {
+            "count": 2389,
+            "first": {
+              "pc": 27,
+              "depth": 797,
+              "exec": 802
+            },
+            "last": {
+              "pc": 39801,
+              "depth": 819,
+              "exec": 34659
+            },
+            "maxDepth": 819
+          },
+          "OP_2": {
+            "count": 3115,
+            "first": {
+              "pc": 66,
+              "depth": 798,
+              "exec": 841
+            },
+            "last": {
+              "pc": 39791,
+              "depth": 817,
+              "exec": 34649
+            },
+            "maxDepth": 822
+          },
+          "OP_OVER": {
+            "count": 1565,
+            "first": {
+              "pc": 107,
+              "depth": 798,
+              "exec": 882
+            },
+            "last": {
+              "pc": 39784,
+              "depth": 815,
+              "exec": 34642
+            },
+            "maxDepth": 822
+          },
+          "OP_DUP": {
+            "count": 3148,
+            "first": {
+              "pc": 145,
+              "depth": 798,
+              "exec": 920
+            },
+            "last": {
+              "pc": 39868,
+              "depth": 815,
+              "exec": 34670
+            },
+            "maxDepth": 820
+          },
+          "OP_16": {
+            "count": 35,
+            "first": {
+              "pc": 149,
+              "depth": 798,
+              "exec": 924
+            },
+            "last": {
+              "pc": 2169,
+              "depth": 802,
+              "exec": 2119
+            },
+            "maxDepth": 802
+          },
+          "OP_2DROP": {
+            "count": 688,
+            "first": {
+              "pc": 181,
+              "depth": 795,
+              "exec": 956
+            },
+            "last": {
+              "pc": 40283,
+              "depth": 2,
+              "exec": 35085
+            },
+            "maxDepth": 819
+          },
+          "OP_SPLIT": {
+            "count": 119,
+            "first": {
+              "pc": 187,
+              "depth": 796,
+              "exec": 962
+            },
+            "last": {
+              "pc": 39803,
+              "depth": 820,
+              "exec": 34661
+            },
+            "maxDepth": 850
+          },
+          "OP_NIP": {
+            "count": 2420,
+            "first": {
+              "pc": 188,
+              "depth": 795,
+              "exec": 963
+            },
+            "last": {
+              "pc": 40285,
+              "depth": 1,
+              "exec": 35087
+            },
+            "maxDepth": 820
+          },
+          "OP_TUCK": {
+            "count": 4,
+            "first": {
+              "pc": 198,
+              "depth": 800,
+              "exec": 973
+            },
+            "last": {
+              "pc": 11924,
+              "depth": 804,
+              "exec": 11874
+            },
+            "maxDepth": 805
+          },
+          "OP_EQUAL": {
+            "count": 14,
+            "first": {
+              "pc": 201,
+              "depth": 799,
+              "exec": 976
+            },
+            "last": {
+              "pc": 39879,
+              "depth": 808,
+              "exec": 34681
+            },
+            "maxDepth": 808
+          },
+          "OP_IF": {
+            "count": 1297,
+            "first": {
+              "pc": 202,
+              "depth": 798,
+              "exec": 977
+            },
+            "last": {
+              "pc": 39787,
+              "depth": 814,
+              "exec": 34645
+            },
+            "maxDepth": 819
+          },
+          "OP_CAT": {
+            "count": 873,
+            "first": {
+              "pc": 213,
+              "depth": 800,
+              "exec": 988
+            },
+            "last": {
+              "pc": 39875,
+              "depth": 811,
+              "exec": 34677
+            },
+            "maxDepth": 849
+          },
+          "OP_BIN2NUM": {
+            "count": 265,
+            "first": {
+              "pc": 214,
+              "depth": 800,
+              "exec": 989
+            },
+            "last": {
+              "pc": 38998,
+              "depth": 809,
+              "exec": 34103
+            },
+            "maxDepth": 810
+          },
+          "OP_ROT": {
+            "count": 265,
+            "first": {
+              "pc": 219,
+              "depth": 798,
+              "exec": 994
+            },
+            "last": {
+              "pc": 39039,
+              "depth": 805,
+              "exec": 34132
+            },
+            "maxDepth": 817
+          },
+          "OP_4": {
+            "count": 20,
+            "first": {
+              "pc": 224,
+              "depth": 801,
+              "exec": 999
+            },
+            "last": {
+              "pc": 39734,
+              "depth": 811,
+              "exec": 34612
+            },
+            "maxDepth": 822
+          },
+          "OP_ADD": {
+            "count": 9,
+            "first": {
+              "pc": 226,
+              "depth": 800,
+              "exec": 1001
+            },
+            "last": {
+              "pc": 39320,
+              "depth": 809,
+              "exec": 34379
+            },
+            "maxDepth": 820
+          },
+          "OP_SWAP": {
+            "count": 322,
+            "first": {
+              "pc": 234,
+              "depth": 798,
+              "exec": 1009
+            },
+            "last": {
+              "pc": 39041,
+              "depth": 804,
+              "exec": 34134
+            },
+            "maxDepth": 850
+          },
+          "OP_ELSE": {
+            "count": 137,
+            "first": {
+              "pc": 235,
+              "depth": 798,
+              "exec": 1010
+            },
+            "last": {
+              "pc": 39810,
+              "depth": 814,
+              "exec": 34668
+            },
+            "maxDepth": 814
+          },
+          "OP_SIZE": {
+            "count": 795,
+            "first": {
+              "pc": 351,
+              "depth": 797,
+              "exec": 1017
+            },
+            "last": {
+              "pc": 39797,
+              "depth": 821,
+              "exec": 34655
+            },
+            "maxDepth": 821
+          },
+          "OP_2DUP": {
+            "count": 275,
+            "first": {
+              "pc": 353,
+              "depth": 798,
+              "exec": 1019
+            },
+            "last": {
+              "pc": 39792,
+              "depth": 819,
+              "exec": 34650
+            },
+            "maxDepth": 820
+          },
+          "OP_1SUB": {
+            "count": 10,
+            "first": {
+              "pc": 354,
+              "depth": 798,
+              "exec": 1020
+            },
+            "last": {
+              "pc": 39799,
+              "depth": 820,
+              "exec": 34657
+            },
+            "maxDepth": 820
+          },
+          "OP_SUB": {
+            "count": 14,
+            "first": {
+              "pc": 359,
+              "depth": 798,
+              "exec": 1025
+            },
+            "last": {
+              "pc": 1984,
+              "depth": 803,
+              "exec": 1934
+            },
+            "maxDepth": 820
+          },
+          "OP_TOALTSTACK": {
+            "count": 1822,
+            "first": {
+              "pc": 372,
+              "depth": 799,
+              "exec": 1038
+            },
+            "last": {
+              "pc": 39880,
+              "depth": 808,
+              "exec": 34682
+            },
+            "maxDepth": 821
+          },
+          "OP_FROMALTSTACK": {
+            "count": 1822,
+            "first": {
+              "pc": 375,
+              "depth": 795,
+              "exec": 1041
+            },
+            "last": {
+              "pc": 40284,
+              "depth": 2,
+              "exec": 35086
+            },
+            "maxDepth": 816
+          },
+          "OP_2OVER": {
+            "count": 1,
+            "first": {
+              "pc": 386,
+              "depth": 799,
+              "exec": 1052
+            },
+            "last": {
+              "pc": 386,
+              "depth": 799,
+              "exec": 1052
+            },
+            "maxDepth": 799
+          },
+          "OP_1ADD": {
+            "count": 9,
+            "first": {
+              "pc": 397,
+              "depth": 799,
+              "exec": 1063
+            },
+            "last": {
+              "pc": 39793,
+              "depth": 819,
+              "exec": 34651
+            },
+            "maxDepth": 819
+          },
+          "OP_NOT": {
+            "count": 3,
+            "first": {
+              "pc": 414,
+              "depth": 799,
+              "exec": 1080
+            },
+            "last": {
+              "pc": 39115,
+              "depth": 805,
+              "exec": 34201
+            },
+            "maxDepth": 805
+          },
+          "OP_NOTIF": {
+            "count": 5,
+            "first": {
+              "pc": 417,
+              "depth": 798,
+              "exec": 1083
+            },
+            "last": {
+              "pc": 39329,
+              "depth": 809,
+              "exec": 34388
+            },
+            "maxDepth": 809
+          },
+          "OP_6": {
+            "count": 13,
+            "first": {
+              "pc": 1027,
+              "depth": 807,
+              "exec": 1096
+            },
+            "last": {
+              "pc": 2008,
+              "depth": 799,
+              "exec": 1958
+            },
+            "maxDepth": 816
+          },
+          "OP_HASH256": {
+            "count": 2,
+            "first": {
+              "pc": 1031,
+              "depth": 808,
+              "exec": 1100
+            },
+            "last": {
+              "pc": 39878,
+              "depth": 809,
+              "exec": 34680
+            },
+            "maxDepth": 809
+          },
+          "OP_7": {
+            "count": 13,
+            "first": {
+              "pc": 1162,
+              "depth": 810,
+              "exec": 1231
+            },
+            "last": {
+              "pc": 2087,
+              "depth": 800,
+              "exec": 2037
+            },
+            "maxDepth": 822
+          },
+          "OP_MUL": {
+            "count": 2,
+            "first": {
+              "pc": 1180,
+              "depth": 817,
+              "exec": 1249
+            },
+            "last": {
+              "pc": 1182,
+              "depth": 815,
+              "exec": 1251
+            },
+            "maxDepth": 817
+          },
+          "OP_MOD": {
+            "count": 769,
+            "first": {
+              "pc": 1186,
+              "depth": 819,
+              "exec": 1255
+            },
+            "last": {
+              "pc": 39011,
+              "depth": 808,
+              "exec": 34113
+            },
+            "maxDepth": 819
+          },
+          "OP_LESSTHAN": {
+            "count": 261,
+            "first": {
+              "pc": 1189,
+              "depth": 820,
+              "exec": 1258
+            },
+            "last": {
+              "pc": 39786,
+              "depth": 815,
+              "exec": 34644
+            },
+            "maxDepth": 820
+          },
+          "OP_ENDIF": {
+            "count": 1163,
+            "first": {
+              "pc": 1195,
+              "depth": 820,
+              "exec": 1261
+            },
+            "last": {
+              "pc": 39867,
+              "depth": 814,
+              "exec": 34669
+            },
+            "maxDepth": 820
+          },
+          "OP_DIV": {
+            "count": 513,
+            "first": {
+              "pc": 1204,
+              "depth": 818,
+              "exec": 1270
+            },
+            "last": {
+              "pc": 39000,
+              "depth": 807,
+              "exec": 34105
+            },
+            "maxDepth": 818
+          },
+          "OP_GREATERTHAN": {
+            "count": 1,
+            "first": {
+              "pc": 1205,
+              "depth": 817,
+              "exec": 1271
+            },
+            "last": {
+              "pc": 1205,
+              "depth": 817,
+              "exec": 1271
+            },
+            "maxDepth": 817
+          },
+          "OP_NUM2BIN": {
+            "count": 267,
+            "first": {
+              "pc": 1225,
+              "depth": 819,
+              "exec": 1284
+            },
+            "last": {
+              "pc": 39794,
+              "depth": 818,
+              "exec": 34652
+            },
+            "maxDepth": 819
+          },
+          "OP_8": {
+            "count": 526,
+            "first": {
+              "pc": 1371,
+              "depth": 822,
+              "exec": 1430
+            },
+            "last": {
+              "pc": 39752,
+              "depth": 812,
+              "exec": 34630
+            },
+            "maxDepth": 822
+          },
+          "OP_CHECKSIG": {
+            "count": 1,
+            "first": {
+              "pc": 1396,
+              "depth": 810,
+              "exec": 1455
+            },
+            "last": {
+              "pc": 1396,
+              "depth": 810,
+              "exec": 1455
+            },
+            "maxDepth": 810
+          },
+          "OP_VERIFY": {
+            "count": 260,
+            "first": {
+              "pc": 1405,
+              "depth": 798,
+              "exec": 1464
+            },
+            "last": {
+              "pc": 39116,
+              "depth": 804,
+              "exec": 34202
+            },
+            "maxDepth": 806
+          },
+          "OP_15": {
+            "count": 17,
+            "first": {
+              "pc": 1461,
+              "depth": 799,
+              "exec": 1520
+            },
+            "last": {
+              "pc": 2172,
+              "depth": 802,
+              "exec": 2122
+            },
+            "maxDepth": 802
+          },
+          "OP_14": {
+            "count": 17,
+            "first": {
+              "pc": 1504,
+              "depth": 799,
+              "exec": 1563
+            },
+            "last": {
+              "pc": 39728,
+              "depth": 808,
+              "exec": 34606
+            },
+            "maxDepth": 808
+          },
+          "OP_13": {
+            "count": 15,
+            "first": {
+              "pc": 1552,
+              "depth": 799,
+              "exec": 1611
+            },
+            "last": {
+              "pc": 2192,
+              "depth": 802,
+              "exec": 2142
+            },
+            "maxDepth": 802
+          },
+          "OP_12": {
+            "count": 14,
+            "first": {
+              "pc": 1605,
+              "depth": 799,
+              "exec": 1664
+            },
+            "last": {
+              "pc": 2103,
+              "depth": 802,
+              "exec": 2053
+            },
+            "maxDepth": 802
+          },
+          "OP_11": {
+            "count": 13,
+            "first": {
+              "pc": 1656,
+              "depth": 799,
+              "exec": 1715
+            },
+            "last": {
+              "pc": 2106,
+              "depth": 802,
+              "exec": 2056
+            },
+            "maxDepth": 802
+          },
+          "OP_10": {
+            "count": 13,
+            "first": {
+              "pc": 1698,
+              "depth": 799,
+              "exec": 1757
+            },
+            "last": {
+              "pc": 2126,
+              "depth": 802,
+              "exec": 2076
+            },
+            "maxDepth": 802
+          },
+          "OP_9": {
+            "count": 11,
+            "first": {
+              "pc": 1732,
+              "depth": 800,
+              "exec": 1791
+            },
+            "last": {
+              "pc": 39749,
+              "depth": 810,
+              "exec": 34627
+            },
+            "maxDepth": 810
+          },
+          "OP_EQUALVERIFY": {
+            "count": 260,
+            "first": {
+              "pc": 2013,
+              "depth": 798,
+              "exec": 1963
+            },
+            "last": {
+              "pc": 39109,
+              "depth": 803,
+              "exec": 34195
+            },
+            "maxDepth": 806
+          },
+          "OP_NUMEQUALVERIFY": {
+            "count": 778,
+            "first": {
+              "pc": 2023,
+              "depth": 798,
+              "exec": 1973
+            },
+            "last": {
+              "pc": 39353,
+              "depth": 806,
+              "exec": 34407
+            },
+            "maxDepth": 806
+          },
+          "OP_23": {
+            "count": 1,
+            "first": {
+              "pc": 2086,
+              "depth": 799,
+              "exec": 2036
+            },
+            "last": {
+              "pc": 2086,
+              "depth": 799,
+              "exec": 2036
+            },
+            "maxDepth": 799
+          },
+          "OP_GREATERTHANOREQUAL": {
+            "count": 257,
+            "first": {
+              "pc": 2091,
+              "depth": 801,
+              "exec": 2041
+            },
+            "last": {
+              "pc": 38983,
+              "depth": 807,
+              "exec": 34088
+            },
+            "maxDepth": 807
+          },
+          "OP_SHA256": {
+            "count": 261,
+            "first": {
+              "pc": 2128,
+              "depth": 802,
+              "exec": 2078
+            },
+            "last": {
+              "pc": 39355,
+              "depth": 807,
+              "exec": 34409
+            },
+            "maxDepth": 807
+          },
+          "OP_LSHIFT": {
+            "count": 256,
+            "first": {
+              "pc": 11966,
+              "depth": 810,
+              "exec": 11916
+            },
+            "last": {
+              "pc": 38996,
+              "depth": 810,
+              "exec": 34101
+            },
+            "maxDepth": 810
+          },
+          "OP_NUMEQUAL": {
+            "count": 768,
+            "first": {
+              "pc": 11973,
+              "depth": 808,
+              "exec": 11923
+            },
+            "last": {
+              "pc": 39050,
+              "depth": 806,
+              "exec": 34143
+            },
+            "maxDepth": 808
+          },
+          "OP_1NEGATE": {
+            "count": 256,
+            "first": {
+              "pc": 11982,
+              "depth": 809,
+              "exec": 11929
+            },
+            "last": {
+              "pc": 39012,
+              "depth": 809,
+              "exec": 34114
+            },
+            "maxDepth": 809
+          },
+          "OP_2SWAP": {
+            "count": 4,
+            "first": {
+              "pc": 39150,
+              "depth": 808,
+              "exec": 34234
+            },
+            "last": {
+              "pc": 39324,
+              "depth": 808,
+              "exec": 34383
+            },
+            "maxDepth": 808
+          },
+          "OP_3DUP": {
+            "count": 4,
+            "first": {
+              "pc": 39153,
+              "depth": 811,
+              "exec": 34237
+            },
+            "last": {
+              "pc": 39327,
+              "depth": 811,
+              "exec": 34386
+            },
+            "maxDepth": 811
+          },
+          "OP_5": {
+            "count": 1,
+            "first": {
+              "pc": 39161,
+              "depth": 810,
+              "exec": 34243
+            },
+            "last": {
+              "pc": 39161,
+              "depth": 810,
+              "exec": 34243
+            },
+            "maxDepth": 810
+          },
+          "OP_RETURN": {
+            "count": 1,
+            "first": {
+              "pc": 40286,
+              "depth": 1,
+              "exec": 35088
+            },
+            "last": {
+              "pc": 40286,
+              "depth": 1,
+              "exec": 35088
+            },
+            "maxDepth": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "QpsLock.migrate.N11+surplus-prepend",
+      "contract": "QpsLock",
+      "method": "migrate",
+      "vector": "N11",
+      "variant": "surplus-prepend",
+      "label": "genuine surplus item ACCEPTED at rule era (disclosed CLEANSTACK residual)",
+      "shape": "P1 + one surplus push prepended at the stack bottom",
+      "txBytes": 117947,
+      "inputs": 1,
+      "outputs": 1,
+      "protectedInputs": [
+        0
+      ],
+      "lockBytes": [
+        46073
+      ],
+      "unlockBytes": [
+        71746
+      ],
+      "unlockChunks": [
+        775
+      ],
+      "ops": [
+        41062
+      ],
+      "execOps": [
+        35089
+      ],
+      "sha256Ops": [
+        261
+      ],
+      "txOpsAllInputs": 41062,
+      "peakStackItems": [
+        851
+      ],
+      "peakStackBytes": [
+        410719
+      ],
+      "tracePeakStackItems": [
+        851
+      ],
+      "tracePeakStackBytes": [
+        456854
+      ],
+      "intraOpTransientBytes": [
+        46135
+      ],
+      "txPeakStackItems": 851,
+      "txPeakStackBytes": 410719,
+      "postGadgetPeakItems": 822,
+      "headroomToThreshold": 99,
+      "headroomToLimit": 149,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "fail",
+        "error": "SCRIPT_ERR_CLEANSTACK"
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1286,
+          "opcode": "OP_1",
+          "executedOps": 1346,
+          "witnessItems": 775,
+          "workingItems": 76,
+          "altstackItems": 0,
+          "largestItems": [
+            46232,
+            46232,
+            46232,
+            46073,
+            46063,
+            33
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 39870,
+          "opcode": "OP_PICK",
+          "executedOps": 34673,
+          "items": 817,
+          "largestItems": [
+            46232,
+            46135,
+            46135,
+            46135,
+            46135,
+            46073,
+            46073,
+            46063
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1396,
+            "depth": 811,
+            "exec": 1456
+          },
+          "peakAfterGadget": 822,
+          "finalItems": 2
+        }
+      ],
+      "suiteEvidenceTxBytes": null
+    },
+    {
+      "case": "QpsPair.move.P1",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "P1",
+      "variant": null,
+      "label": "deposit sponsored 3-in/3-out fee=500 rotate K0->K1 (consume slot0)",
+      "shape": "1 protected input (role 0, box genesis) + inscription P2PKH + sponsor P2PKH input / 3 outputs / fee 500",
+      "txBytes": 173883,
+      "inputs": 3,
+      "outputs": 3,
+      "protectedInputs": [
+        1
+      ],
+      "lockBytes": [
+        49006
+      ],
+      "unlockBytes": [
+        75276
+      ],
+      "unlockChunks": [
+        784
+      ],
+      "ops": [
+        43289
+      ],
+      "execOps": [
+        35567
+      ],
+      "sha256Ops": [
+        262
+      ],
+      "txOpsAllInputs": 43311,
+      "peakStackItems": [
+        865
+      ],
+      "peakStackBytes": [
+        435151
+      ],
+      "tracePeakStackItems": [
+        865
+      ],
+      "tracePeakStackBytes": [
+        435185
+      ],
+      "intraOpTransientBytes": [
+        34
+      ],
+      "txPeakStackItems": 865,
+      "txPeakStackBytes": 435151,
+      "postGadgetPeakItems": 838,
+      "headroomToThreshold": 85,
+      "headroomToLimit": 135,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1375,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49165,
+            49165,
+            49165,
+            49006,
+            48994,
+            154
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35149,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49165,
+            49006,
+            49006,
+            48994,
+            16384,
+            154
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1485
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 173883
+    },
+    {
+      "case": "QpsPair.move.P2",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "P2",
+      "variant": null,
+      "label": "seal sponsored rotate K1->K2 (consume slot1)",
+      "shape": "2 protected inputs (role 0 origin, role 1 companion) + sponsor P2PKH input / 3 outputs / fee 500",
+      "txBytes": 249243,
+      "inputs": 3,
+      "outputs": 3,
+      "protectedInputs": [
+        0,
+        1
+      ],
+      "lockBytes": [
+        49100,
+        49100
+      ],
+      "unlockBytes": [
+        75370,
+        75369
+      ],
+      "unlockChunks": [
+        784,
+        784
+      ],
+      "ops": [
+        43289,
+        43289
+      ],
+      "execOps": [
+        35913,
+        35913
+      ],
+      "sha256Ops": [
+        262,
+        262
+      ],
+      "txOpsAllInputs": 86585,
+      "peakStackItems": [
+        865,
+        865
+      ],
+      "peakStackBytes": [
+        435527,
+        435528
+      ],
+      "tracePeakStackItems": [
+        865,
+        865
+      ],
+      "tracePeakStackBytes": [
+        435561,
+        435562
+      ],
+      "intraOpTransientBytes": [
+        34,
+        34
+      ],
+      "txPeakStackItems": 865,
+      "txPeakStackBytes": 435528,
+      "postGadgetPeakItems": 838,
+      "headroomToThreshold": 85,
+      "headroomToLimit": 135,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1733,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1733,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35495,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35495,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1843
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        },
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1843
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 249243
+    },
+    {
+      "case": "QpsPair.move.P3",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "P3",
+      "variant": null,
+      "label": "transfer sponsored rotate K2->K3 (phase stays 2, consume slot2)",
+      "shape": "2 protected inputs (role 0 origin, role 1 companion) + sponsor P2PKH input / 3 outputs / fee 500",
+      "txBytes": 249243,
+      "inputs": 3,
+      "outputs": 3,
+      "protectedInputs": [
+        0,
+        1
+      ],
+      "lockBytes": [
+        49100,
+        49100
+      ],
+      "unlockBytes": [
+        75370,
+        75370
+      ],
+      "unlockChunks": [
+        784,
+        784
+      ],
+      "ops": [
+        43289,
+        43289
+      ],
+      "execOps": [
+        36168,
+        36161
+      ],
+      "sha256Ops": [
+        262,
+        262
+      ],
+      "txOpsAllInputs": 86585,
+      "peakStackItems": [
+        865,
+        865
+      ],
+      "peakStackBytes": [
+        435527,
+        435529
+      ],
+      "tracePeakStackItems": [
+        865,
+        865
+      ],
+      "tracePeakStackBytes": [
+        435561,
+        435563
+      ],
+      "intraOpTransientBytes": [
+        34,
+        34
+      ],
+      "txPeakStackItems": 865,
+      "txPeakStackBytes": 435529,
+      "postGadgetPeakItems": 844,
+      "headroomToThreshold": 85,
+      "headroomToLimit": 135,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1740,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1733,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35750,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35743,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1850
+          },
+          "peakAfterGadget": 844,
+          "finalItems": 1
+        },
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1843
+          },
+          "peakAfterGadget": 844,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 249243,
+      "opDepth": [
+        {
+          "OP_1": {
+            "count": 1755,
+            "first": {
+              "pc": 0,
+              "depth": 785,
+              "exec": 785
+            },
+            "last": {
+              "pc": 42082,
+              "depth": 825,
+              "exec": 35746
+            },
+            "maxDepth": 865
+          },
+          "OP_32": {
+            "count": 5,
+            "first": {
+              "pc": 4,
+              "depth": 789,
+              "exec": 789
+            },
+            "last": {
+              "pc": 38950,
+              "depth": 823,
+              "exec": 34114
+            },
+            "maxDepth": 823
+          },
+          "OP_33": {
+            "count": 3,
+            "first": {
+              "pc": 5,
+              "depth": 790,
+              "exec": 790
+            },
+            "last": {
+              "pc": 1498,
+              "depth": 831,
+              "exec": 1640
+            },
+            "maxDepth": 831
+          },
+          "OP_0": {
+            "count": 1644,
+            "first": {
+              "pc": 7,
+              "depth": 792,
+              "exec": 792
+            },
+            "last": {
+              "pc": 41999,
+              "depth": 837,
+              "exec": 35719
+            },
+            "maxDepth": 842
+          },
+          "OP_36": {
+            "count": 1,
+            "first": {
+              "pc": 24,
+              "depth": 809,
+              "exec": 809
+            },
+            "last": {
+              "pc": 24,
+              "depth": 809,
+              "exec": 809
+            },
+            "maxDepth": 809
+          },
+          "OP_64": {
+            "count": 2,
+            "first": {
+              "pc": 26,
+              "depth": 811,
+              "exec": 811
+            },
+            "last": {
+              "pc": 38949,
+              "depth": 822,
+              "exec": 34113
+            },
+            "maxDepth": 822
+          },
+          "OP_3": {
+            "count": 53,
+            "first": {
+              "pc": 28,
+              "depth": 813,
+              "exec": 813
+            },
+            "last": {
+              "pc": 42066,
+              "depth": 833,
+              "exec": 35730
+            },
+            "maxDepth": 844
+          },
+          "OP_PICK": {
+            "count": 2867,
+            "first": {
+              "pc": 29,
+              "depth": 813,
+              "exec": 814
+            },
+            "last": {
+              "pc": 42086,
+              "depth": 827,
+              "exec": 35750
+            },
+            "maxDepth": 844
+          },
+          "OP_ROLL": {
+            "count": 423,
+            "first": {
+              "pc": 31,
+              "depth": 813,
+              "exec": 816
+            },
+            "last": {
+              "pc": 41227,
+              "depth": 823,
+              "exec": 35531
+            },
+            "maxDepth": 834
+          },
+          "OP_DROP": {
+            "count": 2184,
+            "first": {
+              "pc": 32,
+              "depth": 812,
+              "exec": 817
+            },
+            "last": {
+              "pc": 41998,
+              "depth": 836,
+              "exec": 35718
+            },
+            "maxDepth": 839
+          },
+          "OP_2": {
+            "count": 3185,
+            "first": {
+              "pc": 73,
+              "depth": 813,
+              "exec": 858
+            },
+            "last": {
+              "pc": 41988,
+              "depth": 834,
+              "exec": 35708
+            },
+            "maxDepth": 844
+          },
+          "OP_OVER": {
+            "count": 1116,
+            "first": {
+              "pc": 116,
+              "depth": 813,
+              "exec": 901
+            },
+            "last": {
+              "pc": 42084,
+              "depth": 826,
+              "exec": 35748
+            },
+            "maxDepth": 844
+          },
+          "OP_DUP": {
+            "count": 3440,
+            "first": {
+              "pc": 156,
+              "depth": 813,
+              "exec": 941
+            },
+            "last": {
+              "pc": 42077,
+              "depth": 827,
+              "exec": 35741
+            },
+            "maxDepth": 844
+          },
+          "OP_2DROP": {
+            "count": 732,
+            "first": {
+              "pc": 194,
+              "depth": 810,
+              "exec": 979
+            },
+            "last": {
+              "pc": 42502,
+              "depth": 1,
+              "exec": 36166
+            },
+            "maxDepth": 841
+          },
+          "OP_SPLIT": {
+            "count": 199,
+            "first": {
+              "pc": 200,
+              "depth": 811,
+              "exec": 985
+            },
+            "last": {
+              "pc": 42000,
+              "depth": 837,
+              "exec": 35720
+            },
+            "maxDepth": 865
+          },
+          "OP_NIP": {
+            "count": 2495,
+            "first": {
+              "pc": 201,
+              "depth": 810,
+              "exec": 986
+            },
+            "last": {
+              "pc": 42080,
+              "depth": 824,
+              "exec": 35744
+            },
+            "maxDepth": 839
+          },
+          "OP_TUCK": {
+            "count": 4,
+            "first": {
+              "pc": 211,
+              "depth": 815,
+              "exec": 996
+            },
+            "last": {
+              "pc": 12308,
+              "depth": 822,
+              "exec": 12336
+            },
+            "maxDepth": 822
+          },
+          "OP_EQUAL": {
+            "count": 64,
+            "first": {
+              "pc": 214,
+              "depth": 814,
+              "exec": 999
+            },
+            "last": {
+              "pc": 42089,
+              "depth": 825,
+              "exec": 35753
+            },
+            "maxDepth": 843
+          },
+          "OP_IF": {
+            "count": 1359,
+            "first": {
+              "pc": 215,
+              "depth": 813,
+              "exec": 1000
+            },
+            "last": {
+              "pc": 41984,
+              "depth": 831,
+              "exec": 35704
+            },
+            "maxDepth": 842
+          },
+          "OP_CAT": {
+            "count": 902,
+            "first": {
+              "pc": 226,
+              "depth": 815,
+              "exec": 1011
+            },
+            "last": {
+              "pc": 42087,
+              "depth": 826,
+              "exec": 35751
+            },
+            "maxDepth": 864
+          },
+          "OP_BIN2NUM": {
+            "count": 270,
+            "first": {
+              "pc": 227,
+              "depth": 815,
+              "exec": 1012
+            },
+            "last": {
+              "pc": 40360,
+              "depth": 824,
+              "exec": 35190
+            },
+            "maxDepth": 827
+          },
+          "OP_ROT": {
+            "count": 277,
+            "first": {
+              "pc": 232,
+              "depth": 813,
+              "exec": 1017
+            },
+            "last": {
+              "pc": 39541,
+              "depth": 828,
+              "exec": 34630
+            },
+            "maxDepth": 832
+          },
+          "OP_4": {
+            "count": 43,
+            "first": {
+              "pc": 237,
+              "depth": 816,
+              "exec": 1022
+            },
+            "last": {
+              "pc": 42085,
+              "depth": 827,
+              "exec": 35749
+            },
+            "maxDepth": 844
+          },
+          "OP_ADD": {
+            "count": 18,
+            "first": {
+              "pc": 239,
+              "depth": 815,
+              "exec": 1024
+            },
+            "last": {
+              "pc": 40386,
+              "depth": 825,
+              "exec": 35216
+            },
+            "maxDepth": 835
+          },
+          "OP_SWAP": {
+            "count": 327,
+            "first": {
+              "pc": 247,
+              "depth": 813,
+              "exec": 1032
+            },
+            "last": {
+              "pc": 38915,
+              "depth": 822,
+              "exec": 34086
+            },
+            "maxDepth": 865
+          },
+          "OP_ELSE": {
+            "count": 183,
+            "first": {
+              "pc": 248,
+              "depth": 813,
+              "exec": 1033
+            },
+            "last": {
+              "pc": 42007,
+              "depth": 831,
+              "exec": 35727
+            },
+            "maxDepth": 844
+          },
+          "OP_SIZE": {
+            "count": 814,
+            "first": {
+              "pc": 364,
+              "depth": 812,
+              "exec": 1040
+            },
+            "last": {
+              "pc": 41994,
+              "depth": 838,
+              "exec": 35714
+            },
+            "maxDepth": 838
+          },
+          "OP_2DUP": {
+            "count": 281,
+            "first": {
+              "pc": 366,
+              "depth": 813,
+              "exec": 1042
+            },
+            "last": {
+              "pc": 41989,
+              "depth": 836,
+              "exec": 35709
+            },
+            "maxDepth": 836
+          },
+          "OP_1SUB": {
+            "count": 14,
+            "first": {
+              "pc": 367,
+              "depth": 813,
+              "exec": 1043
+            },
+            "last": {
+              "pc": 41996,
+              "depth": 837,
+              "exec": 35716
+            },
+            "maxDepth": 837
+          },
+          "OP_SUB": {
+            "count": 16,
+            "first": {
+              "pc": 372,
+              "depth": 813,
+              "exec": 1048
+            },
+            "last": {
+              "pc": 40428,
+              "depth": 824,
+              "exec": 35254
+            },
+            "maxDepth": 835
+          },
+          "OP_TOALTSTACK": {
+            "count": 1822,
+            "first": {
+              "pc": 385,
+              "depth": 814,
+              "exec": 1061
+            },
+            "last": {
+              "pc": 42090,
+              "depth": 825,
+              "exec": 35754
+            },
+            "maxDepth": 837
+          },
+          "OP_FROMALTSTACK": {
+            "count": 1822,
+            "first": {
+              "pc": 388,
+              "depth": 810,
+              "exec": 1064
+            },
+            "last": {
+              "pc": 42503,
+              "depth": 1,
+              "exec": 36167
+            },
+            "maxDepth": 833
+          },
+          "OP_2OVER": {
+            "count": 1,
+            "first": {
+              "pc": 399,
+              "depth": 814,
+              "exec": 1075
+            },
+            "last": {
+              "pc": 399,
+              "depth": 814,
+              "exec": 1075
+            },
+            "maxDepth": 814
+          },
+          "OP_1ADD": {
+            "count": 18,
+            "first": {
+              "pc": 410,
+              "depth": 814,
+              "exec": 1086
+            },
+            "last": {
+              "pc": 41990,
+              "depth": 836,
+              "exec": 35710
+            },
+            "maxDepth": 836
+          },
+          "OP_NOT": {
+            "count": 21,
+            "first": {
+              "pc": 427,
+              "depth": 814,
+              "exec": 1103
+            },
+            "last": {
+              "pc": 41163,
+              "depth": 824,
+              "exec": 35467
+            },
+            "maxDepth": 843
+          },
+          "OP_NOTIF": {
+            "count": 33,
+            "first": {
+              "pc": 430,
+              "depth": 813,
+              "exec": 1106
+            },
+            "last": {
+              "pc": 40267,
+              "depth": 843,
+              "exec": 35101
+            },
+            "maxDepth": 843
+          },
+          "OP_5": {
+            "count": 24,
+            "first": {
+              "pc": 436,
+              "depth": 818,
+              "exec": 1112
+            },
+            "last": {
+              "pc": 40341,
+              "depth": 824,
+              "exec": 35171
+            },
+            "maxDepth": 836
+          },
+          "OP_7": {
+            "count": 26,
+            "first": {
+              "pc": 450,
+              "depth": 820,
+              "exec": 1126
+            },
+            "last": {
+              "pc": 40404,
+              "depth": 825,
+              "exec": 35234
+            },
+            "maxDepth": 839
+          },
+          "OP_6": {
+            "count": 73,
+            "first": {
+              "pc": 453,
+              "depth": 819,
+              "exec": 1129
+            },
+            "last": {
+              "pc": 39818,
+              "depth": 838,
+              "exec": 34886
+            },
+            "maxDepth": 838
+          },
+          "OP_LESSTHAN": {
+            "count": 268,
+            "first": {
+              "pc": 468,
+              "depth": 818,
+              "exec": 1144
+            },
+            "last": {
+              "pc": 41983,
+              "depth": 832,
+              "exec": 35703
+            },
+            "maxDepth": 835
+          },
+          "OP_2SWAP": {
+            "count": 4,
+            "first": {
+              "pc": 474,
+              "depth": 817,
+              "exec": 1150
+            },
+            "last": {
+              "pc": 40759,
+              "depth": 825,
+              "exec": 35417
+            },
+            "maxDepth": 825
+          },
+          "OP_2ROT": {
+            "count": 6,
+            "first": {
+              "pc": 680,
+              "depth": 817,
+              "exec": 1178
+            },
+            "last": {
+              "pc": 1282,
+              "depth": 817,
+              "exec": 1424
+            },
+            "maxDepth": 817
+          },
+          "OP_ENDIF": {
+            "count": 1209,
+            "first": {
+              "pc": 1329,
+              "depth": 813,
+              "exec": 1471
+            },
+            "last": {
+              "pc": 42081,
+              "depth": 824,
+              "exec": 35745
+            },
+            "maxDepth": 842
+          },
+          "OP_HASH256": {
+            "count": 4,
+            "first": {
+              "pc": 1346,
+              "depth": 823,
+              "exec": 1488
+            },
+            "last": {
+              "pc": 42088,
+              "depth": 826,
+              "exec": 35752
+            },
+            "maxDepth": 826
+          },
+          "OP_MUL": {
+            "count": 4,
+            "first": {
+              "pc": 1495,
+              "depth": 832,
+              "exec": 1637
+            },
+            "last": {
+              "pc": 2472,
+              "depth": 818,
+              "exec": 2500
+            },
+            "maxDepth": 832
+          },
+          "OP_MOD": {
+            "count": 769,
+            "first": {
+              "pc": 1501,
+              "depth": 834,
+              "exec": 1643
+            },
+            "last": {
+              "pc": 38885,
+              "depth": 826,
+              "exec": 34065
+            },
+            "maxDepth": 834
+          },
+          "OP_DIV": {
+            "count": 513,
+            "first": {
+              "pc": 1519,
+              "depth": 833,
+              "exec": 1658
+            },
+            "last": {
+              "pc": 38874,
+              "depth": 825,
+              "exec": 34057
+            },
+            "maxDepth": 833
+          },
+          "OP_GREATERTHAN": {
+            "count": 3,
+            "first": {
+              "pc": 1520,
+              "depth": 832,
+              "exec": 1659
+            },
+            "last": {
+              "pc": 40606,
+              "depth": 826,
+              "exec": 35348
+            },
+            "maxDepth": 832
+          },
+          "OP_NUM2BIN": {
+            "count": 272,
+            "first": {
+              "pc": 1540,
+              "depth": 834,
+              "exec": 1679
+            },
+            "last": {
+              "pc": 41991,
+              "depth": 835,
+              "exec": 35711
+            },
+            "maxDepth": 835
+          },
+          "OP_8": {
+            "count": 536,
+            "first": {
+              "pc": 1686,
+              "depth": 837,
+              "exec": 1825
+            },
+            "last": {
+              "pc": 41949,
+              "depth": 829,
+              "exec": 35689
+            },
+            "maxDepth": 837
+          },
+          "OP_CHECKSIG": {
+            "count": 1,
+            "first": {
+              "pc": 1711,
+              "depth": 825,
+              "exec": 1850
+            },
+            "last": {
+              "pc": 1711,
+              "depth": 825,
+              "exec": 1850
+            },
+            "maxDepth": 825
+          },
+          "OP_VERIFY": {
+            "count": 275,
+            "first": {
+              "pc": 1720,
+              "depth": 813,
+              "exec": 1859
+            },
+            "last": {
+              "pc": 41164,
+              "depth": 823,
+              "exec": 35468
+            },
+            "maxDepth": 843
+          },
+          "OP_16": {
+            "count": 19,
+            "first": {
+              "pc": 1778,
+              "depth": 814,
+              "exec": 1917
+            },
+            "last": {
+              "pc": 40995,
+              "depth": 824,
+              "exec": 35438
+            },
+            "maxDepth": 824
+          },
+          "OP_15": {
+            "count": 17,
+            "first": {
+              "pc": 1823,
+              "depth": 814,
+              "exec": 1962
+            },
+            "last": {
+              "pc": 40287,
+              "depth": 823,
+              "exec": 35119
+            },
+            "maxDepth": 823
+          },
+          "OP_14": {
+            "count": 17,
+            "first": {
+              "pc": 1873,
+              "depth": 814,
+              "exec": 2012
+            },
+            "last": {
+              "pc": 40225,
+              "depth": 843,
+              "exec": 35069
+            },
+            "maxDepth": 843
+          },
+          "OP_13": {
+            "count": 16,
+            "first": {
+              "pc": 1928,
+              "depth": 814,
+              "exec": 2067
+            },
+            "last": {
+              "pc": 40235,
+              "depth": 843,
+              "exec": 35077
+            },
+            "maxDepth": 843
+          },
+          "OP_12": {
+            "count": 19,
+            "first": {
+              "pc": 1981,
+              "depth": 814,
+              "exec": 2120
+            },
+            "last": {
+              "pc": 40247,
+              "depth": 844,
+              "exec": 35087
+            },
+            "maxDepth": 844
+          },
+          "OP_11": {
+            "count": 21,
+            "first": {
+              "pc": 2025,
+              "depth": 814,
+              "exec": 2164
+            },
+            "last": {
+              "pc": 40149,
+              "depth": 843,
+              "exec": 35007
+            },
+            "maxDepth": 843
+          },
+          "OP_10": {
+            "count": 11,
+            "first": {
+              "pc": 2061,
+              "depth": 815,
+              "exec": 2200
+            },
+            "last": {
+              "pc": 2119,
+              "depth": 814,
+              "exec": 2258
+            },
+            "maxDepth": 815
+          },
+          "OP_9": {
+            "count": 14,
+            "first": {
+              "pc": 2064,
+              "depth": 814,
+              "exec": 2203
+            },
+            "last": {
+              "pc": 39597,
+              "depth": 834,
+              "exec": 34677
+            },
+            "maxDepth": 834
+          },
+          "OP_EQUALVERIFY": {
+            "count": 267,
+            "first": {
+              "pc": 2352,
+              "depth": 813,
+              "exec": 2382
+            },
+            "last": {
+              "pc": 41004,
+              "depth": 823,
+              "exec": 35447
+            },
+            "maxDepth": 825
+          },
+          "OP_NUMEQUALVERIFY": {
+            "count": 783,
+            "first": {
+              "pc": 2383,
+              "depth": 813,
+              "exec": 2413
+            },
+            "last": {
+              "pc": 41157,
+              "depth": 823,
+              "exec": 35461
+            },
+            "maxDepth": 827
+          },
+          "OP_NUMEQUAL": {
+            "count": 777,
+            "first": {
+              "pc": 2401,
+              "depth": 814,
+              "exec": 2431
+            },
+            "last": {
+              "pc": 41549,
+              "depth": 828,
+              "exec": 35552
+            },
+            "maxDepth": 828
+          },
+          "OP_SHA256": {
+            "count": 262,
+            "first": {
+              "pc": 2425,
+              "depth": 814,
+              "exec": 2453
+            },
+            "last": {
+              "pc": 39667,
+              "depth": 828,
+              "exec": 34735
+            },
+            "maxDepth": 828
+          },
+          "OP_LESSTHANOREQUAL": {
+            "count": 5,
+            "first": {
+              "pc": 2459,
+              "depth": 817,
+              "exec": 2487
+            },
+            "last": {
+              "pc": 40430,
+              "depth": 824,
+              "exec": 35256
+            },
+            "maxDepth": 824
+          },
+          "OP_28": {
+            "count": 1,
+            "first": {
+              "pc": 2475,
+              "depth": 818,
+              "exec": 2503
+            },
+            "last": {
+              "pc": 2475,
+              "depth": 818,
+              "exec": 2503
+            },
+            "maxDepth": 818
+          },
+          "OP_GREATERTHANOREQUAL": {
+            "count": 258,
+            "first": {
+              "pc": 12337,
+              "depth": 825,
+              "exec": 12365
+            },
+            "last": {
+              "pc": 40413,
+              "depth": 824,
+              "exec": 35241
+            },
+            "maxDepth": 825
+          },
+          "OP_LSHIFT": {
+            "count": 256,
+            "first": {
+              "pc": 12350,
+              "depth": 828,
+              "exec": 12378
+            },
+            "last": {
+              "pc": 38870,
+              "depth": 828,
+              "exec": 34053
+            },
+            "maxDepth": 828
+          },
+          "OP_1NEGATE": {
+            "count": 256,
+            "first": {
+              "pc": 12366,
+              "depth": 827,
+              "exec": 12391
+            },
+            "last": {
+              "pc": 38886,
+              "depth": 827,
+              "exec": 34066
+            },
+            "maxDepth": 827
+          },
+          "OP_NUMNOTEQUAL": {
+            "count": 1,
+            "first": {
+              "pc": 38947,
+              "depth": 822,
+              "exec": 34111
+            },
+            "last": {
+              "pc": 38947,
+              "depth": 822,
+              "exec": 34111
+            },
+            "maxDepth": 822
+          },
+          "OP_CHECKSIGVERIFY": {
+            "count": 1,
+            "first": {
+              "pc": 40321,
+              "depth": 822,
+              "exec": 35153
+            },
+            "last": {
+              "pc": 40321,
+              "depth": 822,
+              "exec": 35153
+            },
+            "maxDepth": 822
+          },
+          "OP_HASH160": {
+            "count": 2,
+            "first": {
+              "pc": 40434,
+              "depth": 824,
+              "exec": 35260
+            },
+            "last": {
+              "pc": 40610,
+              "depth": 826,
+              "exec": 35352
+            },
+            "maxDepth": 826
+          },
+          "OP_RETURN": {
+            "count": 1,
+            "first": {
+              "pc": 42504,
+              "depth": 1,
+              "exec": 36168
+            },
+            "last": {
+              "pc": 42504,
+              "depth": 1,
+              "exec": 36168
+            },
+            "maxDepth": 1
+          }
+        },
+        {
+          "OP_1": {
+            "count": 1755,
+            "first": {
+              "pc": 0,
+              "depth": 785,
+              "exec": 785
+            },
+            "last": {
+              "pc": 42082,
+              "depth": 825,
+              "exec": 35739
+            },
+            "maxDepth": 865
+          },
+          "OP_32": {
+            "count": 5,
+            "first": {
+              "pc": 4,
+              "depth": 789,
+              "exec": 789
+            },
+            "last": {
+              "pc": 38950,
+              "depth": 823,
+              "exec": 34107
+            },
+            "maxDepth": 823
+          },
+          "OP_33": {
+            "count": 3,
+            "first": {
+              "pc": 5,
+              "depth": 790,
+              "exec": 790
+            },
+            "last": {
+              "pc": 1498,
+              "depth": 831,
+              "exec": 1640
+            },
+            "maxDepth": 831
+          },
+          "OP_0": {
+            "count": 1644,
+            "first": {
+              "pc": 7,
+              "depth": 792,
+              "exec": 792
+            },
+            "last": {
+              "pc": 41999,
+              "depth": 837,
+              "exec": 35712
+            },
+            "maxDepth": 842
+          },
+          "OP_36": {
+            "count": 1,
+            "first": {
+              "pc": 24,
+              "depth": 809,
+              "exec": 809
+            },
+            "last": {
+              "pc": 24,
+              "depth": 809,
+              "exec": 809
+            },
+            "maxDepth": 809
+          },
+          "OP_64": {
+            "count": 2,
+            "first": {
+              "pc": 26,
+              "depth": 811,
+              "exec": 811
+            },
+            "last": {
+              "pc": 38949,
+              "depth": 822,
+              "exec": 34106
+            },
+            "maxDepth": 822
+          },
+          "OP_3": {
+            "count": 53,
+            "first": {
+              "pc": 28,
+              "depth": 813,
+              "exec": 813
+            },
+            "last": {
+              "pc": 42066,
+              "depth": 833,
+              "exec": 35723
+            },
+            "maxDepth": 844
+          },
+          "OP_PICK": {
+            "count": 2867,
+            "first": {
+              "pc": 29,
+              "depth": 813,
+              "exec": 814
+            },
+            "last": {
+              "pc": 42086,
+              "depth": 827,
+              "exec": 35743
+            },
+            "maxDepth": 844
+          },
+          "OP_ROLL": {
+            "count": 423,
+            "first": {
+              "pc": 31,
+              "depth": 813,
+              "exec": 816
+            },
+            "last": {
+              "pc": 41227,
+              "depth": 823,
+              "exec": 35524
+            },
+            "maxDepth": 834
+          },
+          "OP_DROP": {
+            "count": 2183,
+            "first": {
+              "pc": 32,
+              "depth": 812,
+              "exec": 817
+            },
+            "last": {
+              "pc": 41998,
+              "depth": 836,
+              "exec": 35711
+            },
+            "maxDepth": 839
+          },
+          "OP_2": {
+            "count": 3185,
+            "first": {
+              "pc": 73,
+              "depth": 813,
+              "exec": 858
+            },
+            "last": {
+              "pc": 41988,
+              "depth": 834,
+              "exec": 35701
+            },
+            "maxDepth": 844
+          },
+          "OP_OVER": {
+            "count": 1116,
+            "first": {
+              "pc": 116,
+              "depth": 813,
+              "exec": 901
+            },
+            "last": {
+              "pc": 42084,
+              "depth": 826,
+              "exec": 35741
+            },
+            "maxDepth": 844
+          },
+          "OP_DUP": {
+            "count": 3440,
+            "first": {
+              "pc": 156,
+              "depth": 813,
+              "exec": 941
+            },
+            "last": {
+              "pc": 42077,
+              "depth": 827,
+              "exec": 35734
+            },
+            "maxDepth": 844
+          },
+          "OP_2DROP": {
+            "count": 732,
+            "first": {
+              "pc": 194,
+              "depth": 810,
+              "exec": 979
+            },
+            "last": {
+              "pc": 42502,
+              "depth": 1,
+              "exec": 36159
+            },
+            "maxDepth": 841
+          },
+          "OP_SPLIT": {
+            "count": 199,
+            "first": {
+              "pc": 200,
+              "depth": 811,
+              "exec": 985
+            },
+            "last": {
+              "pc": 42000,
+              "depth": 837,
+              "exec": 35713
+            },
+            "maxDepth": 865
+          },
+          "OP_NIP": {
+            "count": 2495,
+            "first": {
+              "pc": 201,
+              "depth": 810,
+              "exec": 986
+            },
+            "last": {
+              "pc": 42080,
+              "depth": 824,
+              "exec": 35737
+            },
+            "maxDepth": 839
+          },
+          "OP_TUCK": {
+            "count": 4,
+            "first": {
+              "pc": 211,
+              "depth": 815,
+              "exec": 996
+            },
+            "last": {
+              "pc": 12308,
+              "depth": 822,
+              "exec": 12329
+            },
+            "maxDepth": 822
+          },
+          "OP_EQUAL": {
+            "count": 64,
+            "first": {
+              "pc": 214,
+              "depth": 814,
+              "exec": 999
+            },
+            "last": {
+              "pc": 42089,
+              "depth": 825,
+              "exec": 35746
+            },
+            "maxDepth": 843
+          },
+          "OP_IF": {
+            "count": 1359,
+            "first": {
+              "pc": 215,
+              "depth": 813,
+              "exec": 1000
+            },
+            "last": {
+              "pc": 41984,
+              "depth": 831,
+              "exec": 35697
+            },
+            "maxDepth": 842
+          },
+          "OP_CAT": {
+            "count": 902,
+            "first": {
+              "pc": 226,
+              "depth": 815,
+              "exec": 1011
+            },
+            "last": {
+              "pc": 42087,
+              "depth": 826,
+              "exec": 35744
+            },
+            "maxDepth": 864
+          },
+          "OP_BIN2NUM": {
+            "count": 270,
+            "first": {
+              "pc": 227,
+              "depth": 815,
+              "exec": 1012
+            },
+            "last": {
+              "pc": 40360,
+              "depth": 824,
+              "exec": 35183
+            },
+            "maxDepth": 827
+          },
+          "OP_ROT": {
+            "count": 276,
+            "first": {
+              "pc": 232,
+              "depth": 813,
+              "exec": 1017
+            },
+            "last": {
+              "pc": 39541,
+              "depth": 828,
+              "exec": 34623
+            },
+            "maxDepth": 832
+          },
+          "OP_4": {
+            "count": 43,
+            "first": {
+              "pc": 237,
+              "depth": 816,
+              "exec": 1022
+            },
+            "last": {
+              "pc": 42085,
+              "depth": 827,
+              "exec": 35742
+            },
+            "maxDepth": 844
+          },
+          "OP_ADD": {
+            "count": 18,
+            "first": {
+              "pc": 239,
+              "depth": 815,
+              "exec": 1024
+            },
+            "last": {
+              "pc": 40386,
+              "depth": 825,
+              "exec": 35209
+            },
+            "maxDepth": 835
+          },
+          "OP_SWAP": {
+            "count": 325,
+            "first": {
+              "pc": 247,
+              "depth": 813,
+              "exec": 1032
+            },
+            "last": {
+              "pc": 38915,
+              "depth": 822,
+              "exec": 34079
+            },
+            "maxDepth": 865
+          },
+          "OP_ELSE": {
+            "count": 189,
+            "first": {
+              "pc": 248,
+              "depth": 813,
+              "exec": 1033
+            },
+            "last": {
+              "pc": 42007,
+              "depth": 831,
+              "exec": 35720
+            },
+            "maxDepth": 844
+          },
+          "OP_SIZE": {
+            "count": 814,
+            "first": {
+              "pc": 364,
+              "depth": 812,
+              "exec": 1040
+            },
+            "last": {
+              "pc": 41994,
+              "depth": 838,
+              "exec": 35707
+            },
+            "maxDepth": 838
+          },
+          "OP_2DUP": {
+            "count": 280,
+            "first": {
+              "pc": 366,
+              "depth": 813,
+              "exec": 1042
+            },
+            "last": {
+              "pc": 41989,
+              "depth": 836,
+              "exec": 35702
+            },
+            "maxDepth": 836
+          },
+          "OP_1SUB": {
+            "count": 14,
+            "first": {
+              "pc": 367,
+              "depth": 813,
+              "exec": 1043
+            },
+            "last": {
+              "pc": 41996,
+              "depth": 837,
+              "exec": 35709
+            },
+            "maxDepth": 837
+          },
+          "OP_SUB": {
+            "count": 15,
+            "first": {
+              "pc": 372,
+              "depth": 813,
+              "exec": 1048
+            },
+            "last": {
+              "pc": 40428,
+              "depth": 824,
+              "exec": 35247
+            },
+            "maxDepth": 835
+          },
+          "OP_TOALTSTACK": {
+            "count": 1822,
+            "first": {
+              "pc": 385,
+              "depth": 814,
+              "exec": 1061
+            },
+            "last": {
+              "pc": 42090,
+              "depth": 825,
+              "exec": 35747
+            },
+            "maxDepth": 837
+          },
+          "OP_FROMALTSTACK": {
+            "count": 1822,
+            "first": {
+              "pc": 388,
+              "depth": 810,
+              "exec": 1064
+            },
+            "last": {
+              "pc": 42503,
+              "depth": 1,
+              "exec": 36160
+            },
+            "maxDepth": 833
+          },
+          "OP_2OVER": {
+            "count": 1,
+            "first": {
+              "pc": 399,
+              "depth": 814,
+              "exec": 1075
+            },
+            "last": {
+              "pc": 399,
+              "depth": 814,
+              "exec": 1075
+            },
+            "maxDepth": 814
+          },
+          "OP_1ADD": {
+            "count": 18,
+            "first": {
+              "pc": 410,
+              "depth": 814,
+              "exec": 1086
+            },
+            "last": {
+              "pc": 41990,
+              "depth": 836,
+              "exec": 35703
+            },
+            "maxDepth": 836
+          },
+          "OP_NOT": {
+            "count": 21,
+            "first": {
+              "pc": 427,
+              "depth": 814,
+              "exec": 1103
+            },
+            "last": {
+              "pc": 41163,
+              "depth": 824,
+              "exec": 35460
+            },
+            "maxDepth": 843
+          },
+          "OP_NOTIF": {
+            "count": 33,
+            "first": {
+              "pc": 430,
+              "depth": 813,
+              "exec": 1106
+            },
+            "last": {
+              "pc": 40267,
+              "depth": 843,
+              "exec": 35094
+            },
+            "maxDepth": 843
+          },
+          "OP_5": {
+            "count": 24,
+            "first": {
+              "pc": 436,
+              "depth": 818,
+              "exec": 1112
+            },
+            "last": {
+              "pc": 40341,
+              "depth": 824,
+              "exec": 35164
+            },
+            "maxDepth": 836
+          },
+          "OP_7": {
+            "count": 26,
+            "first": {
+              "pc": 450,
+              "depth": 820,
+              "exec": 1126
+            },
+            "last": {
+              "pc": 40404,
+              "depth": 825,
+              "exec": 35227
+            },
+            "maxDepth": 839
+          },
+          "OP_6": {
+            "count": 73,
+            "first": {
+              "pc": 453,
+              "depth": 819,
+              "exec": 1129
+            },
+            "last": {
+              "pc": 39818,
+              "depth": 838,
+              "exec": 34879
+            },
+            "maxDepth": 838
+          },
+          "OP_LESSTHAN": {
+            "count": 268,
+            "first": {
+              "pc": 468,
+              "depth": 818,
+              "exec": 1144
+            },
+            "last": {
+              "pc": 41983,
+              "depth": 832,
+              "exec": 35696
+            },
+            "maxDepth": 835
+          },
+          "OP_2SWAP": {
+            "count": 4,
+            "first": {
+              "pc": 474,
+              "depth": 817,
+              "exec": 1150
+            },
+            "last": {
+              "pc": 40759,
+              "depth": 825,
+              "exec": 35410
+            },
+            "maxDepth": 825
+          },
+          "OP_2ROT": {
+            "count": 6,
+            "first": {
+              "pc": 680,
+              "depth": 817,
+              "exec": 1178
+            },
+            "last": {
+              "pc": 1282,
+              "depth": 817,
+              "exec": 1424
+            },
+            "maxDepth": 817
+          },
+          "OP_ENDIF": {
+            "count": 1202,
+            "first": {
+              "pc": 1329,
+              "depth": 813,
+              "exec": 1471
+            },
+            "last": {
+              "pc": 42081,
+              "depth": 824,
+              "exec": 35738
+            },
+            "maxDepth": 842
+          },
+          "OP_HASH256": {
+            "count": 4,
+            "first": {
+              "pc": 1346,
+              "depth": 823,
+              "exec": 1488
+            },
+            "last": {
+              "pc": 42088,
+              "depth": 826,
+              "exec": 35745
+            },
+            "maxDepth": 826
+          },
+          "OP_MUL": {
+            "count": 4,
+            "first": {
+              "pc": 1495,
+              "depth": 832,
+              "exec": 1637
+            },
+            "last": {
+              "pc": 2472,
+              "depth": 818,
+              "exec": 2493
+            },
+            "maxDepth": 832
+          },
+          "OP_MOD": {
+            "count": 769,
+            "first": {
+              "pc": 1501,
+              "depth": 834,
+              "exec": 1643
+            },
+            "last": {
+              "pc": 38885,
+              "depth": 826,
+              "exec": 34058
+            },
+            "maxDepth": 834
+          },
+          "OP_DIV": {
+            "count": 513,
+            "first": {
+              "pc": 1519,
+              "depth": 833,
+              "exec": 1658
+            },
+            "last": {
+              "pc": 38874,
+              "depth": 825,
+              "exec": 34050
+            },
+            "maxDepth": 833
+          },
+          "OP_GREATERTHAN": {
+            "count": 3,
+            "first": {
+              "pc": 1520,
+              "depth": 832,
+              "exec": 1659
+            },
+            "last": {
+              "pc": 40606,
+              "depth": 826,
+              "exec": 35341
+            },
+            "maxDepth": 832
+          },
+          "OP_NUM2BIN": {
+            "count": 272,
+            "first": {
+              "pc": 1540,
+              "depth": 834,
+              "exec": 1672
+            },
+            "last": {
+              "pc": 41991,
+              "depth": 835,
+              "exec": 35704
+            },
+            "maxDepth": 835
+          },
+          "OP_8": {
+            "count": 536,
+            "first": {
+              "pc": 1686,
+              "depth": 837,
+              "exec": 1818
+            },
+            "last": {
+              "pc": 41949,
+              "depth": 829,
+              "exec": 35682
+            },
+            "maxDepth": 837
+          },
+          "OP_CHECKSIG": {
+            "count": 1,
+            "first": {
+              "pc": 1711,
+              "depth": 825,
+              "exec": 1843
+            },
+            "last": {
+              "pc": 1711,
+              "depth": 825,
+              "exec": 1843
+            },
+            "maxDepth": 825
+          },
+          "OP_VERIFY": {
+            "count": 275,
+            "first": {
+              "pc": 1720,
+              "depth": 813,
+              "exec": 1852
+            },
+            "last": {
+              "pc": 41164,
+              "depth": 823,
+              "exec": 35461
+            },
+            "maxDepth": 843
+          },
+          "OP_16": {
+            "count": 19,
+            "first": {
+              "pc": 1778,
+              "depth": 814,
+              "exec": 1910
+            },
+            "last": {
+              "pc": 40995,
+              "depth": 824,
+              "exec": 35431
+            },
+            "maxDepth": 824
+          },
+          "OP_15": {
+            "count": 17,
+            "first": {
+              "pc": 1823,
+              "depth": 814,
+              "exec": 1955
+            },
+            "last": {
+              "pc": 40287,
+              "depth": 823,
+              "exec": 35112
+            },
+            "maxDepth": 823
+          },
+          "OP_14": {
+            "count": 17,
+            "first": {
+              "pc": 1873,
+              "depth": 814,
+              "exec": 2005
+            },
+            "last": {
+              "pc": 40225,
+              "depth": 843,
+              "exec": 35062
+            },
+            "maxDepth": 843
+          },
+          "OP_13": {
+            "count": 16,
+            "first": {
+              "pc": 1928,
+              "depth": 814,
+              "exec": 2060
+            },
+            "last": {
+              "pc": 40235,
+              "depth": 843,
+              "exec": 35070
+            },
+            "maxDepth": 843
+          },
+          "OP_12": {
+            "count": 19,
+            "first": {
+              "pc": 1981,
+              "depth": 814,
+              "exec": 2113
+            },
+            "last": {
+              "pc": 40247,
+              "depth": 844,
+              "exec": 35080
+            },
+            "maxDepth": 844
+          },
+          "OP_11": {
+            "count": 21,
+            "first": {
+              "pc": 2025,
+              "depth": 814,
+              "exec": 2157
+            },
+            "last": {
+              "pc": 40149,
+              "depth": 843,
+              "exec": 35000
+            },
+            "maxDepth": 843
+          },
+          "OP_10": {
+            "count": 11,
+            "first": {
+              "pc": 2061,
+              "depth": 815,
+              "exec": 2193
+            },
+            "last": {
+              "pc": 2119,
+              "depth": 814,
+              "exec": 2251
+            },
+            "maxDepth": 815
+          },
+          "OP_9": {
+            "count": 14,
+            "first": {
+              "pc": 2064,
+              "depth": 814,
+              "exec": 2196
+            },
+            "last": {
+              "pc": 39597,
+              "depth": 834,
+              "exec": 34670
+            },
+            "maxDepth": 834
+          },
+          "OP_EQUALVERIFY": {
+            "count": 267,
+            "first": {
+              "pc": 2352,
+              "depth": 813,
+              "exec": 2375
+            },
+            "last": {
+              "pc": 41004,
+              "depth": 823,
+              "exec": 35440
+            },
+            "maxDepth": 825
+          },
+          "OP_NUMEQUALVERIFY": {
+            "count": 783,
+            "first": {
+              "pc": 2383,
+              "depth": 813,
+              "exec": 2406
+            },
+            "last": {
+              "pc": 41157,
+              "depth": 823,
+              "exec": 35454
+            },
+            "maxDepth": 827
+          },
+          "OP_NUMEQUAL": {
+            "count": 777,
+            "first": {
+              "pc": 2401,
+              "depth": 814,
+              "exec": 2424
+            },
+            "last": {
+              "pc": 41549,
+              "depth": 828,
+              "exec": 35545
+            },
+            "maxDepth": 828
+          },
+          "OP_SHA256": {
+            "count": 262,
+            "first": {
+              "pc": 2425,
+              "depth": 814,
+              "exec": 2446
+            },
+            "last": {
+              "pc": 39667,
+              "depth": 828,
+              "exec": 34728
+            },
+            "maxDepth": 828
+          },
+          "OP_LESSTHANOREQUAL": {
+            "count": 5,
+            "first": {
+              "pc": 2459,
+              "depth": 817,
+              "exec": 2480
+            },
+            "last": {
+              "pc": 40430,
+              "depth": 824,
+              "exec": 35249
+            },
+            "maxDepth": 824
+          },
+          "OP_28": {
+            "count": 1,
+            "first": {
+              "pc": 2475,
+              "depth": 818,
+              "exec": 2496
+            },
+            "last": {
+              "pc": 2475,
+              "depth": 818,
+              "exec": 2496
+            },
+            "maxDepth": 818
+          },
+          "OP_GREATERTHANOREQUAL": {
+            "count": 258,
+            "first": {
+              "pc": 12337,
+              "depth": 825,
+              "exec": 12358
+            },
+            "last": {
+              "pc": 40413,
+              "depth": 824,
+              "exec": 35234
+            },
+            "maxDepth": 825
+          },
+          "OP_LSHIFT": {
+            "count": 256,
+            "first": {
+              "pc": 12350,
+              "depth": 828,
+              "exec": 12371
+            },
+            "last": {
+              "pc": 38870,
+              "depth": 828,
+              "exec": 34046
+            },
+            "maxDepth": 828
+          },
+          "OP_1NEGATE": {
+            "count": 256,
+            "first": {
+              "pc": 12366,
+              "depth": 827,
+              "exec": 12384
+            },
+            "last": {
+              "pc": 38886,
+              "depth": 827,
+              "exec": 34059
+            },
+            "maxDepth": 827
+          },
+          "OP_NUMNOTEQUAL": {
+            "count": 1,
+            "first": {
+              "pc": 38947,
+              "depth": 822,
+              "exec": 34104
+            },
+            "last": {
+              "pc": 38947,
+              "depth": 822,
+              "exec": 34104
+            },
+            "maxDepth": 822
+          },
+          "OP_CHECKSIGVERIFY": {
+            "count": 1,
+            "first": {
+              "pc": 40321,
+              "depth": 822,
+              "exec": 35146
+            },
+            "last": {
+              "pc": 40321,
+              "depth": 822,
+              "exec": 35146
+            },
+            "maxDepth": 822
+          },
+          "OP_HASH160": {
+            "count": 2,
+            "first": {
+              "pc": 40434,
+              "depth": 824,
+              "exec": 35253
+            },
+            "last": {
+              "pc": 40610,
+              "depth": 826,
+              "exec": 35345
+            },
+            "maxDepth": 826
+          },
+          "OP_RETURN": {
+            "count": 1,
+            "first": {
+              "pc": 42504,
+              "depth": 1,
+              "exec": 36161
+            },
+            "last": {
+              "pc": 42504,
+              "depth": 1,
+              "exec": 36161
+            },
+            "maxDepth": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "QpsPair.move.P4",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "P4",
+      "variant": null,
+      "label": "open sponsored rotate K3->K4 (phase 2->3, consume slot3)",
+      "shape": "2 protected inputs (role 0 origin, role 1 companion) + sponsor P2PKH input / 3 outputs / fee 500",
+      "txBytes": 249242,
+      "inputs": 3,
+      "outputs": 3,
+      "protectedInputs": [
+        0,
+        1
+      ],
+      "lockBytes": [
+        49100,
+        49100
+      ],
+      "unlockBytes": [
+        75369,
+        75369
+      ],
+      "unlockChunks": [
+        784,
+        784
+      ],
+      "ops": [
+        43289,
+        43289
+      ],
+      "execOps": [
+        35932,
+        35932
+      ],
+      "sha256Ops": [
+        262,
+        262
+      ],
+      "txOpsAllInputs": 86585,
+      "peakStackItems": [
+        865,
+        865
+      ],
+      "peakStackBytes": [
+        435526,
+        435528
+      ],
+      "tracePeakStackItems": [
+        865,
+        865
+      ],
+      "tracePeakStackBytes": [
+        435560,
+        435562
+      ],
+      "intraOpTransientBytes": [
+        34,
+        34
+      ],
+      "txPeakStackItems": 865,
+      "txPeakStackBytes": 435528,
+      "postGadgetPeakItems": 838,
+      "headroomToThreshold": 85,
+      "headroomToLimit": 135,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1740,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1740,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35514,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35514,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1850
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        },
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1850
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 249242
+    },
+    {
+      "case": "QpsPair.move.P5",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "P5",
+      "variant": null,
+      "label": "withdraw sponsored -> 2x P2PKH(exitHash) disclosed exit (registry exempt)",
+      "shape": "2 protected inputs (role 0 origin, role 1 companion) + sponsor P2PKH input / 3 outputs / fee 500",
+      "txBytes": 151089,
+      "inputs": 3,
+      "outputs": 3,
+      "protectedInputs": [
+        0,
+        1
+      ],
+      "lockBytes": [
+        49100,
+        49100
+      ],
+      "unlockBytes": [
+        75370,
+        75369
+      ],
+      "unlockChunks": [
+        784,
+        784
+      ],
+      "ops": [
+        43289,
+        43289
+      ],
+      "execOps": [
+        34957,
+        34957
+      ],
+      "sha256Ops": [
+        260,
+        260
+      ],
+      "txOpsAllInputs": 86585,
+      "peakStackItems": [
+        865,
+        865
+      ],
+      "peakStackBytes": [
+        370046,
+        370046
+      ],
+      "tracePeakStackItems": [
+        865,
+        865
+      ],
+      "tracePeakStackBytes": [
+        370046,
+        370046
+      ],
+      "intraOpTransientBytes": [
+        0,
+        0
+      ],
+      "txPeakStackItems": 865,
+      "txPeakStackBytes": 370046,
+      "postGadgetPeakItems": 837,
+      "headroomToThreshold": 85,
+      "headroomToLimit": 135,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1740,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1740,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 2313,
+          "opcode": "OP_1",
+          "executedOps": 2343,
+          "items": 819,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49259,
+            49100,
+            49100,
+            48994,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 2313,
+          "opcode": "OP_1",
+          "executedOps": 2343,
+          "items": 819,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49259,
+            49100,
+            49100,
+            48994,
+            154
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1850
+          },
+          "peakAfterGadget": 837,
+          "finalItems": 1
+        },
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1850
+          },
+          "peakAfterGadget": 837,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 151089
+    },
+    {
+      "case": "QpsPair.move.P6",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "P6",
+      "variant": null,
+      "label": "deposit UNSPONSORED 2-in/2-out zero fee (consume slot0)",
+      "shape": "1 protected input (role 0, box genesis) + inscription P2PKH input / 2 outputs / zero fee",
+      "txBytes": 173395,
+      "inputs": 2,
+      "outputs": 2,
+      "protectedInputs": [
+        1
+      ],
+      "lockBytes": [
+        49006
+      ],
+      "unlockBytes": [
+        74971
+      ],
+      "unlockChunks": [
+        784
+      ],
+      "ops": [
+        43289
+      ],
+      "execOps": [
+        35306
+      ],
+      "sha256Ops": [
+        262
+      ],
+      "txOpsAllInputs": 43304,
+      "peakStackItems": [
+        865
+      ],
+      "peakStackBytes": [
+        434742
+      ],
+      "tracePeakStackItems": [
+        865
+      ],
+      "tracePeakStackBytes": [
+        434742
+      ],
+      "intraOpTransientBytes": [
+        0
+      ],
+      "txPeakStackItems": 865,
+      "txPeakStackBytes": 434742,
+      "postGadgetPeakItems": 838,
+      "headroomToThreshold": 85,
+      "headroomToLimit": 135,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1375,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49165,
+            49165,
+            49165,
+            49006,
+            48994,
+            72
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 42085,
+          "opcode": "OP_4",
+          "executedOps": 34887,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49165,
+            49006,
+            49006,
+            48994,
+            16384,
+            72
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1485
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 173395
+    },
+    {
+      "case": "QpsPair.move.P7",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "P7",
+      "variant": null,
+      "label": "seal UNSPONSORED 2-in/2-out zero fee (consume slot1)",
+      "shape": "2 protected inputs (role 0 origin, role 1 companion) / 2 outputs / zero fee",
+      "txBytes": 248452,
+      "inputs": 2,
+      "outputs": 2,
+      "protectedInputs": [
+        0,
+        1
+      ],
+      "lockBytes": [
+        49100,
+        49100
+      ],
+      "unlockBytes": [
+        75065,
+        75065
+      ],
+      "unlockChunks": [
+        784,
+        784
+      ],
+      "ops": [
+        43289,
+        43289
+      ],
+      "execOps": [
+        35652,
+        35652
+      ],
+      "sha256Ops": [
+        262,
+        262
+      ],
+      "txOpsAllInputs": 86578,
+      "peakStackItems": [
+        865,
+        865
+      ],
+      "peakStackBytes": [
+        435118,
+        435120
+      ],
+      "tracePeakStackItems": [
+        865,
+        865
+      ],
+      "tracePeakStackBytes": [
+        435118,
+        435120
+      ],
+      "intraOpTransientBytes": [
+        0,
+        0
+      ],
+      "txPeakStackItems": 865,
+      "txPeakStackBytes": 435120,
+      "postGadgetPeakItems": 838,
+      "headroomToThreshold": 85,
+      "headroomToLimit": 135,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "pass",
+        "error": null
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1733,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            106
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1733,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            106
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 42085,
+          "opcode": "OP_4",
+          "executedOps": 35233,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            106
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 42085,
+          "opcode": "OP_4",
+          "executedOps": 35233,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            106
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1843
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        },
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1843
+          },
+          "peakAfterGadget": 838,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": 248452
+    },
+    {
+      "case": "QpsPair.move.N25+surplus-prepend",
+      "contract": "QpsPair",
+      "method": "move",
+      "vector": "N25",
+      "variant": "surplus-prepend",
+      "label": "genuine surplus item PREPENDED accepted at rule era (disclosed CLEANSTACK residual)",
+      "shape": "P3 shape + one surplus push prepended at the stack bottom of input 0",
+      "txBytes": 249245,
+      "inputs": 3,
+      "outputs": 3,
+      "protectedInputs": [
+        0,
+        1
+      ],
+      "lockBytes": [
+        49100,
+        49100
+      ],
+      "unlockBytes": [
+        75372,
+        75370
+      ],
+      "unlockChunks": [
+        785,
+        784
+      ],
+      "ops": [
+        43290,
+        43289
+      ],
+      "execOps": [
+        36169,
+        36161
+      ],
+      "sha256Ops": [
+        262,
+        262
+      ],
+      "txOpsAllInputs": 86586,
+      "peakStackItems": [
+        866,
+        865
+      ],
+      "peakStackBytes": [
+        435528,
+        435529
+      ],
+      "tracePeakStackItems": [
+        866,
+        865
+      ],
+      "tracePeakStackBytes": [
+        435562,
+        435563
+      ],
+      "intraOpTransientBytes": [
+        34,
+        34
+      ],
+      "txPeakStackItems": 866,
+      "txPeakStackBytes": 435529,
+      "postGadgetPeakItems": 845,
+      "headroomToThreshold": 84,
+      "headroomToLimit": 134,
+      "rule": {
+        "flags": 853638,
+        "result": "pass",
+        "error": null
+      },
+      "policy": {
+        "flags": 870366,
+        "result": "fail",
+        "error": "SCRIPT_ERR_CLEANSTACK"
+      },
+      "peakAt": [
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1741,
+          "witnessItems": 785,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 1601,
+          "opcode": "OP_1",
+          "executedOps": 1733,
+          "witnessItems": 784,
+          "workingItems": 81,
+          "altstackItems": 0,
+          "largestItems": [
+            49259,
+            49259,
+            49259,
+            49100,
+            48994,
+            154
+          ]
+        }
+      ],
+      "peakBytesAt": [
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35751,
+          "items": 828,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        },
+        {
+          "phase": "lock",
+          "pc": 42086,
+          "opcode": "OP_PICK",
+          "executedOps": 35743,
+          "items": 827,
+          "largestItems": [
+            98222,
+            98222,
+            49259,
+            49100,
+            49100,
+            48994,
+            16384,
+            154
+          ]
+        }
+      ],
+      "pushTxGadget": [
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 826,
+            "exec": 1851
+          },
+          "peakAfterGadget": 845,
+          "finalItems": 2
+        },
+        {
+          "checksigAt": {
+            "pc": 1711,
+            "depth": 825,
+            "exec": 1843
+          },
+          "peakAfterGadget": 844,
+          "finalItems": 1
+        }
+      ],
+      "suiteEvidenceTxBytes": null
+    }
+  ],
+  "projections": {
+    "note": "ARITHMETIC PROJECTIONS from the measured peak = witness pushes + gadget working items; not re-measured, not compiled. Valid while the OP_PUSH_TX gadget is unchanged and all witness pushes precede it.",
+    "qpsPair": {
+      "measuredPeakItems": 865,
+      "pqPkAsOneBytesPush": 354,
+      "pqSigAndPqPkAsTwoBytesPushes": 99,
+      "pqPkMovedIntoLock": 353
+    },
+    "qpsLock": {
+      "measuredPeakItems": 850,
+      "pqPkAsOneBytesPush": 339,
+      "pqSigAndPqPkAsTwoBytesPushes": 84,
+      "pqPkMovedIntoLock": 338
+    }
+  },
+  "verdict": {
+    "twoRoleQpsPair": "GO",
+    "pairPeakStackItems": 865,
+    "singleRoleQpsLockPeakStackItems": 850,
+    "headroomToThreshold": 85,
+    "headroomToLimit": 135,
+    "pairPeakComposition": [
+      {
+        "input": 0,
+        "witnessPushes": 784,
+        "gadgetWorkingItems": 81,
+        "peakInsidePushTxGadget": true
+      },
+      {
+        "input": 1,
+        "witnessPushes": 784,
+        "gadgetWorkingItems": 81,
+        "peakInsidePushTxGadget": true
+      }
+    ],
+    "pairPostGadgetPeakItems": 844,
+    "postGadgetDepthBudgetToThreshold": 106,
+    "postGadgetDepthBudgetToLimit": 156,
+    "note": "The item peak sits inside the compiler OP_PUSH_TX gadget with every witness push still on the stack. Logic added AFTER the gadget (state, registry, output rebuild) can deepen the post-gadget phase up to pairPeakStackItems before it becomes the new peak, and up to the threshold / limit beyond that (postGadgetDepthBudget*)."
+  }
+}

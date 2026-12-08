@@ -1,0 +1,26 @@
+
+contract QpsWots {
+  bytes pkCommit;
+  SigHashType __scrypt_ts_ctx_sighashtype;
+  constructor(bytes pkCommit) {
+    this.pkCommit = pkCommit;
+  }
+  public function verifyChain(bytes sigStart, bytes pkEnd, bytes msgDigest, SigHashPreimage __scrypt_ts_txPreimage) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_sighashtype = SigHash.sigHashType(__scrypt_ts_txPreimage);
+    require(this.__scrypt_ts_ctx_sighashtype == b'41');
+    require(len(sigStart) == 32);
+    require(len(pkEnd) == 32);
+    require(len(msgDigest) == 32);
+    require(len(this.pkCommit) == 32);
+    int steps = Utils.fromLEUnsigned(msgDigest[0 : 1]) % 16;
+    bytes cur = sigStart;
+    loop (15) : s {
+        if((s) < steps) {
+          cur = sha256(cur);
+        }
+      }
+    require(cur == pkEnd);
+    require(sha256(pkEnd) == this.pkCommit);
+  }
+}

@@ -1,0 +1,86 @@
+
+contract QpsLock {
+  bytes boxId;
+  @state bytes ownerPkHash;
+  @state bytes templateSetRoot;
+  int sealState;
+  bytes __scrypt_ts_ctx_version;
+  bytes __scrypt_ts_ctx_hashprevouts;
+  bytes __scrypt_ts_ctx_hashsequence;
+  bytes __scrypt_ts_ctx_hashoutputs;
+  int __scrypt_ts_ctx_locktime;
+  int __scrypt_ts_ctx_sequence;
+  SigHashType __scrypt_ts_ctx_sighashtype;
+  bytes __scrypt_ts_ctx_outpoint_txid;
+  int __scrypt_ts_ctx_outpoint_outputindex;
+  bytes __scrypt_ts_ctx_scriptcode;
+  int __scrypt_ts_ctx_value;
+  constructor(bytes boxId, bytes ownerPkHash, bytes templateSetRoot, int sealState) {
+    this.boxId = boxId;
+    this.ownerPkHash = ownerPkHash;
+    this.templateSetRoot = templateSetRoot;
+    this.sealState = sealState;
+  }
+  public function migrate(bytes[256] pqSig, bytes[512] pqPk, bytes newOwnerPkHash, bytes[4] slots, SigHashPreimage __scrypt_ts_txPreimage) {
+    require(Tx.checkPreimageSigHashType(__scrypt_ts_txPreimage, SigHashType(b'41')));
+    this.__scrypt_ts_ctx_version = SigHash.nVersion(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashprevouts = SigHash.hashPrevouts(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashsequence = SigHash.hashSequence(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_hashoutputs = SigHash.hashOutputs(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_locktime = SigHash.nLocktime(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_sequence = SigHash.nSequence(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_sighashtype = SigHash.sigHashType(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_outpoint_outputindex = unpack(SigHash.outpoint(__scrypt_ts_txPreimage)[32 :]);
+    this.__scrypt_ts_ctx_outpoint_txid = SigHash.outpoint(__scrypt_ts_txPreimage)[0:32];
+    this.__scrypt_ts_ctx_scriptcode = SigHash.scriptCode(__scrypt_ts_txPreimage);
+    this.__scrypt_ts_ctx_value = SigHash.value(__scrypt_ts_txPreimage);
+    require(this.__scrypt_ts_ctx_sighashtype == b'41');
+    require(this.__scrypt_ts_ctx_version == b'02000000');
+    require(len(this.boxId) == 32);
+    require(len(this.ownerPkHash) == 32);
+    require(len(this.templateSetRoot) == 32);
+    require(len(newOwnerPkHash) == 32);
+    require(len(slots[0]) == 32);
+    require(len(slots[1]) == 32);
+    require(len(slots[2]) == 32);
+    require(len(slots[3]) == 32);
+    require(this.sealState == 0);
+    bytes DOMAIN = b'5150532d30312d424f5853562d56312d544553544e4554';
+    int value = this.__scrypt_ts_ctx_value;
+    require(value >= 1);
+    Sha256 M = sha256(DOMAIN + this.__scrypt_ts_ctx_version + this.__scrypt_ts_ctx_hashprevouts + this.__scrypt_ts_ctx_hashsequence + this.__scrypt_ts_ctx_outpoint_txid + Utils.toLEUnsigned(this.__scrypt_ts_ctx_outpoint_outputindex, 4) + sha256(this.__scrypt_ts_ctx_scriptcode) + Utils.toLEUnsigned(value, 8) + Utils.toLEUnsigned(this.__scrypt_ts_ctx_sequence, 4) + this.__scrypt_ts_ctx_hashoutputs + Utils.toLEUnsigned(this.__scrypt_ts_ctx_locktime, 4) + this.__scrypt_ts_ctx_sighashtype);
+    bytes pkConcat = b'';
+    loop (512) : i {
+        require(len(pqPk[i]) == 32);
+        pkConcat = pkConcat + pqPk[i];
+      }
+    require(sha256(pkConcat) == this.ownerPkHash);
+    int cur = Utils.fromLEUnsigned(M);
+    loop (256) : i {
+        require(len(pqSig[i]) == 32);
+        int bit = cur % 2;
+        cur = (cur >> 1);
+        bytes revealed = pqSig[i];
+        bytes expect = bit == 0 ? pqPk[2 * i] : pqPk[2 * i + 1];
+        require(sha256(revealed) == expect);
+      }
+    require(newOwnerPkHash != this.ownerPkHash);
+    require(sha256(slots[0] + slots[1] + slots[2] + slots[3]) == this.templateSetRoot);
+    bytes empty = b'0000000000000000000000000000000000000000000000000000000000000000';
+    require(newOwnerPkHash != empty);
+    int occurrences = 0;
+    bytes newConcat = b'';
+    loop (4) : i {
+        bool isTarget = slots[i] == newOwnerPkHash;
+        bool isCurrent = slots[i] == this.ownerPkHash;
+        occurrences = occurrences + (isTarget ? 1 : 0);
+        newConcat = newConcat + ((isTarget || isCurrent) ? empty : slots[i]);
+      }
+    require(occurrences == 1);
+    this.templateSetRoot = sha256(newConcat);
+    this.ownerPkHash = newOwnerPkHash;
+    bytes succScript = this.getStateScript();
+    require(this.__scrypt_ts_ctx_hashoutputs == hash256(Utils.buildOutput(succScript, value)));
+  }
+  function buildStateOutput(int amount) : bytes {  return Utils.buildOutput(this.getStateScript(), amount);}
+}
