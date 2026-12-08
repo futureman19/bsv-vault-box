@@ -26,7 +26,8 @@
 //      pushes, isGenesis = 1) and the owner-literal continuation form (lib.js builds it by script surgery).
 //      Both carry the first owner's key ID in the code region. Both are still spendable by the contract
 //      (vectors P0S and P7L): the rule is a BUILDER rule, Script cannot see a dead literal.
-// Writes evidence/qps2-template.json.
+// The pure functions (the continuation builder, the tail locator, the mask) live in template-core.js, shared
+// with collection.js; this file is the fixture run and writes evidence/qps2-template.json.
 const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
@@ -39,38 +40,13 @@ const failures = []
 const check = (cond, msg) => { if (!cond) failures.push(msg) }
 const h = s => Buffer.from(s, 'hex')
 
-const ZERO_STATE = { owner: L.ZERO32, phase: 0n, sealNo: 0n, gen: 0n, contentRef: L.ZERO32, price: 0n, sellerHash: L.ZERO20 }
-// a continuation-form lock script for the given identity and state: constructor = canonical zeros + identity,
-// then the state is written into the tail (what lib.js deposit() and importGenesis() produce)
-function continuation(identity, state) {
-  const inst = new C(L.NETWORK, identity.issuerId, identity.collectionId, identity.boxId, ZERO_STATE.owner, ZERO_STATE.phase, ZERO_STATE.sealNo, ZERO_STATE.gen, ZERO_STATE.contentRef, ZERO_STATE.price, ZERO_STATE.sellerHash)
-  return C.fromHex(inst.lockingScript.toHex()).getNewStateScript(state)
-}
-// The state tail of a continuation script, parsed by its layout. Every candidate start near the end of the
-// script is tried; exactly one must parse completely and carry exactly `state`. Returns its byte offset.
-function parseStateTail(b, state) {
-  const found = []
-  for (let s = Math.max(0, b.length - 200); s <= b.length - 40; s++) {
-    let p = s
-    const byteVal = n => { if (b[p] !== n) return null; const v = b.slice(p + 1, p + 1 + n); p += 1 + n; return v }
-    const intVal = () => { const n = b[p]; if (n > 8) return null; let v = 0n; for (let i = 0; i < n; i++) v |= BigInt(b[p + 1 + i]) << BigInt(8 * i); p += 1 + n; return v }
-    if (b[p] !== 0x00) continue // isGenesis = false
-    p++
-    const owner = byteVal(32), phase = intVal(), sealNo = intVal(), gen = intVal(), contentRef = byteVal(32), price = intVal(), seller = byteVal(20)
-    if (!owner || !contentRef || !seller || phase === null || sealNo === null || gen === null || price === null) continue
-    if (p + 5 !== b.length) continue // length (4 B LE) + format version (1 B) must end the script
-    const stateLen = b.readUInt32LE(p), version = b[p + 4]
-    if (stateLen !== p - s) continue
-    if (owner.toString('hex') !== state.owner || contentRef.toString('hex') !== state.contentRef || seller.toString('hex') !== state.sellerHash) continue
-    if (phase !== state.phase || sealNo !== state.sealNo || gen !== state.gen || price !== state.price) continue
-    found.push({ start: s, stateLen, version })
-  }
-  return found.length === 1 ? found[0] : null
-}
-function offsets(buf, needle) { const out = []; for (let i = buf.indexOf(needle); i >= 0; i = buf.indexOf(needle, i + 1)) out.push(i); return out }
-function mask(code, slots) { const m = Buffer.from(code); for (const [o, n] of slots) m.fill(0, o, o + n); return m }
-function diffBytes(x, y) { const c = []; for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) c.push(i); return c }
-const inSlot = (i, off) => i >= off && i < off + 32
+// The pure functions below are template.js's own, kept in template-core.js so that collection.js computes a
+// code region and a masked template hash with the same code (design/issue42/collection-identity.md).
+const T = require('./template-core')
+const ZERO_STATE = T.ZERO_STATE
+const continuation = (identity, state) => T.continuation(C, L.NETWORK, identity, state) // the fixture network
+const parseStateTail = T.parseStateTail, offsets = T.offsets, mask = T.mask, diffBytes = T.diffBytes
+const inSlot = T.inSlot
 
 // ---- 1: the code region of the release shape ---------------------------------------------------------------------
 const ID = { issuerId: L.ISSUER_ID, collectionId: L.COLLECTION_ID, boxId: L.BOX_ID }
