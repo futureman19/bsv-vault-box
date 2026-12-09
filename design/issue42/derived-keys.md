@@ -1,6 +1,6 @@
-# #42 · Derived Box keys — design note and risk check (owner decision pending)
+# #42 · Derived Box keys — design note, risk check and review (adopted by the owner: D20)
 
-Status: **proposal, 2026-12-08; independently reviewed the same evening — verdict "adopt with changes", not for launch.** Owner chose "write up and risk-check first, then decide" (Telegram, 2026-12-08 ~20:35 PST). Nothing is built. No testnet, no key, no spend. Trigger: `sirdeggen/PQC-demos` derives its one-time keys from the wallet instead of storing them (reference and follow-up on #42).
+Status: **ADOPTED by the owner on 2026-12-08 at about 22:00 PST — decision D20 on #42: "one backup for everything before launch", with every change the independent review demanded. The first mainnet sale waits for it; per-Box key backups end.** This note is the proposal and its review history; the buildable text is `derived-keys-spec.md` (in progress). Written 2026-12-08 after the owner chose "write up and risk-check first, then decide" (Telegram, about 20:35 PST). Nothing is built yet. No testnet, no key, no spend. Trigger: `sirdeggen/PQC-demos` derives its one-time keys from the wallet instead of storing them (reference and follow-up on #42).
 
 ## 0. Independent review (2026-12-08 21:50 PST) — verdict: adopt with changes, only after its prerequisites exist
 
