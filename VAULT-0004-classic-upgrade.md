@@ -1,13 +1,13 @@
 # VAULT-0004: BoxSV Classic — the VAULT-0001 lifecycle plus in-place `upgrade` to QPS2
 **Status:** DRAFT (local Script-VM verified; independent-engine verified — not deployed, not funded) · **Version:** 0.1.0 · **Date:** 2026-12-09
-**Depends on:** VAULT-0001 (sealed vault boxes); VAULT-0002 Quantum-Sealed Box (the `upgrade` target)
+**Depends on:** VAULT-0001 (sealed vault boxes); VAULT-0005 Quantum-Sealed Box (the `upgrade` target)
 **Companion (same repo):** `vault/classic/` — compiled artifact `artifacts/vault-classic.json` (md5 `a3dc1bba73b155825ac3362b32baa939`), `lib.js`, `vectors.js` (22 positives / 54 negatives), `measure.js`, `compile.js`; source `vault/src/contracts/vault-classic.ts`. Uses `vault/qps2/` (release artifact, `evidence/qps2-template.json` pinned layout, `lib.js`) **unchanged**. Design source: `design/issue42/G2.md` §8 (slice 5). Verification: `vault/qps2-node-check/evidence/node-check.json`.
 
 ---
 
 ## 1. Abstract
 
-BoxSV Classic is the issuer/promo tier: an **ordinary ECDSA owner key** (VAULT-0001 semantics) at scale, with one addition — an owner-signed **`upgrade`** transition that spends the Classic box into a single **VAULT-0002 Quantum-Sealed** output, in place, in one transaction, keeping `boxId`/`contentRef`/`sealNo` and the seal's phase. Classic boxes are upgrade-capable **from their first mint**: the QPS2 layout is pinned in the Classic state at mint, and a wrong pin can never be repaired (fail closed). The deployed VAULT-0001 contract is **not** touched — its boxes can never be upgraded in place; VAULT-0004 is a separate contract class.
+BoxSV Classic is the issuer/promo tier: an **ordinary ECDSA owner key** (VAULT-0001 semantics) at scale, with one addition — an owner-signed **`upgrade`** transition that spends the Classic box into a single **VAULT-0005 Quantum-Sealed** output, in place, in one transaction, keeping `boxId`/`contentRef`/`sealNo` and the seal's phase. Classic boxes are upgrade-capable **from their first mint**: the QPS2 layout is pinned in the Classic state at mint, and a wrong pin can never be repaired (fail closed). The deployed VAULT-0001 contract is **not** touched — its boxes can never be upgraded in place; VAULT-0004 is a separate contract class.
 
 ## 2. Contract structure (byte-exact)
 
@@ -40,7 +40,7 @@ The public-method selector is the **last** unlocking item.
 
 The QPS2 lock script is a **witness item** (`qpsScript`) — it cannot be built in Script (37 KB), so it is witnessed and **pinned byte-for-byte** by five checks:
 
-1. **Template pin** — `SHA-256(code region with the boxId slot zeroed) == this.qpsTemplateHash` (the masked template hash of VAULT-0002 §8, as `vault/qps2/template.js` defines it). Wrong pin (**U01**); one flipped code byte (**U02**).
+1. **Template pin** — `SHA-256(code region with the boxId slot zeroed) == this.qpsTemplateHash` (the masked template hash of VAULT-0005 §8, as `vault/qps2/template.js` defines it). Wrong pin (**U01**); one flipped code byte (**U02**).
 2. **Identity literals** — the `issuerId`, `collectionId`, `boxId` literals of the code region equal this box's own. boxId mismatch (**U03**); issuer mismatch (**U04** mis-pinned, **U05** right-pin second guard); collection mismatch (**U06**, **U07**).
 3. **Official-Box rule** — the canonical-zero genesis literals are present at their offsets. Non-canonical (owner-literal) genesis literals rejected (**U08** mis-pinned, **U09** right-pin second guard).
 4. **State tail rebuilt** — continuation form, exact length; `owner == qpsOwner` (**U14**), phase mapping (§4.1), `sealNo == this.sealNo` (**U17**), `gen 0` (**U19**), `contentRef == this.contentRef` (**U18**), `price 0` / `sellerHash 0` (**U20, U21**), the format byte (**U22**) and the state-length field (**U23**). Deploy form (**U11**), truncated (**U12**) and extended (**U13**) scripts are rejected by the length rule; zero QPS2 owner key ID is rejected (**U10**).
@@ -132,7 +132,7 @@ This proves the upgrade hands off to QPS2 correctly: the upgraded Box's first QP
 - **Local verification is the JS Script interpreter**, not native node consensus; the 1,000-item limit is checked after the script ends, so the GO rests on the measured peak (83/82/84). The independent `@bsv/sdk` engine and a Bitcoin SV 1.2.3 regtest node corroborate the QPS2 side (`node-check.md`); the Classic `upgrade`'s 37,085-B witness push and output are the same class as the QPS2 move's, which the node accepted and mined.
 - **Relay and miner policy** for the upgrade transaction (a 37,085-B witness push and output script) on a public network is **unverified** (regtest ≠ mainnet miner policy).
 - **Not deployed. No real collection's masked template hash is pinned:** the vectors use the QPS2 fixture collection. Minting must write the real value into the Classic state at mint; a wrong value is unrepairable (fail closed). This is the first G3 prerequisite.
-- **The Classic parent outpoint is not carried** into the QPS2 state; the on-chain link is the upgrade transaction itself (VAULT-0002 §6 `import`).
+- **The Classic parent outpoint is not carried** into the QPS2 state; the on-chain link is the upgrade transaction itself (VAULT-0005 §6 `import`).
 - **The layout is pinned to one QPS2 build.** A recompiled QPS2 template (other code length or offsets) needs this contract recompiled and new Classic boxes; the layout facts fail closed on a mismatch.
 - **The fee change is the VAULT-0001 idiom:** its amount and address are witnessed and must match the rebuilt outputs; the contract does not tie them to the fee payer (whose own P2PKH signature covers its coin). One fee input and one change output are exercised.
-- **Not built:** the mint tool that writes the pin, the Classic recogniser, the wallet/checker side of an upgrade (later slices); `downgrade` (VAULT-0002 §12, D6 — not built). Nothing here authorises funding, deployment or sale.
+- **Not built:** the mint tool that writes the pin, the Classic recogniser, the wallet/checker side of an upgrade (later slices); `downgrade` (VAULT-0005 §12, D6 — not built). Nothing here authorises funding, deployment or sale.

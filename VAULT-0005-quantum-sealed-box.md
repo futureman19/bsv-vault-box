@@ -1,10 +1,10 @@
-# VAULT-0002: Quantum-Sealed Box (QPS2)
+# VAULT-0005: Quantum-Sealed Box (QPS2)
 **Status:** DRAFT (local Script-VM verified; independent-engine and regtest-node verified — not deployed, not funded) · **Version:** 0.1.0 · **Date:** 2026-12-09
 **Depends on:** VAULT-0001 (sealed vault boxes); post-Genesis BSV Script (OP_PUSH_TX covenant capability)
 **Companion (same repo):** `vault/qps2/` — compiled artifact `artifacts/qps2box.json` (md5 `60ef81e5d2e34bff430588ecaba34dd0`), `lib.js` (VM boundary + builders), `vectors.js` (22 positives / 73 negatives), `measure.js`, `template.js`, `xlang/sign.py` (independent Python signer). Design source: `design/issue42/G2.md`. Verification: `design/issue42/node-check.md` and `vault/qps2-node-check/evidence/node-check.json`.
 **Supersedes (launch contract only):** VAULT-0001's single ECDSA owner key and its "re-sealing is impossible" rule.
 
-> **Identifier note (a disagreement with an earlier document — see §12).** This is the QPS2 "VAULT-0002" drafted in `design/issue42/G2.md`. It is a **different design** from the pre-existing `VAULT-0002-committee-release.md` (Committee Key-Release, 2026-10-26), which VAULT-0003 already superseded for trustless products. The two share the "VAULT-0002" number. Per the task rule *code wins, disagreement listed*, this spec formalises the compiled QPS2 contract; renumbering either document is an owner decision, flagged here and not silently resolved.
+> **Identifier note.** This is the QPS2 specification first drafted as "VAULT-0002" in `design/issue42/G2.md`. That number already belonged to `VAULT-0002-committee-release.md` (Committee Key-Release, 2026-10-26, a different design, which VAULT-0003 superseded for trustless products). The protocol lane flagged the collision on 2026-12-09; this specification is **VAULT-0005** from then on. Labels inside the pinned evidence under `vault/qps2-node-check/evidence/` still say VAULT-0002 for QPS2: the evidence is pinned by hash and is not edited; those labels mean this document.
 
 ---
 
@@ -146,7 +146,7 @@ Compiled template **36,803 B**; continuation lock **37,085 B**. Transactions: de
 
 ## 12. Disagreements with earlier documents (code wins)
 
-1. **VAULT-0002 identifier collision.** This QPS2 spec and `VAULT-0002-committee-release.md` (committee key-release) share the number. They are different designs; the compiled QPS2 contract is the current VAULT-0002 per `G2.md`. Renumbering is an owner decision.
+1. **VAULT-0002 identifier collision - resolved 2026-12-09.** This QPS2 spec and `VAULT-0002-committee-release.md` (committee key-release) shared the number; they are different designs. This specification is renumbered **VAULT-0005**; the compiled QPS2 contract is unchanged.
 2. **`sealNo`/`gen` width.** `G2.md` §2 lists "4 LE"; the compiled sCrypt `@state` uses variable-length LE (boundary vectors B1–B10 carry `sealNo` to 2⁶³−1). Code wins: variable-length LE.
 3. **2³¹−1 value cap.** Stated as a launch limit in `G2.md` §5 but **not enforced in Script** (P5 accepts 2³¹ sats). It is wallet policy, not a contract guarantee.
 4. **Canonical-zero constructor.** A **builder rule**, not Script-enforced — the contract also spends the deploy form and an owner-literal shape (P0/P0S/P6L/P7L). Officiality is decided off-chain by the masked-template recogniser.

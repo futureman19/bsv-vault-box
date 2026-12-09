@@ -1,4 +1,4 @@
-# #42 · Node-check — real-engine + real-node verification of the QPS2 (VAULT-0002) and Classic-upgrade (VAULT-0004) vectors
+# #42 · Node-check — real-engine + real-node verification of the QPS2 (VAULT-0005) and Classic-upgrade (VAULT-0004) vectors
 
 Status: **NODE-CHECK CLOSED**. Codex lane (Qwen worker), 2026-12-09. Task A of the owner's #42 assignment
 (brief: issuecomment-7521816445 + the 16:20 UTC update). Builds on `G2.md` (revision 3) and quotes its
@@ -27,7 +27,7 @@ Result:
 
 | suite | vectors | agree | diverge |
 |---|---|---|---|
-| QPS2 (VAULT-0002), `qps2-dump.json` (sha256 `9f030cde…5c49`, artifactMd5 `60ef81e5…34dd0`) | 95 (22 accept, 71 reject, 2 reject-policy) | **95** | 0 |
+| QPS2 (VAULT-0005), `qps2-dump.json` (sha256 `9f030cde…5c49`, artifactMd5 `60ef81e5…34dd0`) | 95 (22 accept, 71 reject, 2 reject-policy) | **95** | 0 |
 | Classic upgrade (VAULT-0004), `classic-dump.json` (sha256 `4a3ce829…4da3e`, artifactMd5 `a3dc1bba…2baa939`) | 76 (22 accept, 52 reject, 2 reject-policy) | **76** | 0 |
 
 Every reject's engine reason matched the check the harness names (failure *location* compared, not just the
