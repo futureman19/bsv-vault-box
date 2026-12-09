@@ -287,8 +287,8 @@ When a signed file is exported, and again immediately before any broadcast throu
 
 ### 7.1 Wallet setup
 1. Create the BSV key (`PrivateKey.fromRandom()`), `boxSeed`, `DEK`, `fileId`, the KDF salt and the nonces. Payload: `nextLine = 0`; `lines`, `ledger`, `registry`, `archive` empty; `revision = 0`.
-2. The owner reads and ticks one sentence: *"This backup is the only way back in. Lost device + lost backup = locked forever. Anyone holding a copy of it and its password owns everything it holds, now and later. There is no reset."* (D20 g; extends `LOST_WARNING`, `ui.tsx:5`.)
-3. The owner chooses the form (password by default, or sealed shares), enters the password twice, and picks where the backup is written, off this device.
+2. The owner reads and ticks one sentence: *"Your backup is the only way back in. Lost computer and lost backup means locked forever. Anyone with a copy of your backup and your password owns everything in this wallet, now and later. There is no reset."* (D20 g; the wording of the design page `desktop/design/whole-app/setup-1.html`, to be used word for word.)
+3. The owner chooses the form (password by default, or sealed shares; the design pages are `setup-2.html` and `setup-2-shares.html`), enters the password twice, and picks where the backup is written, off this device.
 4. The file is written, **read back from disk**, and opened in the fresh-context worker (`node:worker_threads`, `fresh-context.ts:21`) from those read-back bytes. The worker reports only `{ bsvAddress, receive0KeyId = keyId(0,0), payloadSha256, revision }`; the creating process compares all four with its own. **On any difference the seed is destroyed: no wallet exists and no receive ID is shown.** (D20 a: proven by a real restore before the wallet holds funds or issues a receive ID.)
 5. The device copy `wallet.boxw` is written from the same bytes. The wallet is *set up, locked*.
 6. No Box is imported and nothing is planned before step 4 has passed.
