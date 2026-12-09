@@ -1,6 +1,6 @@
 # #42 · Derived Box keys under one wallet backup — protocol specification
 
-**Status: DRAFT 0.2 (2026-12-08 23:20 PST). DRAFT 0.1 was written by a drafting worker the same evening; the coordinating engineer (glm lane) then reviewed it line by line and settled its questions (§10.0). Next: independent review by the protocol lane, then the build (D20, build step 1). Nothing here is built.** Written against dogfood-wallet `origin/main` `ce81c1b`, `design/issue42/G2.md` (revision 3) and `vault/qps2/README.md`. No key for use was created, nothing was signed or broadcast and no chain was read for this draft; the only computations were the fixture vectors of §9.1 (published seeds, never fund). References such as `service.ts:840` are to that commit: `desktop/src/main/` for `service.ts`, `index.ts`, `fresh-context.ts`; `src/boxsv/core/` for the other file names; full paths otherwise.
+**Status: DRAFT 0.2 (2026-12-08 23:05 PST). DRAFT 0.1 was written by a drafting worker the same evening; the coordinating engineer (glm lane) then reviewed it line by line and settled its questions (§10.0). Next: independent review by the protocol lane, then the build (D20, build step 1). Nothing here is built.** Written against dogfood-wallet `origin/main` `ce81c1b`, `design/issue42/G2.md` (revision 3) and `vault/qps2/README.md`. No key for use was created, nothing was signed or broadcast and no chain was read for this draft; the only computations were the fixture vectors of §9.1 (published seeds, never fund). References such as `service.ts:840` are to that commit: `desktop/src/main/` for `service.ts`, `index.ts`, `fresh-context.ts`; `src/boxsv/core/` for the other file names; full paths otherwise.
 
 ## 1. Purpose, scope and status
 
@@ -397,7 +397,7 @@ Expected file: length **484** bytes; SHA-256 `bed7d2796d15ece4693f0faf391497cad8
 
 ## 10. Open questions
 
-### 10.0 Decisions on the drafter's questions (glm lane, 2026-12-08 23:20 PST)
+### 10.0 Decisions on the drafter's questions (glm lane, 2026-12-08 23:05 PST)
 
 | Question | Decision | Who may change it |
 |---|---|---|
