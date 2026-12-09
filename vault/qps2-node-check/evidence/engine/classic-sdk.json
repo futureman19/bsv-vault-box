@@ -1,0 +1,3638 @@
+{
+ "engine": {
+  "name": "@bsv/sdk (BSV Association TypeScript SDK) Spend evaluator",
+  "package": "@bsv/sdk",
+  "version": "4.2.2",
+  "node": "v24.13.0"
+ },
+ "flags": {
+  "rule": [
+   "UTXO_AFTER_GENESIS",
+   "SIGHASH_FORKID",
+   "STRICTENC",
+   "DERSIG",
+   "DISCOURAGE_UPGRADABLE_NOPS",
+   "CHECKLOCKTIMEVERIFY",
+   "CHECKSEQUENCEVERIFY"
+  ],
+  "policy": [
+   "UTXO_AFTER_GENESIS",
+   "SIGHASH_FORKID",
+   "STRICTENC",
+   "DERSIG",
+   "DISCOURAGE_UPGRADABLE_NOPS",
+   "CHECKLOCKTIMEVERIFY",
+   "CHECKSEQUENCEVERIFY",
+   "LOW_S",
+   "NULLDUMMY",
+   "MINIMALDATA",
+   "CLEANSTACK",
+   "NULLFAIL"
+  ],
+  "harnessRule": 853638,
+  "harnessPolicy": 870366,
+  "memoryLimitBytes": 100000000
+ },
+ "dump": {
+  "file": "classic-dump.json",
+  "sha256": "4a3ce8293f5e2e1a5a86f33eebdeb4799f2ce2b18184271c220fc64f31b4da3e",
+  "format": "boxsv-vault-0004-raw-vectors",
+  "version": 1,
+  "artifactMd5": "a3dc1bba73b155825ac3362b32baa939"
+ },
+ "totals": {
+  "vectors": 76,
+  "agree": 76,
+  "diverge": 0
+ },
+ "vectors": [
+  {
+   "id": "P1",
+   "name": "mint: P2PKH-funded transaction creating the SEALED Classic box (release shape: canonical-zero constructor, state in the tail), sealNo 3, template pinned",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 8
+     },
+     "policy": {
+      "ok": true,
+      "ms": 4
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P2",
+   "name": "transfer sealed: OWNER -> BUYER, state, sealNo and the template pin preserved",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 25
+     },
+     "policy": {
+      "ok": true,
+      "ms": 17
+     },
+     "peak": {
+      "maxItems": 83,
+      "maxMem": 61501,
+      "steps": 8550,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P3",
+   "name": "open by BUYER: SEALED -> OPENED, irreversible",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 17
+     },
+     "policy": {
+      "ok": true,
+      "ms": 14
+     },
+     "peak": {
+      "maxItems": 82,
+      "maxMem": 61468,
+      "steps": 8549,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 3
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P4",
+   "name": "transfer opened: BUYER -> OWNER",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 12
+     },
+     "policy": {
+      "ok": true,
+      "ms": 12
+     },
+     "peak": {
+      "maxItems": 83,
+      "maxMem": 61501,
+      "steps": 8550,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 3
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P5",
+   "name": "upgrade of the transferred SEALED box, signed by the current owner (BUYER): ONE QPS2 output, continuation form, phase SEALED, sealNo 3 and contentRef carried, gen 0, owner := Q0, value 1000 carried whole",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 16
+     },
+     "policy": {
+      "ok": true,
+      "ms": 15
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179144,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 5
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P6",
+   "name": "cross-contract: QPS2 transfer of the upgraded sealed Box (Qps2Box.move, built with vault/qps2/lib.js), Q0 -> Q1, gen 0 -> 1",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 74
+     },
+     "policy": {
+      "ok": true,
+      "ms": 67
+     },
+     "peak": {
+      "maxItems": 855,
+      "maxMem": 301402,
+      "steps": 31619,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P7",
+   "name": "upgrade of the OPENED box: phase mapped to QPS2 OPENED, sealNo 3 and contentRef carried, gen 0, owner := Q0",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 19
+     },
+     "policy": {
+      "ok": true,
+      "ms": 14
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179145,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P8",
+   "name": "cross-contract: QPS2 transfer of the upgraded OPENED Box, Q0 -> Q1",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 69
+     },
+     "policy": {
+      "ok": true,
+      "ms": 61
+     },
+     "peak": {
+      "maxItems": 855,
+      "maxMem": 301402,
+      "steps": 31619,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P9",
+   "name": "cross-contract: QPS2 open of the upgraded sealed Box (seal broken by the QPS2 contract), Q0 -> Q1",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 63
+     },
+     "policy": {
+      "ok": true,
+      "ms": 62
+     },
+     "peak": {
+      "maxItems": 855,
+      "maxMem": 301402,
+      "steps": 31619,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P10",
+   "name": "cross-contract: QPS2 reseal continues the Classic seal number (3 -> 4), Q1 -> Q2",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 62
+     },
+     "policy": {
+      "ok": true,
+      "ms": 56
+     },
+     "peak": {
+      "maxItems": 855,
+      "maxMem": 301402,
+      "steps": 31619,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 5
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P11",
+   "name": "mint in the deploy form (constructor state as literal pushes; recorded, never funded)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "P12",
+   "name": "transfer of the deploy-form box: the contract spends it too (the state is read from the suffix)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 9
+     },
+     "policy": {
+      "ok": true,
+      "ms": 14
+     },
+     "peak": {
+      "maxItems": 83,
+      "maxMem": 61124,
+      "steps": 8550,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B1",
+   "name": "upgrade of a box minted with sealNo 1 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 15
+     },
+     "policy": {
+      "ok": true,
+      "ms": 13
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179144,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B2",
+   "name": "upgrade of a box minted with sealNo 127 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 15
+     },
+     "policy": {
+      "ok": true,
+      "ms": 13
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179144,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B3",
+   "name": "upgrade of a box minted with sealNo 128 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 16
+     },
+     "policy": {
+      "ok": true,
+      "ms": 16
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179153,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 7
+     },
+     "policy": {
+      "ok": true,
+      "ms": 3
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B4",
+   "name": "upgrade of a box minted with sealNo 255 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 15
+     },
+     "policy": {
+      "ok": true,
+      "ms": 13
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179154,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 6
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B5",
+   "name": "upgrade of a box minted with sealNo 256 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 13
+     },
+     "policy": {
+      "ok": true,
+      "ms": 11
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179154,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B6",
+   "name": "upgrade of a box minted with sealNo 32767 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 19
+     },
+     "policy": {
+      "ok": true,
+      "ms": 13
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179153,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B7",
+   "name": "upgrade of a box minted with sealNo 32768 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 15
+     },
+     "policy": {
+      "ok": true,
+      "ms": 17
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179163,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B8",
+   "name": "upgrade of a box minted with sealNo 4294967295 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 14
+     },
+     "policy": {
+      "ok": true,
+      "ms": 16
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179181,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B9",
+   "name": "upgrade of a box minted with sealNo 4294967296 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 15
+     },
+     "policy": {
+      "ok": true,
+      "ms": 12
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179180,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "B10",
+   "name": "upgrade of a box minted with sealNo 9223372036854775807 (a boundary of the seal-number encoding)",
+   "expect": "accept",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 14
+     },
+     "policy": {
+      "ok": true,
+      "ms": 13
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179208,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "accept",
+   "harness": {
+    "rule": "OK",
+    "check": null,
+    "policy": "OK"
+   },
+   "agree": true
+  },
+  {
+   "id": "U01",
+   "name": "wrong pin: the Classic box was minted with another template hash",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 13,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8098
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8098,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8106
+    },
+    "check": "QPS2 template hash (code region, boxId slot zeroed)",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8098,
+    "engineContext": "LockingScript",
+    "harnessPc": 8098,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U02",
+   "name": "modified QPS2 code region (one byte of the code flipped outside the identity and genesis slots), right pin",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 14,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8098
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 5
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8098,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8106
+    },
+    "check": "QPS2 template hash (code region, boxId slot zeroed)",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8098,
+    "engineContext": "LockingScript",
+    "harnessPc": 8098,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U03",
+   "name": "boxId mismatch: the QPS2 output carries another boxId (same collection, so the same masked template hash)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8061
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8061,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8069
+    },
+    "check": "QPS2 boxId literal == the Classic boxId",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8061,
+    "engineContext": "LockingScript",
+    "harnessPc": 8061,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U04",
+   "name": "issuer mismatch, mis-pinned box: pin = the masked hash of another issuer's template; that template carries this box's boxId",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 13,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8035
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8035,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8043
+    },
+    "check": "QPS2 issuerId literal == the Classic issuerId",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8035,
+    "engineContext": "LockingScript",
+    "harnessPc": 8035,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U05",
+   "name": "issuer mismatch, right pin: the output of another issuer's template (the template hash is the second guard)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8035
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8035,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8043
+    },
+    "check": "QPS2 issuerId literal == the Classic issuerId",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8035,
+    "engineContext": "LockingScript",
+    "harnessPc": 8035,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U06",
+   "name": "collection mismatch, mis-pinned box: pin = the masked hash of another collection's template",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8048
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8048,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8056
+    },
+    "check": "QPS2 collectionId literal == the Classic collectionId",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8048,
+    "engineContext": "LockingScript",
+    "harnessPc": 8048,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U07",
+   "name": "collection mismatch, right pin (second guard: the template hash)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8048
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 4
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8048,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8056
+    },
+    "check": "QPS2 collectionId literal == the Classic collectionId",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8048,
+    "engineContext": "LockingScript",
+    "harnessPc": 8048,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U08",
+   "name": "non-canonical genesis literals, mis-pinned box: pin = the masked hash of the OWNER-LITERAL shape (first owner key ID in the code region)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8073
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8073,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8081
+    },
+    "check": "QPS2 genesis literals canonical zero",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8073,
+    "engineContext": "LockingScript",
+    "harnessPc": 8073,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U09",
+   "name": "non-canonical genesis literals, right pin: the owner-literal shape (second guard: the template hash)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 13,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8073
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8073,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8081
+    },
+    "check": "QPS2 genesis literals canonical zero",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8073,
+    "engineContext": "LockingScript",
+    "harnessPc": 8073,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U10",
+   "name": "zero QPS2 owner key ID (witness and tail)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 7779
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 7779,
+     "opcode": "OP_VERIFY",
+     "steps": 7787
+    },
+    "check": "upgrade: QPS2 owner key ID != 0",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7779,
+    "engineContext": "LockingScript",
+    "harnessPc": 7779,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U11",
+   "name": "script length: the QPS2 DEPLOY form as the upgrade output (genesis tail, not a continuation)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 13,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_NUMEQUALVERIFY requires the top stack item to be truthy.",
+      "context": "LockingScript",
+      "pc": 8022
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+     "pc": 8022,
+     "opcode": "OP_NUMEQUALVERIFY",
+     "steps": 8030
+    },
+    "check": "QPS2 script length",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8022,
+    "engineContext": "LockingScript",
+    "harnessPc": 8022,
+    "harnessOpcode": "OP_NUMEQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_NUMEQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U12",
+   "name": "script length: the QPS2 script truncated by one byte",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 14,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_NUMEQUALVERIFY requires the top stack item to be truthy.",
+      "context": "LockingScript",
+      "pc": 8022
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 6
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+     "pc": 8022,
+     "opcode": "OP_NUMEQUALVERIFY",
+     "steps": 8030
+    },
+    "check": "QPS2 script length",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8022,
+    "engineContext": "LockingScript",
+    "harnessPc": 8022,
+    "harnessOpcode": "OP_NUMEQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_NUMEQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U13",
+   "name": "script length: one byte appended to the QPS2 script",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_NUMEQUALVERIFY requires the top stack item to be truthy.",
+      "context": "LockingScript",
+      "pc": 8022
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+     "pc": 8022,
+     "opcode": "OP_NUMEQUALVERIFY",
+     "steps": 8030
+    },
+    "check": "QPS2 script length",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8022,
+    "engineContext": "LockingScript",
+    "harnessPc": 8022,
+    "harnessOpcode": "OP_NUMEQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_NUMEQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U14",
+   "name": "witnessed key ID (Q1) differs from the owner in the tail (Q0)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 14,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8136
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8136,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8144
+    },
+    "check": "QPS2 tail: owner key ID == qpsOwner and the phase mapping",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8136,
+    "engineContext": "LockingScript",
+    "harnessPc": 8136,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U15",
+   "name": "phase mapping: an OPENED Classic box upgraded with phase SEALED in the tail",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8136
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8136,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8144
+    },
+    "check": "QPS2 tail: owner key ID == qpsOwner and the phase mapping",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8136,
+    "engineContext": "LockingScript",
+    "harnessPc": 8136,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U16",
+   "name": "phase mapping: a SEALED Classic box upgraded with phase OPENED in the tail",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8136
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8136,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8144
+    },
+    "check": "QPS2 tail: owner key ID == qpsOwner and the phase mapping",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8136,
+    "engineContext": "LockingScript",
+    "harnessPc": 8136,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U17",
+   "name": "sealNo not carried (Classic 3, tail 4)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 16,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8150
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8150,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8158
+    },
+    "check": "QPS2 tail: sealNo carried",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8150,
+    "engineContext": "LockingScript",
+    "harnessPc": 8150,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U18",
+   "name": "contentRef not carried (another manifest hash in the tail)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 14,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8183
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8183,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8191
+    },
+    "check": "QPS2 tail: contentRef carried",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8183,
+    "engineContext": "LockingScript",
+    "harnessPc": 8183,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U19",
+   "name": "gen 1 in the tail (not a genesis)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 13,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8164
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 5
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8164,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8172
+    },
+    "check": "QPS2 tail: gen 0",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8164,
+    "engineContext": "LockingScript",
+    "harnessPc": 8164,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U20",
+   "name": "a listed Box in the tail (price 700, sellerHash set): the price encoding lengthens the tail, so the length check is the first guard and the unlisted rule the second",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_NUMEQUALVERIFY requires the top stack item to be truthy.",
+      "context": "LockingScript",
+      "pc": 8022
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+     "pc": 8022,
+     "opcode": "OP_NUMEQUALVERIFY",
+     "steps": 8030
+    },
+    "check": "QPS2 script length",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8022,
+    "engineContext": "LockingScript",
+    "harnessPc": 8022,
+    "harnessOpcode": "OP_NUMEQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_NUMEQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U21",
+   "name": "sellerHash set while price is 0",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8223
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8223,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8231
+    },
+    "check": "QPS2 tail: unlisted (price 0, sellerHash 0), state length, version",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8223,
+    "engineContext": "LockingScript",
+    "harnessPc": 8223,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U22",
+   "name": "state tail format version 01",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 16,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8223
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8223,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8231
+    },
+    "check": "QPS2 tail: unlisted (price 0, sellerHash 0), state length, version",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8223,
+    "engineContext": "LockingScript",
+    "harnessPc": 8223,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U23",
+   "name": "state length field of the tail off by one",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_EQUALVERIFY requires the top two stack items to be equal.",
+      "context": "LockingScript",
+      "pc": 8223
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EQUALVERIFY",
+     "pc": 8223,
+     "opcode": "OP_EQUALVERIFY",
+     "steps": 8231
+    },
+    "check": "QPS2 tail: unlisted (price 0, sellerHash 0), state length, version",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8223,
+    "engineContext": "LockingScript",
+    "harnessPc": 8223,
+    "harnessOpcode": "OP_EQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_EQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U24",
+   "name": "Classic box with sealNo 0 (constructed state) cannot be upgraded",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 7767
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 6
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 7767,
+     "opcode": "OP_VERIFY",
+     "steps": 7775
+    },
+    "check": "upgrade: sealNo >= 1",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7767,
+    "engineContext": "LockingScript",
+    "harnessPc": 7767,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U25",
+   "name": "Classic box without a content commitment (minted with contentRef 0)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 7773
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 7773,
+     "opcode": "OP_VERIFY",
+     "steps": 7781
+    },
+    "check": "upgrade: contentRef != 0",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7773,
+    "engineContext": "LockingScript",
+    "harnessPc": 7773,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U26",
+   "name": "Classic box in unknown state 2 (constructed)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 11,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 7762
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 7762,
+     "opcode": "OP_VERIFY",
+     "steps": 7770
+    },
+    "check": "upgrade: boxState is SEALED or OPENED",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7762,
+    "engineContext": "LockingScript",
+    "harnessPc": 7762,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U27",
+   "name": "upgrade without the owner signature: signed by another key",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_CHECKSIGVERIFY requires that a valid signature is provided.",
+      "context": "LockingScript",
+      "pc": 7749
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+     "pc": 7749,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 7757
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7749,
+    "engineContext": "LockingScript",
+    "harnessPc": 7749,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_CHECKSIGVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U28",
+   "name": "upgrade with an empty signature (also rejected by the non-empty-signature replacement the sabotage child compiles)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 9,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_CHECKSIGVERIFY requires that a valid signature is provided.",
+      "context": "LockingScript",
+      "pc": 7749
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+     "pc": 7749,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 7757
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7749,
+    "engineContext": "LockingScript",
+    "harnessPc": 7749,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_CHECKSIGVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U29",
+   "name": "former owner (OWNER) upgrades the box after transferring it to BUYER",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 11,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_CHECKSIGVERIFY requires that a valid signature is provided.",
+      "context": "LockingScript",
+      "pc": 7749
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 3
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+     "pc": 7749,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 7757
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7749,
+    "engineContext": "LockingScript",
+    "harnessPc": 7749,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_CHECKSIGVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U30",
+   "name": "two QPS2 outputs (999 + 1 sats)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8551
+    },
+    "check": "outputs rebuild (hashOutputs) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "U31",
+   "name": "value not preserved: the QPS2 output carries 999 of 1000 sats, the rest paid into the change output",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8551
+    },
+    "check": "outputs rebuild (hashOutputs) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "U32",
+   "name": "the QPS2 output plus an extra P2PKH output of 1 sat",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 18,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8551
+    },
+    "check": "outputs rebuild (hashOutputs) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "U33",
+   "name": "fee change output 1 sat larger than the change amount the contract rebuilds from its witness",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 15,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8551
+    },
+    "check": "outputs rebuild (hashOutputs) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "U34",
+   "name": "the upgrade transaction presented through transfer (selector confusion: another argument order)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 8,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The signature format is invalid.",
+      "context": "LockingScript",
+      "pc": 2210
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 3
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_SIG_DER_INVALID_FORMAT",
+     "pc": 2210,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 2218
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of transfer",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 2210,
+    "engineContext": "LockingScript",
+    "harnessPc": 2210,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_SIG_DER_INVALID_FORMAT"
+   },
+   "agree": true
+  },
+  {
+   "id": "U35",
+   "name": "a transfer transaction presented through upgrade (selector confusion: fewer witness items than upgrade reads)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 11,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_PICK requires the top stack element to be 0 or a positive number less than the current size of the stack.",
+      "context": "LockingScript",
+      "pc": 7746
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_INVALID_STACK_OPERATION",
+     "pc": 7746,
+     "opcode": "OP_PICK",
+     "steps": 7753
+    },
+    "check": "witness argument access before the signature check of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7746,
+    "engineContext": "LockingScript",
+    "harnessPc": 7746,
+    "harnessOpcode": "OP_PICK",
+    "harnessError": "SCRIPT_ERR_INVALID_STACK_OPERATION"
+   },
+   "agree": true
+  },
+  {
+   "id": "U36",
+   "name": "preimage tampered: input value rewritten",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 10,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 7642
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 7642,
+     "opcode": "OP_VERIFY",
+     "steps": 7650
+    },
+    "check": "OP_PUSH_TX gadget (preimage binding) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7642,
+    "engineContext": "LockingScript",
+    "harnessPc": 7642,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U37",
+   "name": "preimage tampered: sighash type 01 instead of 41",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 9,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 7642
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 7642,
+     "opcode": "OP_VERIFY",
+     "steps": 7650
+    },
+    "check": "OP_PUSH_TX gadget (preimage binding) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7642,
+    "engineContext": "LockingScript",
+    "harnessPc": 7642,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U38",
+   "name": "preimage tampered: nVersion 1 inside the preimage",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 7642
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 7642,
+     "opcode": "OP_VERIFY",
+     "steps": 7650
+    },
+    "check": "OP_PUSH_TX gadget (preimage binding) of upgrade",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 7642,
+    "engineContext": "LockingScript",
+    "harnessPc": 7642,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "U39",
+   "name": "surplus stack item: accepted at rule flags, rejected by CLEANSTACK",
+   "expect": "reject-policy",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 15
+     },
+     "policy": {
+      "ok": false,
+      "ms": 13,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The clean stack rule requires exactly one item to be on the stack after script execution, found 2.",
+      "context": "LockingScript",
+      "pc": 8544
+     },
+     "peak": {
+      "maxItems": 85,
+      "maxMem": 179145,
+      "steps": 8552,
+      "finalStack": 2
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 7
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject-policy",
+   "harness": {
+    "rule": {
+     "error": null,
+     "pc": null,
+     "opcode": null,
+     "steps": null
+    },
+    "check": null,
+    "policy": {
+     "error": "SCRIPT_ERR_CLEANSTACK",
+     "pc": null,
+     "opcode": null,
+     "steps": null
+    }
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": null,
+    "harnessOpcode": null,
+    "harnessError": "SCRIPT_ERR_CLEANSTACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "U40",
+   "name": "non-minimal push: accepted at rule flags, rejected by MINIMALDATA",
+   "expect": "reject-policy",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": true,
+      "ms": 17
+     },
+     "policy": {
+      "ok": false,
+      "ms": 0,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: This data is not minimally-encoded. (PC: 0)",
+      "context": "UnlockingScript",
+      "pc": 0
+     },
+     "peak": {
+      "maxItems": 84,
+      "maxMem": 179145,
+      "steps": 8551,
+      "finalStack": 1
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject-policy",
+   "harness": {
+    "rule": {
+     "error": null,
+     "pc": null,
+     "opcode": null,
+     "steps": null
+    },
+    "check": null,
+    "policy": {
+     "error": "SCRIPT_ERR_MINIMALDATA",
+     "pc": null,
+     "opcode": null,
+     "steps": null
+    }
+   },
+   "locationMatch": {
+    "enginePc": 0,
+    "engineContext": "UnlockingScript",
+    "harnessPc": null,
+    "harnessOpcode": null,
+    "harnessError": "SCRIPT_ERR_MINIMALDATA"
+   },
+   "agree": true
+  },
+  {
+   "id": "U41",
+   "name": "unknown public-method selector 3",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 6,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8551
+    },
+    "check": "dispatch: no public method for selector 3 (the trailing result is false)",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "L01",
+   "name": "transfer signed by a non-owner",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 11,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_CHECKSIGVERIFY requires that a valid signature is provided.",
+      "context": "LockingScript",
+      "pc": 2210
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+     "pc": 2210,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 2217
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of transfer",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 2210,
+    "engineContext": "LockingScript",
+    "harnessPc": 2210,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_CHECKSIGVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "L02",
+   "name": "open signed by a non-owner",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 9,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_CHECKSIGVERIFY requires that a valid signature is provided.",
+      "context": "LockingScript",
+      "pc": 4982
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+     "pc": 4982,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 4988
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of open",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 4982,
+    "engineContext": "LockingScript",
+    "harnessPc": 4982,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_CHECKSIGVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "L03",
+   "name": "former owner (OWNER) transfers after transferring to BUYER",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 10,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_CHECKSIGVERIFY requires that a valid signature is provided.",
+      "context": "LockingScript",
+      "pc": 2210
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+     "pc": 2210,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 2217
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of transfer",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 2210,
+    "engineContext": "LockingScript",
+    "harnessPc": 2210,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_CHECKSIGVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "L04",
+   "name": "former owner (OWNER) opens after transferring to BUYER",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 9,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_CHECKSIGVERIFY requires that a valid signature is provided.",
+      "context": "LockingScript",
+      "pc": 4982
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_CHECKSIGVERIFY",
+     "pc": 4982,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 4988
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of open",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 4982,
+    "engineContext": "LockingScript",
+    "harnessPc": 4982,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_CHECKSIGVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "L05",
+   "name": "open twice",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 11,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_NUMEQUALVERIFY requires the top stack item to be truthy.",
+      "context": "LockingScript",
+      "pc": 4986
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 3
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_NUMEQUALVERIFY",
+     "pc": 4986,
+     "opcode": "OP_NUMEQUALVERIFY",
+     "steps": 4992
+    },
+    "check": "open: boxState == SEALED",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 4986,
+    "engineContext": "LockingScript",
+    "harnessPc": 4986,
+    "harnessOpcode": "OP_NUMEQUALVERIFY",
+    "harnessError": "SCRIPT_ERR_NUMEQUALVERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "L06",
+   "name": "reseal by a tampered transfer (successor boxState SEALED of an opened box)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 9,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8550
+    },
+    "check": "outputs rebuild (hashOutputs) of transfer",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "L07",
+   "name": "transfer that rewrites the template pin in the successor",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 10,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8550
+    },
+    "check": "outputs rebuild (hashOutputs) of transfer",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "L08",
+   "name": "transfer that rewrites sealNo in the successor (3 -> 4)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 12,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8550
+    },
+    "check": "outputs rebuild (hashOutputs) of transfer",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "L09",
+   "name": "transfer with the Box value not preserved (999 sats, the rest to change)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 9,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 1
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8550
+    },
+    "check": "outputs rebuild (hashOutputs) of transfer",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "L10",
+   "name": "open with the Box value not preserved",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 10,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 3
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8549
+    },
+    "check": "outputs rebuild (hashOutputs) of open",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "L11",
+   "name": "open creating a second Classic output (fan-out)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 9,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The top stack element must be truthy after script evaluation.",
+      "context": "LockingScript",
+      "pc": 8544
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 1
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_EVAL_FALSE_IN_STACK",
+     "pc": 8543,
+     "opcode": "OP_RETURN",
+     "steps": 8549
+    },
+    "check": "outputs rebuild (hashOutputs) of open",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 8544,
+    "engineContext": "LockingScript",
+    "harnessPc": 8543,
+    "harnessOpcode": "OP_RETURN",
+    "harnessError": "SCRIPT_ERR_EVAL_FALSE_IN_STACK"
+   },
+   "agree": true
+  },
+  {
+   "id": "L12",
+   "name": "transfer of a box in unknown state 2 (constructed)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 7,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: OP_VERIFY requires the top stack value to be truthy.",
+      "context": "LockingScript",
+      "pc": 2223
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_VERIFY",
+     "pc": 2223,
+     "opcode": "OP_VERIFY",
+     "steps": 2230
+    },
+    "check": "transfer: boxState is SEALED or OPENED",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 2223,
+    "engineContext": "LockingScript",
+    "harnessPc": 2223,
+    "harnessOpcode": "OP_VERIFY",
+    "harnessError": "SCRIPT_ERR_VERIFY"
+   },
+   "agree": true
+  },
+  {
+   "id": "L13",
+   "name": "a transfer transaction presented through open (selector confusion: another argument order)",
+   "expect": "reject",
+   "context": null,
+   "inputs": [
+    {
+     "input": 0,
+     "rule": {
+      "ok": false,
+      "ms": 8,
+      "errorType": "ScriptEvaluationError",
+      "message": "Script evaluation error: The signature format is invalid.",
+      "context": "LockingScript",
+      "pc": 4982
+     }
+    },
+    {
+     "input": 1,
+     "rule": {
+      "ok": true,
+      "ms": 2
+     },
+     "policy": {
+      "ok": true,
+      "ms": 2
+     }
+    }
+   ],
+   "got": "reject",
+   "harness": {
+    "rule": {
+     "error": "SCRIPT_ERR_SIG_DER_INVALID_FORMAT",
+     "pc": 4982,
+     "opcode": "OP_CHECKSIGVERIFY",
+     "steps": 4989
+    },
+    "check": "owner signature (OP_CHECKSIGVERIFY) of open",
+    "policy": null
+   },
+   "locationMatch": {
+    "enginePc": 4982,
+    "engineContext": "LockingScript",
+    "harnessPc": 4982,
+    "harnessOpcode": "OP_CHECKSIGVERIFY",
+    "harnessError": "SCRIPT_ERR_SIG_DER_INVALID_FORMAT"
+   },
+   "agree": true
+  }
+ ]
+}

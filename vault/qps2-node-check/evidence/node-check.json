@@ -1,0 +1,1531 @@
+{
+ "task": "bsv-vault-box issue #42 — real-engine + real-node check of the QPS2 (VAULT-0002) and VAULT-0004 Classic-upgrade vector suites",
+ "lane": "Codex lane (Qwen worker), assigned 2026-12-08",
+ "generatedAt": "2026-12-09T16:31:21.106Z",
+ "verdict": "NODE-CHECK CLOSED",
+ "summary": {
+  "independentEngine": "QPS2 95/95 agree, Classic 76/76 agree (0 divergences) under @bsv/sdk 4.2.2 at both rule and policy flag sets",
+  "realNodeLifecycle": "A REAL funded QPS2 owner move (seal PACKED->SEALED) was accepted to mempool AND mined on Bitcoin SV 1.2.3 regtest (deposit 37,287 B; move 100,043 B, 62,712 B unlocking script in 778 chunks, 37,085 B output script)",
+  "dust": "BSV v1.2.3 hardcodes the dust threshold to 1 satoshi/output; a 1-sat Box output is NOT dust and is relayed+mined (default AND standardness-enforced). Only a 0-sat spendable output is dust-rejected.",
+  "stackLimit": "The 1,000-item stack limit is PRE-Genesis only; post-Genesis there is no item-count cap (100,001-item spend accepted). QPS2 owner moves peak at 855 items.",
+  "sighash": "The node's ALL|FORKID sighash agrees with the OP_PUSH_TX gadget (real funded move accepted+mined; independent engine agreed on all positives)."
+ },
+ "independentEngine": {
+  "note": "Engine independent of scryptlib and not derived from it. Drove Spend directly per input (not Transaction.verify, which queues synthetic parents). Full per-vector detail in engine/qps2-sdk.json and engine/classic-sdk.json.",
+  "qps2": {
+   "engine": {
+    "name": "@bsv/sdk (BSV Association TypeScript SDK) Spend evaluator",
+    "package": "@bsv/sdk",
+    "version": "4.2.2",
+    "node": "v24.13.0"
+   },
+   "flags": {
+    "rule": [
+     "UTXO_AFTER_GENESIS",
+     "SIGHASH_FORKID",
+     "STRICTENC",
+     "DERSIG",
+     "DISCOURAGE_UPGRADABLE_NOPS",
+     "CHECKLOCKTIMEVERIFY",
+     "CHECKSEQUENCEVERIFY"
+    ],
+    "policy": [
+     "UTXO_AFTER_GENESIS",
+     "SIGHASH_FORKID",
+     "STRICTENC",
+     "DERSIG",
+     "DISCOURAGE_UPGRADABLE_NOPS",
+     "CHECKLOCKTIMEVERIFY",
+     "CHECKSEQUENCEVERIFY",
+     "LOW_S",
+     "NULLDUMMY",
+     "MINIMALDATA",
+     "CLEANSTACK",
+     "NULLFAIL"
+    ],
+    "harnessRule": 853638,
+    "harnessPolicy": 870366,
+    "memoryLimitBytes": 100000000
+   },
+   "dump": {
+    "file": "qps2-dump.json",
+    "sha256": "9f030cded5774d762c87a7e13847746885b208f9772499062b27820ca19f5c49",
+    "format": "boxsv-qps2-raw-vectors",
+    "version": 1,
+    "artifactMd5": "60ef81e5d2e34bff430588ecaba34dd0"
+   },
+   "totals": {
+    "vectors": 95,
+    "agree": 95,
+    "diverge": 0
+   },
+   "perVector": [
+    {
+     "id": "P0",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P0S",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P1",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P2",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P3",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P4",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P6",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P7",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P6L",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P7L",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P5",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P8",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P9",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P10",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P11",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P12",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P13",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P14",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P15",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P18",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P16",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P17",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N01",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N02",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N03",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N04",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N05",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N06",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N07",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N08",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N09",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N10",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N11",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N12",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N13",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N14",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N15",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N16",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N17",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N18",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N19",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N20",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N21",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N22",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N23",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N24",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N25",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N26",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N27",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N28",
+     "expect": "reject-policy",
+     "got": "reject-policy",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N29",
+     "expect": "reject-policy",
+     "got": "reject-policy",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N30",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N31",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N32",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N33",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N34",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N35",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N36",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N37",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N38",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N39",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N40",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N41",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N42",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N43",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N44",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N45",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N46",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N47",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N48",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N49",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N50",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N51",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N52",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N53",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N54",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N55",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N56",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N57",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N58",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N59",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N60",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N61",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N62",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N63",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N64",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N65",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N66",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N67",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N68",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N69",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N70",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N71",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N72",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "N73",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    }
+   ]
+  },
+  "classic": {
+   "engine": {
+    "name": "@bsv/sdk (BSV Association TypeScript SDK) Spend evaluator",
+    "package": "@bsv/sdk",
+    "version": "4.2.2",
+    "node": "v24.13.0"
+   },
+   "flags": {
+    "rule": [
+     "UTXO_AFTER_GENESIS",
+     "SIGHASH_FORKID",
+     "STRICTENC",
+     "DERSIG",
+     "DISCOURAGE_UPGRADABLE_NOPS",
+     "CHECKLOCKTIMEVERIFY",
+     "CHECKSEQUENCEVERIFY"
+    ],
+    "policy": [
+     "UTXO_AFTER_GENESIS",
+     "SIGHASH_FORKID",
+     "STRICTENC",
+     "DERSIG",
+     "DISCOURAGE_UPGRADABLE_NOPS",
+     "CHECKLOCKTIMEVERIFY",
+     "CHECKSEQUENCEVERIFY",
+     "LOW_S",
+     "NULLDUMMY",
+     "MINIMALDATA",
+     "CLEANSTACK",
+     "NULLFAIL"
+    ],
+    "harnessRule": 853638,
+    "harnessPolicy": 870366,
+    "memoryLimitBytes": 100000000
+   },
+   "dump": {
+    "file": "classic-dump.json",
+    "sha256": "4a3ce8293f5e2e1a5a86f33eebdeb4799f2ce2b18184271c220fc64f31b4da3e",
+    "format": "boxsv-vault-0004-raw-vectors",
+    "version": 1,
+    "artifactMd5": "a3dc1bba73b155825ac3362b32baa939"
+   },
+   "totals": {
+    "vectors": 76,
+    "agree": 76,
+    "diverge": 0
+   },
+   "perVector": [
+    {
+     "id": "P1",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P2",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P3",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P4",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P5",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P6",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P7",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P8",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P9",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P10",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P11",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "P12",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B1",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B2",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B3",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B4",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B5",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B6",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B7",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B8",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B9",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "B10",
+     "expect": "accept",
+     "got": "accept",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U01",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U02",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U03",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U04",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U05",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U06",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U07",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U08",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U09",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U10",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U11",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U12",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U13",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U14",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U15",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U16",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U17",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U18",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U19",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U20",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U21",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U22",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U23",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U24",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U25",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U26",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U27",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U28",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U29",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U30",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U31",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U32",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U33",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U34",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U35",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U36",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U37",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U38",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U39",
+     "expect": "reject-policy",
+     "got": "reject-policy",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U40",
+     "expect": "reject-policy",
+     "got": "reject-policy",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "U41",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L01",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L02",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L03",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L04",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L05",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L06",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L07",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L08",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L09",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L10",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L11",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L12",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    },
+    {
+     "id": "L13",
+     "expect": "reject",
+     "got": "reject",
+     "agree": true,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "roundtrip": {
+  "qps2": "95/95",
+  "classic": "76/76",
+  "note": "roundtrip.js rebuilds every tx from dump bytes alone and re-runs the local interpreter — proves each dump is self-sufficient (not the independent check)."
+ },
+ "node": {
+  "software": "Bitcoin SV",
+  "version": 101020300,
+  "subversion": "/Bitcoin SV:1.2.3/",
+  "protocolVersion": 70016,
+  "binarySha256": "70b36ab04b1bdd5712e58cf43957e21f6d02dd890f0cce6d0acae16e97783610  /home/futureman19/bitcoin-sv-1.2.3/bin/bitcoind",
+  "network": "regtest",
+  "genesisActivationHeight": 1,
+  "launchFlags": [
+   "-regtest",
+   "-genesisactivationheight=1",
+   "-txindex=1",
+   "-listen=0",
+   "-dnsseed=0",
+   "-connect=0",
+   "-excessiveblocksize=256000000",
+   "-maxstackmemoryusageconsensus=100000000",
+   "-maxstackmemoryusagepolicy=100000000",
+   "-minminingtxfee=0.00000001"
+  ],
+  "isolation": "Fresh disposable datadir /home/futureman19/ncheck42-node, no P2P, loopback-only RPC on non-default port 18447. Nothing funded with real value; regtest only.",
+  "rpcMethodNote": "testmempoolaccept is NOT implemented in BSV v1.2.3 (Core-only RPC; returns -32601 Method not found). Mempool acceptance probed via sendrawtransaction. The 100 kB move hex (200,086 chars) exceeds Linux MAX_ARG_STRLEN (128 KB) for a single argv argument, so sendrawtransaction was issued as JSON-RPC over HTTP (curl --data-binary @file)."
+ },
+ "realLifecycle": {
+  "note": "Real QPS2 covenant in the release continuation form, funded by actual regtest coinbases and executed by the node. Built with the read-only harness builders (lib.js) unmodified; the node is the verdict engine. Box value 100,000 sats (above the 1-sat dust floor; the harness fixture value 1,000 sats is probed separately).",
+  "deposit": {
+   "txid": "01f18d5e18c0925371f089cae61d88932328c81ef6be7cb76e47d2ab7a3c4af2",
+   "boxSatoshis": 100000,
+   "fee": 1000,
+   "sizeBytes": 37287,
+   "lockBytes": 37085,
+   "localRule": true,
+   "localPolicy": true,
+   "txidConfirmed": "01f18d5e18c0925371f089cae61d88932328c81ef6be7cb76e47d2ab7a3c4af2",
+   "blockhash": "287736f13a787997a514ec98f76df5f15a62dc8dcd9797e22f35395df29c688b",
+   "confirmationsAtQuery": 125,
+   "nodeAccepted": true,
+   "mined": true
+  },
+  "ownerMove_seal": {
+   "txid": "74066b57d9df1f731e52c302d8b655e29cc0c96297ba7d699a55edd0435160e7",
+   "sizeBytes": 100043,
+   "inputs": 2,
+   "outputs": [
+    100000,
+    4999999000
+   ],
+   "unlockBytes": 62712,
+   "unlockChunks": 778,
+   "lockBytes": 37085,
+   "localRule": true,
+   "localPolicy": true,
+   "action": "SEAL (PACKED -> SEALED), gen 0 -> 1, owner A0 -> A1",
+   "txidConfirmed": "74066b57d9df1f731e52c302d8b655e29cc0c96297ba7d699a55edd0435160e7",
+   "blockhash": "01d7fae656610e2f0c40aa48ba998114791028fc8abe39bac62821491514b816",
+   "confirmationsAtQuery": 121,
+   "nodeAccepted": true,
+   "mined": true
+  },
+  "ownerMove_tampered": {
+   "sizeBytes": 100043,
+   "tamper": "nLockTime 0 -> 1 after signing (covers sighash ALL|FORKID + OP_PUSH_TX preimage)",
+   "localRule": false,
+   "localRuleError": "SCRIPT_ERR_VERIFY",
+   "nodeAccepted": false,
+   "rejectReason": "16: mandatory-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)",
+   "rejectCode": -26,
+   "interpretation": "nLockTime is covered by every ALL|FORKID sighash; mutating it after signing invalidates the fee-payer P2PKH signature (NULLFAIL: a failed CHECKSIG must push an empty sig) and the covenant OP_PUSH_TX preimage. The node rejected the mutated tx (mandatory script failure)."
+  }
+ },
+ "limitProbes": {
+  "note": "Shape-equivalent funded regtest probes (synthetic bare scripts sized/chunked like the real covenant). Verdicts from the node. See node-probes/default-node-post-summary.json.",
+  "stackItems_postGenesis": {
+   "P2bS_999": "accept",
+   "P2S_1001": "accept",
+   "P6S_100001": "accept",
+   "conclusion": "A 100,001-item spend was ACCEPTED post-Genesis → there is no 1,000-item stack cap after Genesis (only the byte budget, set to 100 MB here). The QPS2 owner-move peak of 855 items is far under any limit."
+  },
+  "unlockingScript": {
+   "P3S_62708B_778chunks": "accept"
+  },
+  "txSize": {
+   "P4_100074B_at_1satB": "accept",
+   "P4b_100074B_low_feerate": "accept"
+  },
+  "peakStackOwnerMove_items": 855
+ },
+ "dust": {
+  "question": "Does a default-policy node reject a 1-sat Box output?",
+  "answer": "NO — not in Bitcoin SV v1.2.3.",
+  "sourceCitation": {
+   "file": "src/primitives/transaction.h:203-213 (v1.2.3)",
+   "code": "Amount GetDustThreshold(ProtocolEra era) const { /* dust threshold is now hardcoded to 1 satoshi per output */ if (scriptPubKey.IsUnspendable(era)) return Amount{0}; return Amount{1}; }  bool IsDust(ProtocolEra era) const { return (nValue < GetDustThreshold(era)); }",
+   "supporting": "src/script/standard.cpp:481 IsStandardTx() rejects an output only if txout.IsDust(era); init.cpp:3100-3156 logs \"-dustlimitfactor was removed\" / \"-dustrelayfee was removed\" and hard-sets DEFAULT_DUST_LIMIT_FACTOR=300 / DUST_RELAY_TX_FEE=250, but those values no longer feed the threshold — it is the flat 1-sat floor.",
+   "meaning": "An output is dust only if nValue < 1 sat (i.e. 0 sats) for a spendable output. The size-proportional formula (3 x 250 sat/kB x ~37 kB ≈ 27,850 sats) that older BSV/Bitcoin used no longer applies in v1.2.3."
+  },
+  "empirical": {
+   "defaultRegtestNode": {
+    "P5_1sat_in_37085B": "accept (mined)",
+    "P5b_1000sat_in_37085B": "accept (mined)",
+    "P5c_30000sat_in_37085B": "accept (mined)",
+    "depositDust_1000sat_realCovenantScript": "accept (mined)"
+   },
+   "standardnessEnforced_acceptnonstdtxn0": {
+    "std-1sat-p2pkh": {
+     "accepted": true,
+     "txid": "d4b9705951bc4a68c4d690874ef5e71df3280449c30f476aa411d45a842eae40"
+    },
+    "std-ok-p2pkh": {
+     "accepted": true,
+     "txid": "9e3ca14282503e5ca7c3e8be67bc3f6ca39bc9437c6dd9817bafb524c055ff96"
+    },
+    "std-1sat-bigscript": {
+     "accepted": true,
+     "txid": "43ef3c2e7647a37932a7519837a0aabfb38898dabce18213d2cbadaccbf4211d"
+    },
+    "std-ok-bigscript": {
+     "accepted": true,
+     "txid": "f5f2d145af252023350782a1557fd5745f6ed49c89c80f384538435f1a838d6b"
+    },
+    "std-bs-26000": {
+     "accepted": true,
+     "txid": "1652c8ca9ab0173a7f05999b595d694c38535206a44cf601c632fdca8d8cd263"
+    },
+    "std-bs-27000": {
+     "accepted": true,
+     "txid": "798eb968271a6e2674b2945d88037f514d4b2ca3db63297b0f27d4fb3eea1a31"
+    },
+    "std-bs-27500": {
+     "accepted": true,
+     "txid": "d6fc494dcbe35c5aadd167f60bd792eaafba61fab87f35681506b89a336e7b4c"
+    },
+    "std-bs-27800": {
+     "accepted": true,
+     "txid": "4b58c24f843eceb1b1619f07b19c7ec4690fbbde808a0428c5a7c3d6d5b81dc1"
+    },
+    "std-bs-27850": {
+     "accepted": true,
+     "txid": "b372a2d3945dcdb61b972a2e2b02c7a80b694813156a84c09cebf7d7d1e4bdb2"
+    },
+    "std-bs-27900": {
+     "accepted": true,
+     "txid": "0a65b005c56a8f701b8d88212e3fd9aa952bb812506ffc0bd93f880382cd7516"
+    },
+    "std-bs-28000": {
+     "accepted": true,
+     "txid": "b7397743447930997dc10e8fbde4af4020dc4500b3fc530a34a3cd24d8e81b2a"
+    },
+    "std-bs-28500": {
+     "accepted": true,
+     "txid": "af2010e82f71677e4f2d89018da51a005652c0b5f35b854fcb267aa2a631b77e"
+    },
+    "config": "Same node restarted with -acceptnonstdtxn=0 (forces the IsStandardTx/dust gate; mainnet-equivalent relay policy).",
+    "conclusion": "Every probe ACCEPTED, including the 1-sat P2PKH control and the 1-sat real-covenant-script output. There is NO value threshold above 1 sat — confirming the flat 1-sat dust floor. A 0-sat spendable output would be the only dust rejection."
+   }
+  }
+ },
+ "sighashQuestion": {
+  "question": "Does the engine's ALL|FORKID sighash agree with what the OP_PUSH_TX gadget checks?",
+  "answer": "YES",
+  "evidence": [
+   "Independent @bsv/sdk 4.2.2 agreed on all 22 QPS2 positives (whose unlocking scripts carry the Lamport signature over the FORKID preimage and the OP_PUSH_TX gadget) and on every reject/reject-policy negative.",
+   "The REAL funded owner move — whose covenant input spends a 37,085 B script via the OP_PUSH_TX gadget over a node-computed ALL|FORKID sighash — was accepted to the mempool AND mined by Bitcoin SV 1.2.3. The node recomputed the sighash itself and the gadget passed.",
+   "The lockTime-tampered move was rejected with a mandatory script-verify failure (NULLFAIL on CHECKSIG), confirming post-signing mutation of any sighash-covered field is caught."
+  ]
+ },
+ "stackLimitQuestion": {
+  "question": "Is the 1,000-item stack limit enforced per opcode, and what is the highest stack the owner moves reach?",
+  "answer": "The 1,000-item limit (MAX_STACK_ELEMENTS_BEFORE_GENESIS, src/script/script.h) is PRE-Genesis only and is enforced per-opcode at the end of each step (src/script/interpreter.cpp). Post-Genesis there is NO item-count limit — LimitedStack enforces a byte budget instead (each element counts its size + 32 B overhead), refused before the push.",
+  "nodeProof": "100,001-item spend ACCEPTED post-Genesis (P6S); 1,001-item and 999-item spends ACCEPTED (P2S/P2bS).",
+  "peakStack": "855 items on the QPS2 owner moves (harness measurement, re-confirmed by the independent engine stack walk).",
+  "caveat": "The local interpreter checks the 1,000-item cap only after the script ends, so a local pass does not prove the node per-opcode behavior — the live-node probes above do."
+ },
+ "divergences": [
+  {
+   "item": "Dust expectation (reference note vs node)",
+   "reference": "The lane reference predicted a default-policy node rejects the real Box shape as dust (size-proportional threshold ~28k sats).",
+   "node": "BSV v1.2.3 hardcodes the dust threshold to 1 sat/output; the 1-sat Box output was ACCEPTED and MINED (default and standardness-enforced).",
+   "resolution": "The reference expectation is STALE for v1.2.3 — the size-proportional dust formula was replaced by a flat 1-sat floor. This is a launch-relevant correction, not a contract bug."
+  },
+  {
+   "item": "Real-move byte sizes vs dump fixture",
+   "harness": "Dump P1 owner-move shape: 62,708 B unlocking script, ~100,074 B tx.",
+   "node": "Real funded move: 62,712 B unlocking script (778 chunks), 100,043 B tx.",
+   "resolution": "Byte differences come from real coinbase funding (5e9-sat inputs, large change output) vs the harness synthetic 20,000-sat fixture payers; the unlocking chunk count (778) and verdicts are unchanged."
+  },
+  {
+   "item": "P1S shape probe rejection",
+   "node": "P1S (synthetic 37,085 B bare lock spent by a 29-push scriptSig) was rejected 'non-mandatory-script-verify-flag (Script did not clean its stack)'.",
+   "resolution": "Artifact of the synthetic shape probe (lockJunk pushes 29 items + scriptSig pushes 29 = 30 items left at CLEANSTACK), NOT a contract result. The REAL covenant owner move (P3S shape + the funded move) is accepted and mined and supersedes P1S."
+  },
+  {
+   "item": "testmempoolaccept availability",
+   "readme": "README suggested testmempoolaccept as a node acceptance route.",
+   "node": "Not implemented in BSV v1.2.3 (-32601 Method not found).",
+   "resolution": "Used sendrawtransaction (JSON-RPC over HTTP for the >128 KB move) instead; rejection reasons are returned identically."
+  }
+ ],
+ "files": {
+  "engineDetail": [
+   "engine/qps2-sdk.json",
+   "engine/classic-sdk.json",
+   "engine/run-sdk.js"
+  ],
+  "nodeProbes": [
+   "node-probes/default-node-post-summary.json",
+   "node-probes/standardness-enforced-dust-summary.json"
+  ],
+  "dumps": [
+   "dumps/qps2-dump.json (sha256 9f030cded5774d762c87a7e13847746885b208f9772499062b27820ca19f5c49, artifactMd5 60ef81e5d2e34bff430588ecaba34dd0)",
+   "dumps/classic-dump.json (sha256 4a3ce8293f5e2e1a5a86f33eebdeb4799f2ce2b18184271c220fc64f31b4da3e, artifactMd5 a3dc1bba73b155825ac3362b32baa939)"
+  ]
+ }
+}

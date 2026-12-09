@@ -1,0 +1,17 @@
+# Raw vector dumps — pinned, not committed (large generated fixtures)
+#
+# qps2-dump.json (30 MB, 95 vectors) and classic-dump.json (13 MB, 76 vectors) are the raw
+# signed-transaction fixtures exported by the read-only harness. They use random keys per run
+# (NOT byte-stable), so the exact bytes evaluated here are pinned by SHA-256 below and in
+# evidence/node-check.json, and are kept on local disk only — 43 MB of generated data is not
+# committed to the shared repo history.
+#
+# Regenerate (fresh keys) with the committed export hook:
+#   cd vault/qps2    && QPS2_DUMP=<file>    node vectors.js     # 22 positives + 73 negatives
+#   cd vault/classic && CLASSIC_DUMP=<file> node vectors.js     # 22 positives + 54 negatives
+#
+# The verdicts produced from the pinned dumps ARE committed: evidence/node-check.json and
+# evidence/engine/{qps2-sdk.json,classic-sdk.json} (full per-vector detail).
+*.json
+!.gitignore
+!SHA256SUMS.txt
