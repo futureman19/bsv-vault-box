@@ -35,7 +35,7 @@ Owner decision D20 (2026-12-08): *one backup for everything before launch*. The 
 ### 3.2 Derivation
 ```
 keySeed(N, j) = HKDF-SHA-256(IKM  = boxSeed,                        32 bytes
-                             salt = "BoxSV/key/v1" ‖ u32le(N),       17 bytes
+                             salt = "BoxSV/key/v1" ‖ u32le(N),       16 bytes
                              info = "lamport"      ‖ u32le(j),       11 bytes
                              L    = 32)
 secret[i][b]  = SHA-256(keySeed(N, j) ‖ be16(i) ‖ byte(b))     i = 0..255, b = 0..1   (35-byte input)
@@ -79,7 +79,7 @@ All three ways of acquiring a Box put the receive key ID into the Box state as `
 3. Find every `p` with `O[p] = id(N)`.
    - **None for every candidate**: the Box is on no key of this seed. It is listed as *not holdable here*; nothing is ever signed for it.
    - **More than one**: the receive key ID occurs twice in one Box's history, so the key was consumed by its first stay (QPS2 checks only `target32 ≠ current owner`, `vault/qps2/README.md:146`). Refuse `LINE_CONFLICT`.
-   - **Exactly one, at `p`**: `startGen = g[p]`. For `q = p+1 … k` require `O[q] = keyId(N, q − p)`. The first `q` that fails is the generation at which the Box left this line. If none fails, the Box is **held** and its current key index is `j = k − p`.
+   - **Exactly one, at `p`**: `startGen = g[p]`. For `q = p+1 … k` require `O[q] = keyId(N, q − p)` **and** `g[q] = startGen + (q − p)`: every Box transaction raises the generation by exactly one (`G2.md` §4), so the position and the generation must agree, and a gap means an output of the history is missing. The first `q` that fails is the generation at which the Box left this line. If none fails, the Box is **held** and its current key index is `j = k − p`, the same key as `K(N, g[k] − startGen)` of §3.4.
 4. If line `N` is bound to another `boxId`: refuse `LINE_CONFLICT`. The second Box is never signed.
 5. Only an arrival at `j = 0` makes a Box holdable. A current owner equal to `keyId(N, j)`, `j > 0`, without such an arrival is not explained by this wallet and is refused.
 
@@ -419,6 +419,8 @@ Expected file: length **484** bytes; SHA-256 `bed7d2796d15ece4693f0faf391497cad8
 | Q16 re-seals | **Three re-seals per signature accepted for version 1** (correctness first); measure before optimising. | — |
 | Q17 search window and catch-up | **Agreed as written** (1,024 indices; counter caught up from funded lines). | The protocol lane |
 | Q18 device marker | **Agreed as written.** | The protocol lane |
+
+**Owner approval (2026-12-09 07:30 PST).** Shown the four defaults glm had chosen for him in the D20 design report, the owner answered *"I'll go with your recommendations"*: **Q1** (password at every app start), **Q7** (at least 12 characters or 6 words), **Q9** (lock after 15 minutes idle) and **Q15** (a stale backup is a reminder only) are approved as written and stay changeable by the owner alone. Q12 is a fact rather than a recommendation and still waits for the owner's explicit word.
 
 ### 10.1 The drafter's questions, as asked
 1. **Device seal.** Version 1 asks for the password at every app start and stores no key on the device. Does the owner want automatic unlock on one device (a third wrap kind under the operating-system keystore, Electron `safeStorage`/DPAPI, injected as an interface so `service.ts` stays free of Electron imports)? It weakens "device files stolen" from *needs the password* to *needs the Windows account*.
