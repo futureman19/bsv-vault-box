@@ -26,8 +26,8 @@ const T = require('./template-core')
 const ARTIFACT = path.join(__dirname, 'artifacts', 'qps2box.json')
 // the release build the offsets and the known hash belong to (vault/qps2/README.md, G2.md section 7,
 // vault/classic/lib.js). A new QPS2 build means: template.js re-run, this pin and the Classic contract re-pinned.
-const RELEASE_ARTIFACT_MD5 = '60ef81e5d2e34bff430588ecaba34dd0'
-const KNOWN_FIXTURE_HASH = 'ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba'
+const RELEASE_ARTIFACT_MD5 = 'db24a72ba5f80c5209fef6f5fddbb1bd'
+const KNOWN_FIXTURE_HASH = '217be4836f5d40fc21d5771c13cfaacf0aefbe019dd3f1d02352713a3a31e831'
 const EVIDENCE = path.join(__dirname, 'evidence', 'qps2-template.json')
 const OUT_DEFAULT = path.join(__dirname, 'artifacts', 'collections')
 const FORMAT = 'boxsv-qps2-collection'
@@ -35,7 +35,7 @@ const VERSION = 1
 
 // The release layout, as vault/qps2/template.js establishes it from the bytes (evidence/qps2-template.json):
 // byte offsets into the lock script of a continuation-form Box.
-const OFFSETS = { network: 117, issuerId: 119, collectionId: 152, boxId: 185, genesisState: 217, codeRegionBytes: 36984 }
+const OFFSETS = { network: 117, issuerId: 119, collectionId: 152, boxId: 185, genesisState: 217, codeRegionBytes: 36992 }
 const GENESIS_BYTES = 91 // 217..307: push32 owner, phase, sealNo, gen, push32 contentRef, price, push20 sellerHash
 // the constructor's genesis-state literals of the canonical-zero constructor, every value zero (the block
 // vault/classic/lib.js pins as CANONICAL_GENESIS)
@@ -298,13 +298,13 @@ function selfTest(C) {
 
   // (a) the known fixture hash: the whole tool against the value template.js, G2.md and the Classic pin rest on
   const fx = buildCollection(C, FIXTURE)
-  t('a1', 'network 00 + the lib.js fixture constants give the KNOWN masked template hash ff8eac1a…', () => fx.desc.maskedTemplateHash === KNOWN_FIXTURE_HASH || fx.desc.maskedTemplateHash)
-  t('a2', 'fixture descriptor: classicPin == maskedTemplateHash == ff8eac1a…, artifact md5 60ef81e5…', () => fx.desc.classicPin === KNOWN_FIXTURE_HASH && fx.desc.artifactMd5 === RELEASE_ARTIFACT_MD5 || JSON.stringify(fx.desc))
+  t('a1', 'network 00 + the lib.js fixture constants give the KNOWN masked template hash 217be483…', () => fx.desc.maskedTemplateHash === KNOWN_FIXTURE_HASH || fx.desc.maskedTemplateHash)
+  t('a2', 'fixture descriptor: classicPin == maskedTemplateHash == 217be483…, artifact md5 db24a72b…', () => fx.desc.classicPin === KNOWN_FIXTURE_HASH && fx.desc.artifactMd5 === RELEASE_ARTIFACT_MD5 || JSON.stringify(fx.desc))
   t('a3', 'evidence/qps2-template.json (what vault/classic reads as its pin) carries the same hash and artifact', () => {
     const ev = JSON.parse(fs.readFileSync(EVIDENCE, 'utf8'))
     return ev.release.maskedTemplateHash === KNOWN_FIXTURE_HASH && ev.artifactMd5 === RELEASE_ARTIFACT_MD5 || JSON.stringify([ev.release.maskedTemplateHash, ev.artifactMd5])
   })
-  t('a4', 'template.js offsets: network 117 (OP_0), issuerId 119, collectionId 152, boxId 185, code region 36984 B', () => fx.desc.sampleBoxIds[0].boxId === L.BOX_ID && fx.tpl.regions[0].code[117] === 0x00 && fx.desc.offsets.boxId === 185 && fx.tpl.regions[0].code.length === 36984 || 'mismatch')
+  t('a4', 'template.js offsets: network 117 (OP_0), issuerId 119, collectionId 152, boxId 185, code region 36992 B', () => fx.desc.sampleBoxIds[0].boxId === L.BOX_ID && fx.tpl.regions[0].code[117] === 0x00 && fx.desc.offsets.boxId === 185 && fx.tpl.regions[0].code.length === 36992 || 'mismatch')
 
   // (b) invariance
   const g3 = buildCollection(C, G3)
@@ -374,8 +374,8 @@ function selfTest(C) {
   tamper('issuer', { kind: 'test', label: 'g3-tesu' }, ['issuerId', 'collectionId', 'sampleBoxIds', ...OUTS])
   tamper('network', '00', OUTS)
   tamper('sampleBoxIds', [{ n: 1, boxId: g3.desc.sampleBoxIds[1].boxId }, { n: 201, boxId: g3.desc.sampleBoxIds[0].boxId }], ['sampleBoxIds'])
-  tamper('offsets', { network: 117, issuerId: 119, collectionId: 152, boxId: 186, genesisState: 217, codeRegionBytes: 36984 }, ['offsets'])
-  tamper('artifactMd5', '60ef81e5d2e34bff430588ecaba34dd1', ['artifactMd5'])
+  tamper('offsets', { network: 117, issuerId: 119, collectionId: 152, boxId: 186, genesisState: 217, codeRegionBytes: 36992 }, ['offsets'])
+  tamper('artifactMd5', 'db24a72ba5f80c5209fef6f5fddbb1be', ['artifactMd5'])
   tamper('label', 'g3-testnet-x', ['label']) // pinned by the file name
   tRefuses('h1', 'REFUSED: a label that is not a file-safe word ("../x")', () => validateInput({ ...G3, label: '../x' }), /--label must match/)
   tRefuses('h2', 'REFUSED: a name with a trailing space (another collectionId would result)', () => validateInput({ ...G3, name: 'Genesis (testnet rehearsal) ' }), /begin or end with whitespace/)

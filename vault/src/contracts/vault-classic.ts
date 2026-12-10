@@ -139,10 +139,10 @@ export class VaultClassic extends SmartContract {
      * `upgrade`: spend the Classic box into ONE QPS2 output (continuation form).
      *
      * Layout of the QPS2 lock script (vault/qps2/template.js), byte offsets:
-     *   0..36983      code region (ends with the OP_RETURN separator)
+     *   0..36991      code region (ends with the OP_RETURN separator)
      *   117           network, 119 issuerId, 152 collectionId, 185 boxId (the one boxId slot)
      *   217..307      genesis-state literals of the canonical-zero constructor
-     *   36984..       state tail: 00 | 20 owner | phase | sealNo | gen | 20 contentRef | price |
+     *   36992..       state tail: 00 | 20 owner | phase | sealNo | gen | 20 contentRef | price |
      *                 14 sellerHash | state length LE32 | version 00
      * The tail is written below exactly as scryptlib's getNewStateScript writes it.
      */
