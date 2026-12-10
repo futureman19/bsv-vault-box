@@ -1,0 +1,39 @@
+{
+ "task": "bsv-vault-box issue #51 — D22 listing ends on every non-list owner move",
+ "date": "2026-12-10",
+ "verdict": "PASS",
+ "engine": "@bsv/sdk 4.2.2 Spend evaluator, independent of scryptlib",
+ "flags": { "rule": 853638, "policy": 870366, "memoryLimitBytes": 100000000 },
+ "qps2": {
+  "artifactMd5": "db24a72ba5f80c5209fef6f5fddbb1bd",
+  "artifactSha256": "98ce89767cf9db6312a239d95a339ad543655d4ec3251a2e2c1450610a8bd90b",
+  "dump": "dumps/qps2-dump-d22.json",
+  "dumpSha256": "ddd7cca066236a1a7426dc2ab8c69679406e4be4bb0e2a91fed52ad60a3045cd",
+  "roundtrip": "103/103",
+  "independentEngine": "103/103 agree; 0 divergences (25 accept, 76 reject, 2 reject-policy)",
+  "detail": "engine/qps2-sdk-d22.json",
+  "detailSha256": "aab818361dea3341f3d7110dd248cf7a89b071fbfa1cb1a7f4f2171474b1ca46",
+  "d22Negatives": {
+   "ids": ["N74", "N75", "N76", "N77", "N78"],
+   "result": "5/5 rejected by the independent engine at pc 29259, OP_VERIFY in LockingScript, matching the harness check claim: price > 0"
+  },
+  "acceptedProtectedInputPeak": { "items": 855, "stackBytes": 301494 }
+ },
+ "classic": {
+  "artifactMd5": "c679820b67bbe2b3aef128dcc2df8ba9",
+  "dump": "dumps/classic-dump-d22.json",
+  "dumpSha256": "7d2dd98af877cb4dcb127f91b8dd788180a87ee4e2a74717dfcd74f3a3c967fb",
+  "roundtrip": "76/76",
+  "independentEngine": "76/76 agree; 0 divergences (22 accept, 52 reject, 2 reject-policy)",
+  "detail": "engine/classic-sdk-d22.json",
+  "detailSha256": "ee6a0460299ce8a11b889652b7f325da5e5c9a9bdcf2373cad2787d235ae75a8"
+ },
+ "localStackMeasurement": {
+  "qps2MoveItems": 855,
+  "qps2ClaimItems": 83,
+  "classicTransferOpenUpgradeItems": [83, 82, 84],
+  "identicalAtRuleAndPolicyFlags": true
+ },
+ "regtest": "Not rerun for this +8-byte build; the earlier 37,085-byte build's mined regtest evidence is unchanged and historical.",
+ "divergences": []
+}

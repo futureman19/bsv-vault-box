@@ -128,7 +128,7 @@ node collection.js --self-test
 - It checks the artifact md5, derives the ids, instantiates continuation-form locks for `boxId(1)` and `boxId(size)` (one when `size` is 1) under the canonical-zero initial state (`gen 0`, PACKED, `sealNo 0`, `contentRef 0`, `price 0`, `sellerHash 0`, `owner` 0), computes the masked template hash with `template.js`'s own functions, asserts §4, writes `artifacts/collections/<label>.json` and prints the Classic pin. A label that already exists with other content is not overwritten: a label names one collection.
 - `--verify` recomputes everything from the stored inputs and compares every field; the label is pinned by the file name. A changed stored input shows in the fields it derives (a changed `size` changes `collectionId`, the Box IDs and the pin), a changed output in itself.
 - Refused (exit 2): a test issuer on network 02; the fixture overrides off network 00; `size` below 1 or above 2^32−1, or not an integer; a public key that is not a compressed secp256k1 point; a name or label that breaks the text rule of §2; an unsafe file label. Exit 1: a failed check. Exit 0: OK.
-- `--self-test` (38 checks, all passing on the committed files): (a) network 00 plus the `lib.js` constants reproduces the known `ff8eac1a…`, equal to `evidence/qps2-template.json` — the value `vault/classic` reads as its pin; (b) invariance within a collection, and separation across networks, collections and issuers; (c) the network-02 refusal of a test issuer, the network-00-only fixture overrides, malformed issuer keys; (d) the size bounds; (e) the derivations against §7's independently computed values; (f) both committed descriptors verify; (g) eleven tampered descriptors are detected, each by the fields that differ; (h) the text and file-label rules.
+- `--self-test` (38 checks, all passing on the committed files): (a) network 00 plus the `lib.js` constants reproduces the known `217be483…`, equal to `evidence/qps2-template.json` — the value `vault/classic` reads as its pin; (b) invariance within a collection, and separation across networks, collections and issuers; (c) the network-02 refusal of a test issuer, the network-00-only fixture overrides, malformed issuer keys; (d) the size bounds; (e) the derivations against §7's independently computed values; (f) both committed descriptors verify; (g) eleven tampered descriptors are detected, each by the fields that differ; (h) the text and file-label rules.
 
 Descriptor (the rehearsal collection, abbreviated):
 
@@ -136,8 +136,8 @@ Descriptor (the rehearsal collection, abbreviated):
 { "format": "boxsv-qps2-collection", "version": 1, "label": "g3-testnet", "network": "01",
   "issuer": { "kind": "test", "label": "g3-test" },
   "issuerId": "c588e9c3…", "collectionId": "47981964…", "name": "Genesis (testnet rehearsal)", "size": 201,
-  "maskedTemplateHash": "d7c7874a…", "classicPin": "d7c7874a…", "artifactMd5": "60ef81e5…",
-  "offsets": { "network": 117, "issuerId": 119, "collectionId": 152, "boxId": 185, "genesisState": 217, "codeRegionBytes": 36984 },
+  "maskedTemplateHash": "b744a1e9…", "classicPin": "b744a1e9…", "artifactMd5": "db24a72b…",
+  "offsets": { "network": 117, "issuerId": 119, "collectionId": 152, "boxId": 185, "genesisState": 217, "codeRegionBytes": 36992 },
   "sampleBoxIds": [ { "n": 1, "boxId": "a569bb06…" }, { "n": 201, "boxId": "f22de376…" } ] }
 ```
 
@@ -166,7 +166,7 @@ box    = lambda c, n: H(b'BoxSV/box/v1' + bytes.fromhex(c) + struct.pack('<I', n
 | that issuerId, `example`, 7 | `c231595442c1866b1747c74e3caf2a616900be1a97be7d8f6417171c4d1b3c67` |
 | that collectionId, n = 7 | `60bf974c2cbe4d0b94bef4f58107dafa7dcee07361b619625ed89ec9b02afa90` |
 
-The key of the last three rows is the curve generator, whose private key (1) is public knowledge: it is a format example and can never be an identity. The masked template hashes cannot be computed this way — they need the compiled artifact — so they rest on the tool's checks (§4) and on the fixture value `ff8eac1a…` that the tool reproduces.
+The key of the last three rows is the curve generator, whose private key (1) is public knowledge: it is a format example and can never be an identity. The masked template hashes cannot be computed this way — they need the compiled artifact — so they rest on the tool's checks (§4) and on the fixture value `217be483…` that the tool reproduces.
 
 ## 8. Not done · not verified · open
 

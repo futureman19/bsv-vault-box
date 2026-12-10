@@ -1,7 +1,7 @@
 # VAULT-0005: Quantum-Sealed Box (QPS2)
 **Status:** DRAFT (local Script-VM verified; independent-engine and regtest-node verified — not deployed, not funded) · **Version:** 0.1.0 · **Date:** 2026-12-09
 **Depends on:** VAULT-0001 (sealed vault boxes); post-Genesis BSV Script (OP_PUSH_TX covenant capability)
-**Companion (same repo):** `vault/qps2/` — compiled artifact `artifacts/qps2box.json` (md5 `db24a72ba5f80c5209fef6f5fddbb1bd`), `lib.js` (VM boundary + builders), `vectors.js` (25 positives / 78 negatives), `measure.js`, `template.js`, `xlang/sign.py` (independent Python signer). Design source: `design/issue42/G2.md`. Verification: `design/issue42/node-check.md` and `vault/qps2-node-check/evidence/node-check.json`.
+**Companion (same repo):** `vault/qps2/` — compiled artifact `artifacts/qps2box.json` (md5 `db24a72ba5f80c5209fef6f5fddbb1bd`), `lib.js` (VM boundary + builders), `vectors.js` (25 positives / 78 negatives), `measure.js`, `template.js`, `xlang/sign.py` (independent Python signer). Design source: `design/issue42/G2.md`. Verification: `design/issue42/node-check.md` and `vault/qps2-node-check/evidence/node-check-d22.json`.
 **Supersedes (launch contract only):** VAULT-0001's single ECDSA owner key and its "re-sealing is impossible" rule.
 
 > **Identifier note.** This is the QPS2 specification first drafted as "VAULT-0002" in `design/issue42/G2.md`. That number already belonged to `VAULT-0002-committee-release.md` (Committee Key-Release, 2026-10-26, a different design, which VAULT-0003 superseded for trustless products). The protocol lane flagged the collision on 2026-12-09; this specification is **VAULT-0005** from then on. Labels inside the pinned evidence under `vault/qps2-node-check/evidence/` still say VAULT-0002 for QPS2: the evidence is pinned by hash and is not edited; those labels mean this document.
@@ -144,7 +144,7 @@ Compiled template **36,811 B**; deploy lock **37,012 B**; continuation lock **37
 | Claim path cannot be confused with the owner path | N65, N66, N67 |
 | `downgrade` does not exist | N31 |
 | Policy gates (CLEANSTACK, MINIMALDATA) | N28, N29 |
-| Independent engine agreement (all of the above) | 95/95 QPS2 vectors, `@bsv/sdk` 4.2.2 (`node-check.json`) |
+| Independent engine agreement (all of the above) | 103/103 QPS2 vectors, `@bsv/sdk` 4.2.2 (`node-check-d22.json`) |
 
 ## 12. Disagreements with earlier documents (code wins)
 
@@ -163,7 +163,7 @@ Compiled template **36,811 B**; deploy lock **37,012 B**; continuation lock **37
 1. **Reproduce the artifact.** From `vault/` with the native `scryptc` 1.20.0 present, the transpiler+`compileContract` route reproduces `vault/qps2/artifacts/qps2box.json` byte-identically; assert md5 `db24a72ba5f80c5209fef6f5fddbb1bd`.
 2. **Re-run the vectors.** `cd vault/qps2 && node vectors.js` → 25 positives, 78 negatives with asserted causes, rule-check locations 27/27, sabotage differential 39/39, alternatives 1/1, cross-language 5/5, builders 3/3. Each negative must fail **at the named on-chain check** (the located opcode), not merely fail.
 3. **Sabotage differential.** For each of the 38 assert-removal rules, `node compile.js --sabotage <id>` reverts exactly one assert; the child run must show the variant is the release script minus that assert and that the reverted rule's vector then passes. The transition variant `listing-ends-on-move` instead removes the D22 state write: its child run accepts N74–N78 with the listing carried into their parents, and reports that a state write has no removed opcode to locate. A rule is "enforced" only if its release negative fails at the named check.
-4. **Independent engine.** Re-run `@bsv/sdk` 4.2.2 `Spend` per input over a fresh dump (`QPS2_DUMP=<file> node vectors.js`) at rule flags `853638` and policy flags `870366`; expect 95/95 agreement (`vault/qps2-node-check/evidence/engine/qps2-sdk.json`).
+4. **Independent engine.** Re-run `@bsv/sdk` 4.2.2 `Spend` per input over a fresh dump (`QPS2_DUMP=<file> node vectors.js`) at rule flags `853638` and policy flags `870366`; expect 103/103 agreement (`vault/qps2-node-check/evidence/engine/qps2-sdk-d22.json`).
 5. **Stack measurement.** `node measure.js` → peak 855 on `move`, 83 on `claim`, of 1,000 (GO ≤ 950), identical at both flag sets.
 6. **Template rule.** Confirm `template.js` offsets (network 117, issuerId 119, collectionId 152, boxId 185), code region 36,992 B and masked hash `217be483…e831`; confirm the recogniser masks only the `boxId` slot.
 7. **Live-node limits** (`node-check.md`): real funded seal accepted+mined on Bitcoin SV 1.2.3; 100,001-item spend accepted post-Genesis; 1-sat Box output not dust. Reproduce on a disposable regtest node (no real value).

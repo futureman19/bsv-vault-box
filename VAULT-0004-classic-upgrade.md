@@ -1,7 +1,7 @@
 # VAULT-0004: BoxSV Classic — the VAULT-0001 lifecycle plus in-place `upgrade` to QPS2
 **Status:** DRAFT (local Script-VM verified; independent-engine verified — not deployed, not funded) · **Version:** 0.1.0 · **Date:** 2026-12-09
 **Depends on:** VAULT-0001 (sealed vault boxes); VAULT-0005 Quantum-Sealed Box (the `upgrade` target)
-**Companion (same repo):** `vault/classic/` — compiled artifact `artifacts/vault-classic.json` (md5 `c679820b67bbe2b3aef128dcc2df8ba9`), `lib.js`, `vectors.js` (22 positives / 54 negatives), `measure.js`, `compile.js`; source `vault/src/contracts/vault-classic.ts`. Uses `vault/qps2/` (release artifact md5 `db24a72ba5f80c5209fef6f5fddbb1bd`, `evidence/qps2-template.json` pinned layout, `lib.js`). Design source: `design/issue42/G2.md` §8 (slice 5). Verification: `vault/qps2-node-check/evidence/node-check.json`.
+**Companion (same repo):** `vault/classic/` — compiled artifact `artifacts/vault-classic.json` (md5 `c679820b67bbe2b3aef128dcc2df8ba9`), `lib.js`, `vectors.js` (22 positives / 54 negatives), `measure.js`, `compile.js`; source `vault/src/contracts/vault-classic.ts`. Uses `vault/qps2/` (release artifact md5 `db24a72ba5f80c5209fef6f5fddbb1bd`, `evidence/qps2-template.json` pinned layout, `lib.js`). Design source: `design/issue42/G2.md` §8 (slice 5). Verification: `vault/qps2-node-check/evidence/node-check-d22.json`.
 
 ---
 
@@ -103,8 +103,8 @@ This proves the upgrade hands off to QPS2 correctly: the upgraded Box's first QP
 | Sighash (ALL\|FORKID) covers the upgrade tx | U36, U37, U38 |
 | Selector separation; unknown selector rejected | U34, U35, U41, L13 |
 | Policy gates (CLEANSTACK, MINIMALDATA) | U39, U40 |
-| Upgrade hands off to the unchanged QPS2 contract | P5–P10 (cross-contract), B1–B10 |
-| Independent engine agreement (all of the above) | 76/76 Classic vectors, `@bsv/sdk` 4.2.2 (`node-check.json`) |
+| Upgrade hands off to the current QPS2 contract | P5–P10 (cross-contract), B1–B10 |
+| Independent engine agreement (all of the above) | 76/76 Classic vectors, `@bsv/sdk` 4.2.2 (`node-check-d22.json`) |
 
 ## 10. Decisions recorded / disagreements with earlier documents (code wins)
 
@@ -118,11 +118,11 @@ This proves the upgrade hands off to QPS2 correctly: the upgraded Box's first QP
 
 ## 11. G4 reviewer checklist (what to check, how to reproduce)
 
-1. **Reproduce the artifact.** `cd vault/classic && node compile.js` → `vault-classic.json` (templateBytes 9775, placeholders 8, compiler 1.20.0); assert md5 `a3dc1bba73b155825ac3362b32baa939`. **Do not** run `npm run compile`/`npm test` in `vault/` (they rewrite the deployed `vault/artifacts/vault.json`).
+1. **Reproduce the artifact.** `cd vault/classic && node compile.js` → `vault-classic.json` (templateBytes 9775, placeholders 8, compiler 1.20.0); assert md5 `c679820b67bbe2b3aef128dcc2df8ba9`. **Do not** run `npm run compile`/`npm test` in `vault/` (they rewrite the deployed `vault/artifacts/vault.json`).
 2. **Re-run the vectors.** `node vectors.js` → 22 positives, 54/54 negatives with asserted causes, rule checks located 17/17, sabotage 23/23, layout 18/18, harness 8/8.
 3. **Sabotage differential.** `node compile.js --sabotage <id>` for each of the 17 on-chain rules + 6 signature/output replacements; the child run shows the variant is the release script minus exactly that assert and that its vectors then pass.
 4. **Second guards.** Confirm that with the right pin a foreign-issuer/foreign-collection/owner-literal output is still rejected when its identity rule alone is deleted (template hash catches it), and that the deploy form / truncated / extended / listed Box is still rejected when the length rule alone is deleted (tail rebuild catches it).
-5. **Independent engine.** Re-run `@bsv/sdk` 4.2.2 over a fresh dump (`CLASSIC_DUMP=<file> node vectors.js`) at flags `853638`/`870366`; expect 76/76 agreement (`evidence/engine/classic-sdk.json`).
+5. **Independent engine.** Re-run `@bsv/sdk` 4.2.2 over a fresh dump (`CLASSIC_DUMP=<file> node vectors.js`) at flags `853638`/`870366`; expect 76/76 agreement (`evidence/engine/classic-sdk-d22.json`).
 6. **Stack measurement.** `node measure.js` → transfer 83, open 82, upgrade 84 of 1,000 (GO ≤ 950).
 7. **Layout facts.** Confirm `layoutFacts()` 18/18 against `vault/qps2/evidence/qps2-template.json` and `vault-classic.ts` (offsets 117/119/152/185; tail from 36,992; masked hash `217be483…e831`).
 8. **Cross-contract.** Confirm the QPS2 moves in P5–P10 are built against the D22 QPS2 release artifact (md5 `db24a72b…bb1bd`).

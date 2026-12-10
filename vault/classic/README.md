@@ -51,7 +51,7 @@ Nothing in the successor is free to differ from what the Classic state plus the 
 
 ## The layout the pin rests on — three sources must agree
 
-`lib.js layoutFacts()` re-derives the QPS2 layout from a real output of `vault/qps2/lib.js` and compares it with `vault/qps2/evidence/qps2-template.json` and with the constants compiled into `vault-classic.ts` (18 facts): code region 36,984 B ending in `OP_RETURN`; `network` 117, `issuerId` 119, `collectionId` 152, `boxId` 185 (the one boxId slot, occurring exactly once); canonical-zero genesis literals 217–307; continuation tail from 36,984: `00 | 20 owner | phase | sealNo | gen | 20 contentRef | price | 14 sellerHash | state length LE32 | 00`. For the fixture collection the masked template hash is `ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba`.
+`lib.js layoutFacts()` re-derives the QPS2 layout from a real output of `vault/qps2/lib.js` and compares it with `vault/qps2/evidence/qps2-template.json` and with the constants compiled into `vault-classic.ts` (18 facts): code region 36,992 B ending in `OP_RETURN`; `network` 117, `issuerId` 119, `collectionId` 152, `boxId` 185 (the one boxId slot, occurring exactly once); canonical-zero genesis literals 217–307; continuation tail from 36,992: `00 | 20 owner | phase | sealNo | gen | 20 contentRef | price | 14 sellerHash | state length LE32 | 00`. For the fixture collection the masked template hash is `217be4836f5d40fc21d5771c13cfaacf0aefbe019dd3f1d02352713a3a31e831`.
 
 ## Numbers (local JS interpreter; Box 1000 sats, fees not modelled)
 
@@ -63,12 +63,12 @@ Nothing in the successor is free to differ from what the Classic state plus the 
 | Mint transaction (release shape) | 10,214 |
 | `transfer` transaction (unlock 10,340 in 6 pushes) | 20,632 |
 | `open` transaction (unlock 10,305 in 5 pushes) | 20,597 |
-| `upgrade` transaction, Classic SEALED (unlock 47,426 in 7 pushes; QPS2 output 37,085) | **84,757** |
-| `upgrade` transaction, Classic OPENED | 84,756 |
-| `upgrade` transaction, `sealNo` 2^63−1 | 84,779 |
-| QPS2 `transfer` of the upgraded Box (unchanged QPS2 contract) | 100,038 |
+| `upgrade` transaction, Classic SEALED (unlock 47,435 in 7 pushes; QPS2 output 37,093) | **84,773** |
+| `upgrade` transaction, Classic OPENED | 84,773 |
+| `upgrade` transaction, `sealNo` 2^63−1 | 84,793 |
+| QPS2 `transfer` of the upgraded Box (D22 QPS2 contract) | 100,055 |
 
-Classic input: `transfer` 20,386 B, `open` 20,351 B, `upgrade` 57,472 B. G2 D5 estimated the import transaction at about 50 KB; measured here it is 84.8 KB with the 36.8 KB QPS2 template of slice 2c.
+Classic input: `transfer` 20,386 B, `open` 20,351 B, `upgrade` 57,481 B. G2 D5 estimated the import transaction at about 50 KB; measured here it is 84.8 KB with the current 36.8 KB QPS2 template.
 
 Peak stack per protected input (stack + altstack items, limit 1,000, GO threshold 950, identical at rule flags 853638 and policy flags 870366): **`transfer` 83, `open` 82, `upgrade` 84 → GO** (max over 3, 1 and 12 vectors; the upgrade peak is the same for every `sealNo` length). The QPS2 `move` on an upgraded Box measures 855, as in `vault/qps2/measure.js`.
 
@@ -100,7 +100,7 @@ Peak stack per protected input (stack + altstack items, limit 1,000, GO threshol
 ## Not verified · not enforced · out of scope
 
 - **Local verification is the JS Script interpreter**, not native node consensus; the local check of the 1,000-item limit runs after the script, so the GO rests on the measured peak (83/82/84 of 1,000).
-- **Relay and miner policy** for the upgrade transaction: a 37,085-byte witness push and a 37,085-byte output script, the same class as the QPS2 move's pushes (listed unverified in `vault/qps2/README.md`).
+- **Relay and miner policy** for the upgrade transaction: a 37,093-byte witness push and a 37,093-byte output script, the same class as the QPS2 move's pushes (listed unverified in `vault/qps2/README.md`).
 - **Not deployed. No real collection's masked template hash is pinned:** the vectors use the QPS2 fixture collection. Minting must write the real value into the Classic state at mint; a wrong value is unrepairable (fail closed).
 - **The Classic parent outpoint is not carried** into the QPS2 state: the on-chain link is the upgrade transaction itself (G2 §4 `import`).
 - **The layout is pinned to one QPS2 build.** A recompiled QPS2 template (other code length or offsets) needs this contract recompiled and new Classic boxes; the layout facts fail closed on a mismatch.
