@@ -18,7 +18,7 @@ Owner decision D20 (2026-12-08): *one backup for everything before launch*. The 
 | **start generation** (`startGen`) | The `gen` of the output at which the Box arrived on the line's receive key. Recorded when the Box is bound to the line. |
 | **receive key** | `K(N,0)`, the first key of a line. Its key ID is the 64-hex-character value the buyer pastes into BoxSV (the `target32` of a deposit, transfer or claim). |
 | **key ID** | SHA-256 of a key's 512 public elements (`lamport.ts:37-40`), 32 bytes, shown as lowercase hex. Public. |
-| **wallet backup** | The sealed container file of §4, in one of the two valid forms: the password file, or the sealed two-of-three share set. |
+| **wallet backup** | The sealed container file of §4, in one of the two valid forms: the password file, or the sealed two-of-three share set (the share set after launch — D23). |
 | **device seal** | The container file kept in the data directory (`wallet.boxw`) plus the unlocked session: the same seal as the backup, with the unwrapped data key held only in the main process's memory (§4.6). |
 
 **What is random, and from which generator.** Exactly these are random, each from `node:crypto` `randomBytes` (`bytes.ts:56-59`), which draws on the runtime's operating-system CSPRNG: `boxSeed` (32 B), the container's data key `DEK` (32 B), `fileId` (16 B), every KDF salt (16 B), every AES-GCM nonce (12 B) and the Shamir coefficients (`shares.ts:77`). The wallet's ordinary BSV key is a separate `PrivateKey.fromRandom()` (`vault.ts:117`), the call the command-line vault already makes. There is no other entropy source: no user text, no time, no `Math.random`. **Everything else is derived**: every Box key and key ID (from `boxSeed`, `N`, `j`), the BSV address (from the BSV key), the password key `KEK` (from the owner's password and a salt).
@@ -181,6 +181,8 @@ The WRAP fields exist only when `wrapCount = 1`. A reader computes offsets from 
 The KDF runs in the fresh-context worker or through the async form, so the main thread is not blocked.
 
 ### 4.5 The sealed two-of-three share form
+
+**D23 (owner, 2026-12-09): not at launch.** Version one of the wallet ships with the one-file password backup only; the wallet refuses the share form as not built (`SHARE_FORM_NOT_BUILT`). This section stays the design of the later addition, and nothing in it is promised to a buyer at launch.
 Allowed beside the password form (D20 a). The container is written with `wrapCount = 0`; the DEK is split by the existing Shamir code (`shares.ts:67-89`, GF(2^8), 2 of 3, unchanged) and each share is sealed under the password.
 - Share file = canonical JSON (§4.2) plus a final `\n`, with exactly these fields: `{ "cipher": "aes-256-gcm", "container": hex32, "format": "boxsv-wallet-backup-share", "index": 1..3, "kdf": { "name": "scrypt", "n": 131072, "p": 1, "r": 8, "salt": hex32 }, "sealed": { "ciphertext": hex64, "iv": hex24, "tag": hex32 }, "version": 1 }`. `container` is the `fileId` of §4.3; `sealed` holds the 32-byte share. Each share has its own salt and nonce; its KDF values stay within the bounds of §4.4.
 - `sealed` = AES-256-GCM(scrypt(password, that share's salt), iv, the 32-byte share) with **AAD = `"boxsv-wallet-share-v1" ‖ fileId ‖ byte(index)`**.
@@ -211,7 +213,7 @@ The payload is **the same bytes** in the device copy and in the backup copy. The
 | Form | Valid for the seed? |
 |---|---|
 | Password file (§4.3, one wrap) | **Yes — the default.** |
-| Sealed two-of-three shares (password **and** two custodians, §4.5) | Yes. |
+| Sealed two-of-three shares (password **and** two custodians, §4.5) | Yes — after launch (D23); not built in version one. |
 | Plain two-of-three shares without a password | **No.** |
 | Folder copy of the data directory | **No**: it holds the container only by accident and goes stale silently. |
 | Folder copy of the command-line vault (`wif.enc` beside `wrap.key`) | **No**, and it protects nothing: its own runbook says so (`docs/backup-rehearsal.md:84-85`). |
@@ -288,7 +290,7 @@ When a signed file is exported, and again immediately before any broadcast throu
 ### 7.1 Wallet setup
 1. Create the BSV key (`PrivateKey.fromRandom()`), `boxSeed`, `DEK`, `fileId`, the KDF salt and the nonces. Payload: `nextLine = 0`; `lines`, `ledger`, `registry`, `archive` empty; `revision = 0`.
 2. The owner reads and ticks one sentence: *"Your backup is the only way back in. Lost computer and lost backup means locked forever. Anyone with a copy of your backup and your password owns everything in this wallet, now and later. There is no reset."* (D20 g; the wording of the design page `desktop/design/whole-app/setup-1.html`, to be used word for word.)
-3. The owner chooses the form (password by default, or sealed shares; the design pages are `setup-2.html` and `setup-2-shares.html`), enters the password twice, and picks where the backup is written, off this device.
+3. The owner chooses the form (password by default, or sealed shares — the password only in version one, D23; the design pages are `setup-2.html` and `setup-2-shares.html`), enters the password twice, and picks where the backup is written, off this device.
 4. The file is written, **read back from disk**, and opened in the fresh-context worker (`node:worker_threads`, `fresh-context.ts:21`) from those read-back bytes. The worker reports only `{ bsvAddress, receive0KeyId = keyId(0,0), payloadSha256, revision }`; the creating process compares all four with its own. **On any difference the seed is destroyed: no wallet exists and no receive ID is shown.** (D20 a: proven by a real restore before the wallet holds funds or issues a receive ID.)
 5. The device copy `wallet.boxw` is written from the same bytes. The wallet is *set up, locked*.
 6. No Box is imported and nothing is planned before step 4 has passed.
