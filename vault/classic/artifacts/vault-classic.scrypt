@@ -84,16 +84,16 @@ contract VaultClassic {
     
     
     bytes sealNoBytes = this.intToMinLE(this.sealNo);
-    int afterSealNo = 36984 + 36 + len(sealNoBytes);
-    int stateLen = afterSealNo - 36984 + 58;
+    int afterSealNo = 36992 + 36 + len(sealNoBytes);
+    int stateLen = afterSealNo - 36992 + 58;
     require(len(qpsScript) == afterSealNo + 63);
     require(qpsScript[119 : 119 + 32] == this.issuerId);
     require(qpsScript[152 : 152 + 32] == this.collectionId);
     require(qpsScript[185 : 185 + 32] == this.boxId);
     require(qpsScript[217 : 217 + 91] == b'20000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000');
-    require(sha256(qpsScript[0 : 185] + b'0000000000000000000000000000000000000000000000000000000000000000' + qpsScript[185 + 32 : 36984]) == this.qpsTemplateHash);
-    require(qpsScript[36984 : 36984 + 36] == b'0020' + qpsOwner + b'01' + Utils.toLEUnsigned(this.boxState + 1, 1));
-    require(qpsScript[36984 + 36 : afterSealNo] == sealNoBytes);
+    require(sha256(qpsScript[0 : 185] + b'0000000000000000000000000000000000000000000000000000000000000000' + qpsScript[185 + 32 : 36992]) == this.qpsTemplateHash);
+    require(qpsScript[36992 : 36992 + 36] == b'0020' + qpsOwner + b'01' + Utils.toLEUnsigned(this.boxState + 1, 1));
+    require(qpsScript[36992 + 36 : afterSealNo] == sealNoBytes);
     require(qpsScript[afterSealNo : afterSealNo + 2] == b'0100');
     require(qpsScript[afterSealNo + 2 : afterSealNo + 35] == b'20' + this.contentRef);
     require(qpsScript[afterSealNo + 35 : len(qpsScript)] == b'010014' + b'0000000000000000000000000000000000000000' + Utils.toLEUnsigned(stateLen, 4) + b'00');

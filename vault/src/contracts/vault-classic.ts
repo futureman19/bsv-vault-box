@@ -169,7 +169,7 @@ export class VaultClassic extends SmartContract {
             'upgrade: the QPS2 owner key ID must be non-zero'
         )
 
-        const QPS_CODE: bigint = 36984n // code region length
+        const QPS_CODE: bigint = 36992n // code region length
         const QPS_ISSUER_AT: bigint = 119n
         const QPS_COLLECTION_AT: bigint = 152n
         const QPS_BOXID_AT: bigint = 185n

@@ -1,17 +1,17 @@
 {
  "rule": "G2.md section 7: two Boxes of one collection differ only in the boxId literal; the masked template hash is SHA-256 of the code region with the boxId slot zeroed",
  "method": "the code region is everything before the state tail; the tail is located by parsing its layout (00 | owner | phase | sealNo | gen | contentRef | price | sellerHash | length LE32 | version) for the known state, and cross-checked against scryptlib codePart. Offsets are byte offsets into the lock script",
- "artifactMd5": "60ef81e5d2e34bff430588ecaba34dd0",
+ "artifactMd5": "db24a72ba5f80c5209fef6f5fddbb1bd",
  "release": {
-  "lockBytes": 37085,
-  "codeRegionBytes": 36984,
+  "lockBytes": 37093,
+  "codeRegionBytes": 36992,
   "stateTailBytes": 101,
   "stateTail": {
-   "start": 36984,
+   "start": 36992,
    "stateLen": 96,
    "version": 0
   },
-  "codeSha256": "84e4f695261d317085c7899951e5552caefa8f0c9b9180e0a4dcc7791fda7f10",
+  "codeSha256": "cb61e2ea0071be616f72ae2af34dc75ae9ef4ec24c5321a76e9d432018d5f7ef",
   "identity": {
    "network": 117,
    "issuerId": 119,
@@ -29,13 +29,13 @@
    "sellerHash": "288..307 (push20)"
   },
   "canonicalZeroConstructor": true,
-  "maskedTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba"
+  "maskedTemplateHash": "217be4836f5d40fc21d5771c13cfaacf0aefbe019dd3f1d02352713a3a31e831"
  },
  "sameCollection": {
   "boxId": "9282c67c6369833593dba04801d66c77e1840cbbca35688670a6fb88efdfebd0",
   "codeRegionsDifferInBytes": 32,
   "onlyInTheBoxIdSlot": true,
-  "maskedTemplateHash": "ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba"
+  "maskedTemplateHash": "217be4836f5d40fc21d5771c13cfaacf0aefbe019dd3f1d02352713a3a31e831"
  },
  "otherCollection": {
   "identity": {
@@ -45,16 +45,16 @@
   },
   "codeRegionsDifferInBytes": 95,
   "onlyInTheThreeIdentitySlots": true,
-  "maskedTemplateHash": "3dd6b9c38ba09bb2f1928edfe9109e8ba74ee50d766aa3926830d160aabd31ce"
+  "maskedTemplateHash": "55f1f1c76c420ced2d8c15278ce19280703667a6d3d2f48e5d7caf94fc6c15b9"
  },
  "fullyMasked": {
-  "templateHash": "d28e98f79dba1ce96f09bf6c36923841d706089b6f65755b2b6224895fb60316",
+  "templateHash": "91052ae79e2e7285c9853cbc44179fd0610cbbef85dbe7267ac61fdfa2d51783",
   "identicalForEveryBox": true
  },
  "otherShapes": {
   "deploy": {
-   "lockBytes": 37004,
-   "codeRegionBytes": 36984,
+   "lockBytes": 37012,
+   "codeRegionBytes": 36992,
    "genesisTailBytes": 20,
    "genesisMarker": 1,
    "firstOwnerKeyIdInCodeRegion": [
@@ -63,10 +63,10 @@
    "satisfiesRule": false
   },
   "ownerLiteral": {
-   "lockBytes": 37085,
-   "codeRegionBytes": 36984,
+   "lockBytes": 37093,
+   "codeRegionBytes": 36992,
    "stateTailBytes": 101,
-   "codeRegionSha256": "ba0e07be63d9dee150fd972e0228aa15bef9e3046e31b9d05e95bdcf708e707f",
+   "codeRegionSha256": "55955e934768368f47344a4e1f8cbb05f13c83857ee28220130edef4d17ec050",
    "firstOwnerKeyIdInCodeRegion": [
     218
    ],
