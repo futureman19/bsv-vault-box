@@ -89,6 +89,13 @@ export class Qps2Box extends SmartContract {
      * The rebuilt blob (Box output + declared exit + declared change) is checked against hashOutputs, so
      * no other output can exist. The fee is not in the preimage: the payer's contribution beyond the fee is
      * not observable on chain, `delta` is the witness amount constrained by V' == V + delta.
+     *
+     * Listing rule (G2.md section 4, owner decision D22 — "No. Once it's sold, they cannot take it back."):
+     * a listing lives on one state only, the one its owner listed. Only `list` (07) writes price/sellerHash;
+     * every other owner action — transfer, open, reseal, withdraw, addValue, seal and delist — zeroes both in
+     * the successor (price := 0, sellerHash := 20 zero bytes), so a moved Box can never be claimed at the old
+     * price. The contract zeroes them itself: no witness can keep a listing alive across a move. `claim` (09)
+     * zeroes both in its own fixed transition, so from then on claim can only spend a Box whose last move was list.
      */
     @method()
     public move(
@@ -208,7 +215,9 @@ export class Qps2Box extends SmartContract {
             assert(newValue == value + amount, "addValue: V' must equal V + delta")
             boxValue = newValue
         } else {
-            // every other action carries the value unchanged: nothing leaves the Box while SEALED
+            // every other action carries the value unchanged: nothing leaves the Box while SEALED.
+            // (Withdraw and addValue above change owner/gen and value; the non-list rule below also
+            // clears any listing they carry.)
             assert(newValue == value, 'value must be preserved')
         }
 
@@ -244,10 +253,18 @@ export class Qps2Box extends SmartContract {
             this.price = amount
             this.sellerHash = payHash160
         } else if (action == 8n) {
-            this.price = 0n // delist
-            this.sellerHash = toByteString('0000000000000000000000000000000000000000')
+            // delist: the listing is cleared by the non-list rule below (price := 0, sellerHash := zero20)
         } else if (action == 2n) {
             assert(this.phase == 1n || this.phase == 2n, 'transfer requires SEALED or OPENED')
+        }
+        // Listing ends on every non-list move (VAULT-0005 action table): transfer, open, reseal, withdraw,
+        // addValue, seal and delist of a listed Box write price := 0 and sellerHash := zero20 in the successor.
+        // Only list (07) sets a price; claim zeroes both in its own fixed transition above. A Box therefore
+        // carries a listing only while it sits still: the first owner move after list ends the sale, so a
+        // transferred / opened / resealed Box can never be claimed at the old price.
+        if (action != 7n) {
+            this.price = 0n
+            this.sellerHash = toByteString('0000000000000000000000000000000000000000')
         }
         assert(this.gen < 0xffffffffffffffffn, 'generation overflow')
         this.owner = target

@@ -242,6 +242,12 @@ const SABOTAGE = {
     find: "        assert(this.ctx.hashOutputs == hash256(outputs + change), 'claim outputs must be exactly the Box output, the payout and the change')",
     replacement: "        assert(action == 9n, 'sabotaged: claim outputs rebuild removed')",
   },
+  'listing-ends-on-move': {
+    why: 'G4 fix 1 (#51): remove the generic non-list zeroing block, so transfer/open/reseal/withdraw/addValue/seal carry price and sellerHash into the successor unchanged (the pre-fix hole). A transition sabotage: the valid chain no longer passes either.',
+    find: '        if (action != 7n) {',
+    end: "        assert(this.gen < 0xffffffffffffffffn, 'generation overflow')",
+    replacement: '        // sabotaged: the listing-ends-on-move rule is removed\n',
+  },
 }
 
 // ---- alternative encodings: NOT the release contract ----------------------------------------------------
