@@ -101,7 +101,7 @@ Without a chain reader the Boxes stay as the mirror shows them, flagged *not loc
 ## 4. Wallet backup container
 
 ### 4.1 What it carries
-The **payload** (the plaintext inside the container) is one canonical-JSON object with exactly these keys:
+The **payload** (the plaintext inside the container) is one canonical-JSON object with exactly these keys. The byte-exact record schemas, scalar bounds, invariants, reader refusal contract and fixtures are in [wallet-payload.md](wallet-payload.md).
 
 | Key | Type | Content |
 |---|---|---|
