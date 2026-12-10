@@ -1,0 +1,7 @@
+PASS missing / wrong-password / wrong-recipient backup blocks sale; verified backup releases sale
+PASS seller removed; restored buyer transfers to newly generated C; old signed bytes rejected; network denied
+PASS former seller device denied before signing; wrong network and modified proof rejected
+PASS wrong owner proof and copied backup refused; both roles bound
+PASS two processes / two copies / distinct destinations: one pair reservation, one verifiable transaction
+PASS process death before archive: quarantine; after commit: byte-identical full transaction retrieval, signer absent; no re-sign
+PASS unavailable record fails closed; model transfer wire bytes: 49484
