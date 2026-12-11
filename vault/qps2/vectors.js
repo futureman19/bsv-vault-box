@@ -43,7 +43,7 @@ const ALTS = { 'bit-order-le': 'le-msb' } // compile.js ALT id -> lib.js lamport
 if (alt && !ALTS[alt]) throw new Error('unknown --alt ' + alt)
 const bitOrder = alt ? ALTS[alt] : 'msb'
 const BINDING = ['bit-order', 'domain', 'gen-binding', 'network-binding', 'action-binding', 'target-binding', 'role-binding']
-const TRANSITION = ['contentref-seal', 'sealno-reseal', 'claim-price-reset']
+const TRANSITION = ['contentref-seal', 'sealno-reseal', 'claim-price-reset', 'listing-ends-on-move']
 // a rule enforced twice on chain: with the assert deleted the vector is still rejected, by the outputs rebuild
 // (the successor Box output is rebuilt from the SPENT value, not from the witnessed one)
 const REDUNDANT = ['value-preserved']
@@ -155,8 +155,20 @@ const CL = L.FIX.CLASSIC
 const P16 = positive('P16', 'import: genesis from a Classic box - continuation-form output carrying boxId/contentRef/sealNo 3/SEALED, gen 0, owner := target32', suite.P16, S_(K.G0.keyId, L.PHASE.SEALED, CL.sealNo, 0n, CL.contentRef), suite.P16.state)
 const P17 = positive('P17', 'transfer of the imported Box (its first QPS2 move: gen 0 -> 1), G0 -> G1', suite.P17, S_(K.G1.keyId, L.PHASE.SEALED, CL.sealNo, 1n, CL.contentRef))
 
+// G4 fix 1 (#51): a listing lives on one state only — the one its owner listed. Every later owner move ends it.
+const p19 = L.spend(C, { parent: suite.P10.tx, action: L.ACTION.TRANSFER, keys: K.D1, target: { keyId: K.D2.keyId }, payer: L.makePayer(20000, '7b'), tamper: { bitOrder } })
+const P19 = positive('P19', 'list -> transfer: the move ends the listing, successor price 0 and sellerHash zero20, D1 -> D2', p19, S_(K.D2.keyId, L.PHASE.SEALED, 2n, 8n, MANIFEST2))
+const relist51 = L.spend(C, { parent: suite.P15.tx, action: L.ACTION.LIST, keys: K.D2, target: { keyId: K.E0.keyId }, amount: L.FIX.PRICE, payHash160: L.FIX.SELLER_HASH160, payer: L.makePayer(20000, '7c'), tamper: { bitOrder } })
+const P20 = positive('P20', 'list -> delist -> list: the new owner re-lists, price := 700 and sellerHash := the payout hash160 again, D2 -> E0', relist51, S_(K.E0.keyId, L.PHASE.SEALED, 2n, 9n, MANIFEST2, L.FIX.PRICE, L.FIX.SELLER_HASH160))
+const p21 = L.claim(C, { parent: relist51.tx, target: { keyId: K.E1.keyId }, payer: L.makePayer(20000, '7d') })
+const P21 = positive('P21', 'claim of the re-listed Box: 700 sats to sellerHash, owner := E1, gen + 1, listing cleared', p21, S_(K.E1.keyId, L.PHASE.SEALED, 2n, 10n, MANIFEST2), null, { method: 'claim' })
+// the three G4 fix 1 positives are built here, not by buildSuite: registered so the code-region check (which is keyed by id) sees them
+suite.P19 = p19
+suite.P20 = relist51
+suite.P21 = p21
+
 // ---- code regions: every release-shape output shares ONE codePart (the canonical-zero constructor) --------------------
-const RELEASE_OUTPUTS = ['P1', 'P2', 'P3', 'P4', 'P6', 'P7', 'P5', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15', 'P16', 'P17', 'P18']
+const RELEASE_OUTPUTS = ['P1', 'P2', 'P3', 'P4', 'P6', 'P7', 'P5', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13', 'P14', 'P15', 'P16', 'P17', 'P18', 'P19', 'P20', 'P21']
 const codeParts = new Map()
 for (const id of RELEASE_OUTPUTS) {
   const hex = C.fromHex(suite[id].tx.outputs[0].script.toHex()).codePart.toHex()
@@ -302,6 +314,9 @@ if (!sabotage) xlang()
 const PARENT = { dep: dep.tx, seal: suite.P1.tx, xfer: suite.P2.tx, open: suite.P3.tx, xfer2: suite.P4.tx, resealed: suite.P8.tx, listed: suite.P10.tx, claimed: suite.P11.tx, opened2: suite.P12.tx, withdrawn: suite.P13.tx, added: suite.P14.tx }
 let tagN = 0x50
 const payer = () => L.makePayer(20000, (tagN++).toString(16))
+// N74-N78: the release parent must be delisted by its move. In the transition-sabotage child the same
+// parent must instead carry the listing forward, so its claim really exercises a listed Box and is accepted.
+const listingParentTamper = () => sabotage === 'listing-ends-on-move' ? { bitOrder, keepsListing: true } : { bitOrder }
 const R_ = id => ({ rule: id })
 const XFER = ['seal', 'TRANSFER', 'A1', 'B0'] // a sealed Box, one move after the seal
 const ADDV = ['seal', 'ADD_VALUE', 'A1', 'B0']
@@ -393,6 +408,32 @@ const NEG = [
   { id: 'N71', name: 'claim in a version-1 transaction', kind: 'claim', base: ['listed', 'CLAIM', 'R', 'R'], target: K.E0.keyId, version: 1, expect: R_('claim-tx-version'), sabotage: 'claim-tx-version' },
   { id: 'N72', name: 'addValue on a Box in unknown phase 3 (constructed state; the one action with no phase rule of its own)', parentTx: () => withState(suite.P1.tx, { phase: 3n }), base: ['x', 'ADD_VALUE', 'A1', 'B0'], amount: L.FIX.DELTA, expect: R_('phase-max'), sabotage: 'phase-max' },
   { id: 'N73', name: 'claim of a Box that is listed but PACKED (constructed state: no valid path lists a PACKED Box)', kind: 'claim', parentTx: () => withState(suite.P10.tx, { phase: L.PHASE.PACKED }), base: ['listed', 'CLAIM', 'R', 'R'], target: K.E0.keyId, expect: R_('claim-phase'), sabotage: 'claim-phase' },
+
+  // G4 fix 1 (#51): a listing must not survive an owner move. Each owner move below zeroes price and
+  // sellerHash in the successor, so the claim that follows fails at 'claim requires price > 0'. Under the
+  // listing-ends-on-move sabotage the zeroing block is gone, the listing rides through the move, and the
+  // same claim is accepted — the differential that names this transition rule.
+  { id: 'N74', name: 'claim after list -> transfer: the move ended the listing (successor price 0)', kind: 'claim',
+    parentTx: () => L.spend(C, { parent: suite.P10.tx, action: L.ACTION.TRANSFER, keys: K.D1, target: { keyId: K.D2.keyId }, payer: payer(), tamper: listingParentTamper() }).tx,
+    base: ['x', 'CLAIM', 'R', 'R'], target: K.E0.keyId, expect: R_('claim-price'), sabotage: 'listing-ends-on-move' },
+  { id: 'N75', name: 'claim after list -> open: the move ended the listing (successor price 0)', kind: 'claim',
+    parentTx: () => L.spend(C, { parent: suite.P10.tx, action: L.ACTION.OPEN, keys: K.D1, target: { keyId: K.D2.keyId }, payer: payer(), tamper: listingParentTamper() }).tx,
+    base: ['x', 'CLAIM', 'R', 'R'], target: K.E0.keyId, expect: R_('claim-price'), sabotage: 'listing-ends-on-move' },
+  { id: 'N76', name: 'claim after list -> open -> reseal: the move ended the listing (successor price 0)', kind: 'claim',
+    parentTx: () => {
+      const opened = L.spend(C, { parent: suite.P10.tx, action: L.ACTION.OPEN, keys: K.D1, target: { keyId: K.D2.keyId }, payer: payer(), tamper: listingParentTamper() }).tx
+      return L.spend(C, { parent: opened, action: L.ACTION.RESEAL, keys: K.D2, target: { keyId: K.E0.keyId }, manifest: MANIFEST2, payer: payer(), tamper: listingParentTamper() }).tx
+    },
+    base: ['x', 'CLAIM', 'R', 'R'], target: K.E1.keyId, expect: R_('claim-price'), sabotage: 'listing-ends-on-move' },
+  { id: 'N77', name: 'claim after list -> addValue: the move ended the listing (successor price 0)', kind: 'claim',
+    parentTx: () => L.spend(C, { parent: suite.P10.tx, action: L.ACTION.ADD_VALUE, keys: K.D1, target: { keyId: K.D2.keyId }, amount: L.FIX.DELTA, payer: payer(), tamper: listingParentTamper() }).tx,
+    base: ['x', 'CLAIM', 'R', 'R'], target: K.E0.keyId, expect: R_('claim-price'), sabotage: 'listing-ends-on-move' },
+  { id: 'N78', name: 'claim after list -> open -> withdraw: the move ended the listing (successor price 0)', kind: 'claim',
+    parentTx: () => {
+      const opened = L.spend(C, { parent: suite.P10.tx, action: L.ACTION.OPEN, keys: K.D1, target: { keyId: K.D2.keyId }, payer: payer(), tamper: listingParentTamper() }).tx
+      return L.spend(C, { parent: opened, action: L.ACTION.WITHDRAW, keys: K.D2, target: { keyId: K.E0.keyId }, amount: L.FIX.R, payHash160: L.FIX.EXIT_HASH160, payer: payer(), tamper: listingParentTamper() }).tx
+    },
+    base: ['x', 'CLAIM', 'R', 'R'], target: K.E1.keyId, expect: R_('claim-price'), sabotage: 'listing-ends-on-move' },
 ]
 // non-minimal push: rewrite the first direct push of input 0's scriptSig as OP_PUSHDATA1
 function nonMinimal(tx) {
@@ -490,7 +531,8 @@ if (sabotage) {
   const vectorsOk = negs.every(n => n.ok)
   const good = ids.length > 0 && chainOk && vectorsOk
   const what = binding ? 'accepted as expected; valid moves are now rejected at the Lamport loop' : transition ? 'accepted as expected; the valid chain no longer passes either' : redundant ? 'located as expected; the vector is still rejected by the second guard, the outputs rebuild' : 'accepted as expected; the valid chain still passes'
-  console.log(`SABOTAGE ${sabotage} ${good ? 'OK' : 'FAILED'} ${ids.join(',')} ${good ? what : 'NOT all accepted'} removedCheck ${pcs.join(',') || '-'}`)
+  const locationNote = transition && pcs.length === 0 ? ' state write: no removed check to locate;' : ''
+  console.log(`SABOTAGE ${sabotage} ${good ? 'OK' : 'FAILED'} ${ids.join(',')} ${good ? what : 'NOT all accepted'}${locationNote} removedCheck ${pcs.join(',') || '-'}`)
   if (!good) {
     for (const p of POS) console.log(`   ${p.id} ok=${p.ok} ${p.rule}`)
     for (const n of negs) console.log(`   ${n.id} ok=${n.ok} ${n.why}`)

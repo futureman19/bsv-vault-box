@@ -252,7 +252,9 @@ function readState(spent) {
 // contract, so this never enforces rules (a negative may build any successor it likes).
 // t.listPrice / t.payHash160 feed list; the `*Keeps*` flags build the negative that leaves a field unchanged.
 function successorState(st, action, target, manifest, t = {}) {
-  const n = { owner: target, phase: st.phase, sealNo: st.sealNo, gen: st.gen + 1n, contentRef: st.contentRef, price: st.price, sellerHash: st.sellerHash }
+  // Listing ends on every non-list move (mirrors the contract's non-list rule): the default successor carries
+  // price 0 / sellerHash zero20. Only LIST sets a price; DELIST and CLAIM also clear it.
+  const n = { owner: target, phase: st.phase, sealNo: st.sealNo, gen: st.gen + 1n, contentRef: st.contentRef, price: 0n, sellerHash: ZERO20 }
   if (action === ACTION.SEAL) {
     n.phase = PHASE.SEALED; n.sealNo = 1n
     n.contentRef = t.sealKeepsContentRef ? st.contentRef : manifest // the negative that keeps the old contentRef
@@ -260,11 +262,13 @@ function successorState(st, action, target, manifest, t = {}) {
   else if (action === ACTION.RESEAL) {
     n.phase = PHASE.SEALED; n.sealNo = t.resealKeepsSealNo ? st.sealNo : st.sealNo + 1n; n.contentRef = manifest
   } else if (action === ACTION.LIST) { n.price = t.listPrice != null ? t.listPrice : 0n; n.sellerHash = t.payHash160 || ZERO20 }
-  else if (action === ACTION.DELIST) { n.price = 0n; n.sellerHash = ZERO20 }
   else if (action === ACTION.CLAIM) {
     const keeps = !!t.claimKeepsListing // the negative that does not reset the listing
     n.price = keeps ? st.price : 0n; n.sellerHash = keeps ? st.sellerHash : ZERO20
   }
+  // keepsListing: a successor that wrongly carries the spent listing forward (the pre-fix hole); used by the
+  // list->transfer/open/withdraw/addValue/reseal negatives. LIST sets its own price above, so it is excluded.
+  if (t.keepsListing && action !== ACTION.LIST) { n.price = st.price; n.sellerHash = st.sellerHash }
   return Object.assign(n, t.stateOverride || {})
 }
 function successorScript(spent, st, action, target, manifest, how = 'getNewStateScript', t = {}) {
@@ -491,7 +495,15 @@ function tamperPreimage(preHex, rule) {
   // the whole 4-byte hash-type field, e.g. 41000100 (low byte still 0x41, upper bytes non-zero)
   if (rule.field === 'hashType') { const L = h.length; return h.slice(0, L - 8) + rule.with + h.slice(L) }
   if (rule.field === 'hashOutputs') return h.slice(0, preimageHashOutputsOffset(h)) + rule.with + h.slice(preimageHashOutputsOffset(h) + 64)
-  if (rule.field === 'sequence') { const at = preimageValueOffset(h) + 16; return h.slice(0, at) + le(rule.with >>> 0) + h.slice(at + 8) }
+  if (rule.field === 'sequence') { // the true nSequence is 0xffffffff minus the low-S retries (scryptlib getLowSPreimage), so a literal can coincide with it:
+    // a rewrite that changes nothing would make the vector pass or fail by hash luck. Such a rewrite is replaced by 1 (or 2), never by the true value.
+    const at = preimageValueOffset(h) + 16
+    const cur = h.substr(at, 8)
+    let w = le(rule.with >>> 0)
+    if (w === cur) w = le(1)
+    if (w === cur) w = le(2)
+    return h.slice(0, at) + w + h.slice(at + 8)
+  }
   if (rule.field === 'nVersion') return h.slice(0, 0) + le(rule.with >>> 0) + h.slice(8)
   throw new Error('unknown preimage tamper ' + rule.field)
 }

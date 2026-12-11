@@ -1,7 +1,7 @@
 # VAULT-0004: BoxSV Classic — the VAULT-0001 lifecycle plus in-place `upgrade` to QPS2
 **Status:** DRAFT (local Script-VM verified; independent-engine verified — not deployed, not funded) · **Version:** 0.1.0 · **Date:** 2026-12-09
 **Depends on:** VAULT-0001 (sealed vault boxes); VAULT-0005 Quantum-Sealed Box (the `upgrade` target)
-**Companion (same repo):** `vault/classic/` — compiled artifact `artifacts/vault-classic.json` (md5 `a3dc1bba73b155825ac3362b32baa939`), `lib.js`, `vectors.js` (22 positives / 54 negatives), `measure.js`, `compile.js`; source `vault/src/contracts/vault-classic.ts`. Uses `vault/qps2/` (release artifact, `evidence/qps2-template.json` pinned layout, `lib.js`) **unchanged**. Design source: `design/issue42/G2.md` §8 (slice 5). Verification: `vault/qps2-node-check/evidence/node-check.json`.
+**Companion (same repo):** `vault/classic/` — compiled artifact `artifacts/vault-classic.json` (md5 `c679820b67bbe2b3aef128dcc2df8ba9`), `lib.js`, `vectors.js` (22 positives / 54 negatives), `measure.js`, `compile.js`; source `vault/src/contracts/vault-classic.ts`. Uses `vault/qps2/` (release artifact md5 `db24a72ba5f80c5209fef6f5fddbb1bd`, `evidence/qps2-template.json` pinned layout, `lib.js`). Design source: `design/issue42/G2.md` §8 (slice 5). Verification: `vault/qps2-node-check/evidence/node-check-d22.json`.
 
 ---
 
@@ -58,7 +58,7 @@ Owner signature: another key (**U27**), empty (**U28**), and former owner after 
 
 ## 6. The QPS2 layout the pin rests on (three sources must agree)
 
-`vault/classic/lib.js layoutFacts()` re-derives the QPS2 layout from a real `vault/qps2/lib.js` output and compares it with `vault/qps2/evidence/qps2-template.json` and the constants compiled into `vault-classic.ts` — **18 facts**: code region **36,984 B** ending in `OP_RETURN`; offsets `network` **117**, `issuerId` **119**, `collectionId` **152**, `boxId` **185** (the one boxId slot, occurring exactly once); canonical-zero genesis literals **217–307**; continuation tail from **36,984**: `00 | 0x20 owner | phase | sealNo | gen | 0x20 contentRef | price | 0x14 sellerHash | state-length LE32 | 00`. For the fixture collection the masked template hash is **`ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba`**. The layout facts fail closed on a mismatch (**L07**, harness guards 8/8).
+`vault/classic/lib.js layoutFacts()` re-derives the QPS2 layout from a real `vault/qps2/lib.js` output and compares it with `vault/qps2/evidence/qps2-template.json` and the constants compiled into `vault-classic.ts` — **18 facts**: code region **36,992 B** ending in `OP_RETURN`; offsets `network` **117**, `issuerId` **119**, `collectionId` **152**, `boxId` **185** (the one boxId slot, occurring exactly once); canonical-zero genesis literals **217–307**; continuation tail from **36,992**: `00 | 0x20 owner | phase | sealNo | gen | 0x20 contentRef | price | 0x14 sellerHash | state-length LE32 | 00`. For the fixture collection the masked template hash is **`217be4836f5d40fc21d5771c13cfaacf0aefbe019dd3f1d02352713a3a31e831`**. The layout facts fail closed on a mismatch (**L07**, harness guards 8/8).
 
 ## 7. Sizes and limits (byte-exact; local JS interpreter, Box = 1000 sats, fees not modelled)
 
@@ -70,12 +70,12 @@ Owner signature: another key (**U27**), empty (**U28**), and former owner after 
 | Mint transaction (release shape) | 10,214 |
 | `transfer` transaction (unlock 10,340 in 6 pushes) | 20,632 |
 | `open` transaction (unlock 10,305 in 5 pushes) | 20,597 |
-| `upgrade`, Classic SEALED (unlock 47,426 in 7 pushes; QPS2 output 37,085) | **84,757** |
-| `upgrade`, Classic OPENED | 84,756 |
-| `upgrade`, `sealNo` 2⁶³−1 | 84,779 |
-| QPS2 `transfer` of the upgraded Box (unchanged QPS2 contract) | 100,038 |
+| `upgrade`, Classic SEALED (unlock 47,435 in 7 pushes; QPS2 output 37,093) | **84,773** |
+| `upgrade`, Classic OPENED | 84,773 |
+| `upgrade`, `sealNo` 2⁶³−1 | 84,793 |
+| QPS2 `transfer` of the upgraded Box (D22 QPS2 contract) | 100,055 |
 
-Classic input sizes: `transfer` 20,386 B, `open` 20,351 B, `upgrade` 57,472 B. **Peak stack** per protected input (stack + altstack, limit 1,000, GO ≤ 950, identical at rule flags `853638` and policy flags `870366`): **`transfer` 83, `open` 82, `upgrade` 84 → GO** (the upgrade peak is the same for every `sealNo` length). The QPS2 `move` on an upgraded Box measures **855** (as `vault/qps2/measure.js`). G2 D5 estimated the import at ≈ 50 KB; **measured 84.8 KB** with the 36.8 KB QPS2 template of slice 2c.
+Classic input sizes: `transfer` 20,386 B, `open` 20,351 B, `upgrade` 57,481 B. **Peak stack** per protected input (stack + altstack, limit 1,000, GO ≤ 950, identical at rule flags `853638` and policy flags `870366`): **`transfer` 83, `open` 82, `upgrade` 84 → GO** (the upgrade peak is the same for every `sealNo` length). The QPS2 `move` on an upgraded Box measures **855** (as `vault/qps2/measure.js`). G2 D5 estimated the import at ≈ 50 KB; **measured 84.8 KB** with the 36.8 KB QPS2 compiled template.
 
 ## 8. Cross-contract lifecycle (one Box, all accepted)
 
@@ -103,8 +103,8 @@ This proves the upgrade hands off to QPS2 correctly: the upgraded Box's first QP
 | Sighash (ALL\|FORKID) covers the upgrade tx | U36, U37, U38 |
 | Selector separation; unknown selector rejected | U34, U35, U41, L13 |
 | Policy gates (CLEANSTACK, MINIMALDATA) | U39, U40 |
-| Upgrade hands off to the unchanged QPS2 contract | P5–P10 (cross-contract), B1–B10 |
-| Independent engine agreement (all of the above) | 76/76 Classic vectors, `@bsv/sdk` 4.2.2 (`node-check.json`) |
+| Upgrade hands off to the current QPS2 contract | P5–P10 (cross-contract), B1–B10 |
+| Independent engine agreement (all of the above) | 76/76 Classic vectors, `@bsv/sdk` 4.2.2 (`node-check-d22.json`) |
 
 ## 10. Decisions recorded / disagreements with earlier documents (code wins)
 
@@ -118,19 +118,19 @@ This proves the upgrade hands off to QPS2 correctly: the upgraded Box's first QP
 
 ## 11. G4 reviewer checklist (what to check, how to reproduce)
 
-1. **Reproduce the artifact.** `cd vault/classic && node compile.js` → `vault-classic.json` (templateBytes 9775, placeholders 8, compiler 1.20.0); assert md5 `a3dc1bba73b155825ac3362b32baa939`. **Do not** run `npm run compile`/`npm test` in `vault/` (they rewrite the deployed `vault/artifacts/vault.json`).
+1. **Reproduce the artifact.** `cd vault/classic && node compile.js` → `vault-classic.json` (templateBytes 9775, placeholders 8, compiler 1.20.0); assert md5 `c679820b67bbe2b3aef128dcc2df8ba9`. **Do not** run `npm run compile`/`npm test` in `vault/` (they rewrite the deployed `vault/artifacts/vault.json`).
 2. **Re-run the vectors.** `node vectors.js` → 22 positives, 54/54 negatives with asserted causes, rule checks located 17/17, sabotage 23/23, layout 18/18, harness 8/8.
 3. **Sabotage differential.** `node compile.js --sabotage <id>` for each of the 17 on-chain rules + 6 signature/output replacements; the child run shows the variant is the release script minus exactly that assert and that its vectors then pass.
 4. **Second guards.** Confirm that with the right pin a foreign-issuer/foreign-collection/owner-literal output is still rejected when its identity rule alone is deleted (template hash catches it), and that the deploy form / truncated / extended / listed Box is still rejected when the length rule alone is deleted (tail rebuild catches it).
-5. **Independent engine.** Re-run `@bsv/sdk` 4.2.2 over a fresh dump (`CLASSIC_DUMP=<file> node vectors.js`) at flags `853638`/`870366`; expect 76/76 agreement (`evidence/engine/classic-sdk.json`).
+5. **Independent engine.** Re-run `@bsv/sdk` 4.2.2 over a fresh dump (`CLASSIC_DUMP=<file> node vectors.js`) at flags `853638`/`870366`; expect 76/76 agreement (`evidence/engine/classic-sdk-d22.json`).
 6. **Stack measurement.** `node measure.js` → transfer 83, open 82, upgrade 84 of 1,000 (GO ≤ 950).
-7. **Layout facts.** Confirm `layoutFacts()` 18/18 against `vault/qps2/evidence/qps2-template.json` and `vault-classic.ts` (offsets 117/119/152/185; tail from 36,984; masked hash `ff8eac1a…dfba`).
-8. **Cross-contract.** Confirm the QPS2 moves in P5–P10 are built against the **unchanged** QPS2 release artifact (md5 `60ef81e5…34dd0`).
+7. **Layout facts.** Confirm `layoutFacts()` 18/18 against `vault/qps2/evidence/qps2-template.json` and `vault-classic.ts` (offsets 117/119/152/185; tail from 36,992; masked hash `217be483…e831`).
+8. **Cross-contract.** Confirm the QPS2 moves in P5–P10 are built against the D22 QPS2 release artifact (md5 `db24a72b…bb1bd`).
 
 ## 12. Not verified · not enforced · out of scope
 
-- **Local verification is the JS Script interpreter**, not native node consensus; the 1,000-item limit is checked after the script ends, so the GO rests on the measured peak (83/82/84). The independent `@bsv/sdk` engine and a Bitcoin SV 1.2.3 regtest node corroborate the QPS2 side (`node-check.md`); the Classic `upgrade`'s 37,085-B witness push and output are the same class as the QPS2 move's, which the node accepted and mined.
-- **Relay and miner policy** for the upgrade transaction (a 37,085-B witness push and output script) on a public network is **unverified** (regtest ≠ mainnet miner policy).
+- **Local verification is the JS Script interpreter**, not native node consensus; the 1,000-item limit is checked after the script ends, so the GO rests on the measured peak (83/82/84). The independent `@bsv/sdk` engine and a Bitcoin SV 1.2.3 regtest node corroborate the QPS2 side (`node-check.md`); the Classic `upgrade`'s 37,093-B witness push and output are the same class as the QPS2 move's, which the node accepted and mined for the earlier 37,085-B build.
+- **Relay and miner policy** for the upgrade transaction (a 37,093-B witness push and output script) on a public network is **unverified** (regtest ≠ mainnet miner policy).
 - **Not deployed. No real collection's masked template hash is pinned:** the vectors use the QPS2 fixture collection. Minting must write the real value into the Classic state at mint; a wrong value is unrepairable (fail closed). This is the first G3 prerequisite.
 - **The Classic parent outpoint is not carried** into the QPS2 state; the on-chain link is the upgrade transaction itself (VAULT-0005 §6 `import`).
 - **The layout is pinned to one QPS2 build.** A recompiled QPS2 template (other code length or offsets) needs this contract recompiled and new Classic boxes; the layout facts fail closed on a mismatch.

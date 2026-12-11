@@ -134,10 +134,12 @@ contract Qps2Box {
         this.price = amount;
         this.sellerHash = payHash160;
       } else if(action == 8) {
-        this.price = 0;
-        this.sellerHash = b'0000000000000000000000000000000000000000';
       } else if(action == 2) {
         require(this.phase == 1 || this.phase == 2);
+      }
+    if(action != 7) {
+        this.price = 0;
+        this.sellerHash = b'0000000000000000000000000000000000000000';
       }
     require(this.gen < 0xffffffffffffffff);
     this.owner = target;

@@ -60,7 +60,7 @@ A test identity has no key: nothing can sign a CoA for a test-issuer collection.
 
 ### 2.5 The network byte
 
-`network` is `00` fixture, `01` testnet, `02` mainnet (G2 §2). It is a constructor constant of the Box's code region, at byte 117 of the lock script, written as a Script number: `00` (`OP_0`), `51` (`OP_1`), `52` (`OP_2`). It is one byte for all three networks, so the identity offsets after it do not move: `network` 117, `issuerId` 119, `collectionId` 152, `boxId` 185, code region 36,984 B (established from the bytes by `collection.js`, self-test `b2`). In the signature message it is the one byte `00` / `01` / `02` (G2 §3). Network 00 exists only in the local vectors.
+`network` is `00` fixture, `01` testnet, `02` mainnet (G2 §2). It is a constructor constant of the Box's code region, at byte 117 of the lock script, written as a Script number: `00` (`OP_0`), `51` (`OP_1`), `52` (`OP_2`). It is one byte for all three networks, so the identity offsets after it do not move: `network` 117, `issuerId` 119, `collectionId` 152, `boxId` 185, code region 36,992 B (established from the bytes by `collection.js`, self-test `b2`). In the signature message it is the one byte `00` / `01` / `02` (G2 §3). Network 00 exists only in the local vectors.
 
 ### 2.6 The exception: the `lib.js` fixture constants
 
@@ -85,10 +85,10 @@ Officiality itself is G2 §7 / D4 and is not redefined here: the code region mus
 
 - **Masked template hash** = SHA-256 of the code region of a release-shape Box (canonical-zero constructor, continuation form) with the 32-byte `boxId` slot — bytes 185–216 — zeroed. Definition and locator: `vault/qps2/template.js` (its pure functions are in `vault/qps2/template-core.js`, shared with `collection.js`).
 - **One masked template hash per (`network`, `issuerId`, `collectionId`)**, and per QPS2 build (artifact md5). Established from the bytes: across the Boxes of a collection the code regions differ only inside the `boxId` slot, and not at all with the state; with one `boxId` held fixed, across the three networks they differ in byte 117 only, across two collections of one issuer inside the `collectionId` slot only, across two issuers inside the `issuerId` and `collectionId` slots only — and each gives a different hash.
-- **No recompilation per collection.** The constructor constants are placeholders in the compiled artifact (`artifacts/qps2box.json`, md5 `60ef81e5d2e34bff430588ecaba34dd0`): a collection is an instantiation of the same build. A new QPS2 *build* is a different matter: it needs `template.js` re-run, the tool's pinned md5 and offsets updated, and the Classic contract recompiled (`vault/classic/README.md`).
+- **No recompilation per collection.** The constructor constants are placeholders in the compiled artifact (`artifacts/qps2box.json`, md5 `db24a72ba5f80c5209fef6f5fddbb1bd`): a collection is an instantiation of the same build. A new QPS2 *build* is a different matter: it needs `template.js` re-run, the tool's pinned md5 and offsets updated, and the Classic contract recompiled (`vault/classic/README.md`).
 - **The Classic pin equals it.** A Classic box (VAULT-0004) carries `qpsTemplateHash` in its state, set at mint; `upgrade` requires `SHA-256(code region with the boxId slot zeroed) == qpsTemplateHash`, plus the identity literals and the canonical-zero block. So a Classic Box may upgrade only into the QPS2 collection whose masked template hash was written at its mint. **A wrong pin cannot be repaired by any transition** (fail closed, `vault/classic` U01): minting writes the descriptor's `classicPin`, which the tool prints.
 
-What the tool asserts before it writes a descriptor: the artifact is the release build (md5); the state tail of every built lock parses at scryptlib's own `codePart` boundary; the code region is 36,984 B and ends with `OP_RETURN`; the network literal at 117 is the requested network's; `issuerId` and `collectionId` occur exactly once, at 119 and 152; `boxId` occurs exactly once, at 185; the genesis-state literals (bytes 217–307) are canonical zero; all code regions built — Box #1, Box #size, the probe `boxId(0)` and Box #1 under a non-zero state — have the same length, the same masked template hash, and differ only inside the `boxId` slot.
+What the tool asserts before it writes a descriptor: the artifact is the release build (md5); the state tail of every built lock parses at scryptlib's own `codePart` boundary; the code region is 36,992 B and ends with `OP_RETURN`; the network literal at 117 is the requested network's; `issuerId` and `collectionId` occur exactly once, at 119 and 152; `boxId` occurs exactly once, at 185; the genesis-state literals (bytes 217–307) are canonical zero; all code regions built — Box #1, Box #size, the probe `boxId(0)` and Box #1 under a non-zero state — have the same length, the same masked template hash, and differ only inside the `boxId` slot.
 
 ## 5. Collections
 
@@ -101,7 +101,7 @@ What the tool asserts before it writes a descriptor: the artifact is the release
 | `size` | 1 (the suite's Box 0001) | 201 | 201 |
 | `issuerId` | `1dd13ceebebb0dbcf150f6734dd1a8bed5a215fd4479b058cbac26f4a68d7570` | `c588e9c3efbea7445e8a72908670506aeb7d3c4f35a409ce9396f17e1c93980a` | pending the key |
 | `collectionId` | `48485dcd7da84c86faed6e28b99e2aa25a98e9d6311e2d413f07d8e5a5970be5` | `47981964fd629511d9bec0b66dcaf6b80ae57119455e75526e778c8007c0f64b` | pending the key |
-| `maskedTemplateHash` = `classicPin` | `ff8eac1a1643de27b37908a032f8673a67a93ae0f4a73a550dd0aaf5b8e8dfba` | `d7c7874a3ae86a3c9c5369f5dc3ec3b6fd8ab15c797f61b8703bc20e2e89a9ed` | pending the key |
+| `maskedTemplateHash` = `classicPin` | `217be4836f5d40fc21d5771c13cfaacf0aefbe019dd3f1d02352713a3a31e831` | `b744a1e9af3c288d535e1d99f43267f74620fbe15c2c87bbed4462dc144567fd` | pending the key |
 | Descriptor | `vault/qps2/artifacts/collections/fixture.json` | `vault/qps2/artifacts/collections/g3-testnet.json` | **none — and none may exist before the issuer identity does** |
 
 `g3-testnet`: Box #1 `a569bb06ccfad7c08d34ff84edc690ba187524c41226ad491d037fe179315550`, Box #201 `f22de376d9e3902405c390ef25a5b46083de3c9c25e88ae6494f591cce3727b2`. Its pin is for testnet Classic mints of the rehearsal only.
@@ -128,7 +128,7 @@ node collection.js --self-test
 - It checks the artifact md5, derives the ids, instantiates continuation-form locks for `boxId(1)` and `boxId(size)` (one when `size` is 1) under the canonical-zero initial state (`gen 0`, PACKED, `sealNo 0`, `contentRef 0`, `price 0`, `sellerHash 0`, `owner` 0), computes the masked template hash with `template.js`'s own functions, asserts §4, writes `artifacts/collections/<label>.json` and prints the Classic pin. A label that already exists with other content is not overwritten: a label names one collection.
 - `--verify` recomputes everything from the stored inputs and compares every field; the label is pinned by the file name. A changed stored input shows in the fields it derives (a changed `size` changes `collectionId`, the Box IDs and the pin), a changed output in itself.
 - Refused (exit 2): a test issuer on network 02; the fixture overrides off network 00; `size` below 1 or above 2^32−1, or not an integer; a public key that is not a compressed secp256k1 point; a name or label that breaks the text rule of §2; an unsafe file label. Exit 1: a failed check. Exit 0: OK.
-- `--self-test` (38 checks, all passing on the committed files): (a) network 00 plus the `lib.js` constants reproduces the known `ff8eac1a…`, equal to `evidence/qps2-template.json` — the value `vault/classic` reads as its pin; (b) invariance within a collection, and separation across networks, collections and issuers; (c) the network-02 refusal of a test issuer, the network-00-only fixture overrides, malformed issuer keys; (d) the size bounds; (e) the derivations against §7's independently computed values; (f) both committed descriptors verify; (g) eleven tampered descriptors are detected, each by the fields that differ; (h) the text and file-label rules.
+- `--self-test` (38 checks, all passing on the committed files): (a) network 00 plus the `lib.js` constants reproduces the known `217be483…`, equal to `evidence/qps2-template.json` — the value `vault/classic` reads as its pin; (b) invariance within a collection, and separation across networks, collections and issuers; (c) the network-02 refusal of a test issuer, the network-00-only fixture overrides, malformed issuer keys; (d) the size bounds; (e) the derivations against §7's independently computed values; (f) both committed descriptors verify; (g) eleven tampered descriptors are detected, each by the fields that differ; (h) the text and file-label rules.
 
 Descriptor (the rehearsal collection, abbreviated):
 
@@ -136,8 +136,8 @@ Descriptor (the rehearsal collection, abbreviated):
 { "format": "boxsv-qps2-collection", "version": 1, "label": "g3-testnet", "network": "01",
   "issuer": { "kind": "test", "label": "g3-test" },
   "issuerId": "c588e9c3…", "collectionId": "47981964…", "name": "Genesis (testnet rehearsal)", "size": 201,
-  "maskedTemplateHash": "d7c7874a…", "classicPin": "d7c7874a…", "artifactMd5": "60ef81e5…",
-  "offsets": { "network": 117, "issuerId": 119, "collectionId": 152, "boxId": 185, "genesisState": 217, "codeRegionBytes": 36984 },
+  "maskedTemplateHash": "b744a1e9…", "classicPin": "b744a1e9…", "artifactMd5": "db24a72b…",
+  "offsets": { "network": 117, "issuerId": 119, "collectionId": 152, "boxId": 185, "genesisState": 217, "codeRegionBytes": 36992 },
   "sampleBoxIds": [ { "n": 1, "boxId": "a569bb06…" }, { "n": 201, "boxId": "f22de376…" } ] }
 ```
 
@@ -166,7 +166,7 @@ box    = lambda c, n: H(b'BoxSV/box/v1' + bytes.fromhex(c) + struct.pack('<I', n
 | that issuerId, `example`, 7 | `c231595442c1866b1747c74e3caf2a616900be1a97be7d8f6417171c4d1b3c67` |
 | that collectionId, n = 7 | `60bf974c2cbe4d0b94bef4f58107dafa7dcee07361b619625ed89ec9b02afa90` |
 
-The key of the last three rows is the curve generator, whose private key (1) is public knowledge: it is a format example and can never be an identity. The masked template hashes cannot be computed this way — they need the compiled artifact — so they rest on the tool's checks (§4) and on the fixture value `ff8eac1a…` that the tool reproduces.
+The key of the last three rows is the curve generator, whose private key (1) is public knowledge: it is a format example and can never be an identity. The masked template hashes cannot be computed this way — they need the compiled artifact — so they rest on the tool's checks (§4) and on the fixture value `217be483…` that the tool reproduces.
 
 ## 8. Not done · not verified · open
 
