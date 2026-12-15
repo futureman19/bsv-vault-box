@@ -27,12 +27,14 @@ if args.number:
 if args.review:
     source = json.loads((args.review / 'manifest.json').read_text(encoding='utf-8'))
 elif not args.number:
-    parser.error('provide --review or select a remake wave')
+    from owner_feedback_release import original, GALLERY
+    source = json.loads(original(GALLERY + 'manifest.json'))
 args.output.mkdir(parents=True, exist_ok=True)
 manifest = json.loads((ROOT / 'docs/assets/gallery/manifest.json').read_text(encoding='utf-8'))
 assert {(e['id'], e['name'], e['category']) for e in manifest['entries']} == {(e['id'], e['name'], e['category']) for e in source['entries']}
 assert len(manifest['entries']) == len({e['id'] for e in manifest['entries']}) == 201
-assert Counter(e['imageType'] for e in manifest['entries']) == {'Promotional art': 201}
+assert Counter(e['imageType'] for e in manifest['entries']) == manifest['imageTypeCounts'] == {
+    'Promotional art': 172, 'Model preview': 29}
 assert Counter(e['category'] for e in manifest['entries']) == {'Country': 195, 'Ocean': 5, 'Moon': 1}
 for entry in manifest['entries']:
     kinds = [k for k in ('image', 'thumbnail', 'image4k') if k in entry]
@@ -48,7 +50,7 @@ for entry in manifest['entries']:
         assert (entry['image4k']['width'], entry['image4k']['height']) == (up['sourceWidth'] * 4, up['sourceHeight'] * 4)
         assert up['sourceKind'] in ('provider-native-png', 'shipped-webp')
         if up['sourceKind'] == 'shipped-webp': assert up['sourceSha256'] == entry['image']['sha256']
-        elif args.number in (3, 4, 5, 6, 7) and any(entry['id'] in WAVES[i][2] for i in range(3, args.number + 1)):
+        elif any(entry['id'] in WAVES[i][2] for i in range(3, 8)):
             assert [up['sourceWidth'], up['sourceHeight']] == entry['provenance']['nativeDimensions']
         else: assert (up['sourceWidth'], up['sourceHeight']) == (entry['image']['width'], entry['image']['height'])
 print(f"PASS exact source roster: 201 unique designs / 195 countries / 5 oceans / 1 Moon; {sum(len([k for k in ('image','thumbnail','image4k') if k in e]) for e in manifest['entries'])} image hashes and dimensions ({sum('image4k' in e for e in manifest['entries'])} with a 4K variant)")
@@ -66,8 +68,14 @@ with sync_playwright() as p:
     page.goto(url + '/gallery.html')
     page.wait_for_function("document.querySelector('#status').textContent === '201 of 201 designs'")
     assert page.locator('.design').count() == 201
-    assert page.locator('.design.art').count() == 201
-    assert 'All 201 designs' in page.locator('.disclosure').inner_text()
+    assert page.locator('.design.art').count() == 172
+    assert page.locator('.design:not(.art)').count() == 29
+    cards = page.locator('.design').evaluate_all("""els => Object.fromEntries(els.map(el =>
+        [el.dataset.id, [el.querySelector('.image-type').textContent, el.getAttribute('aria-label')]]))""")
+    assert cards == {e['id']: [e['imageType'], f"View {e['name']} — {e['imageType']}"]
+                     for e in manifest['entries']}
+    assert '29 model previews' in page.locator('.disclosure').inner_text()
+    assert '172 designs' in page.locator('.disclosure').inner_text()
     assert 'Illustrated detail can differ' in page.locator('.disclosure').inner_text()
     # Decode every published full image and thumbnail through the browser, not just disk checks.
     loaded = page.evaluate('''async () => {
@@ -143,7 +151,8 @@ with sync_playwright() as p:
         assert page.locator('nav a[href="gallery.html"]').count() == 1
         assert page.locator('#collection a[href="gallery.html"]').count() == 1
         assert '201 one-of-one designs' in page.locator('#collection').inner_text()
-        assert 'Promotional illustrations' in page.locator('#collection').inner_text()
+        assert 'Egypt is rendered from the actual 3D model' in page.locator('#collection').inner_text()
+        assert page.locator('.showcase img[src$="egypt-thumb.webp"]').get_attribute('alt') == 'Egypt Box, rendered model preview'
         assert page.locator('.showcase a').evaluate_all('(links) => links.map(a => a.getAttribute("href"))') == ['gallery.html#' + slug for slug, _ in featured]
         assert page.locator('.showcase img').evaluate_all('(images) => images.map(image => image.getAttribute("src"))') == [next(e for e in manifest['entries'] if e['id'] == slug)['thumbnail']['src'] for slug, _ in featured]
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
